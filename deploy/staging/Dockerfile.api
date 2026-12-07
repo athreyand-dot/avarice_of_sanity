@@ -1,0 +1,16 @@
+ARG PYTHON_IMAGE=python:3.12-slim-bookworm
+FROM ${PYTHON_IMAGE}
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHON_DOTENV_DISABLED=1
+WORKDIR /opt/kalai
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+ && groupadd -g 10001 kalai \
+ && useradd -u 10001 -g kalai -M -s /usr/sbin/nologin kalai \
+ && install -d -o kalai -g kalai /var/lib/kalai/uploads /var/lib/kalai/embeddings
+COPY backend/app app
+COPY backend/alembic alembic
+COPY backend/alembic.ini .
+COPY deploy/staging/staging.py .
+USER 10001:10001
+ENTRYPOINT ["python", "staging.py"]
+CMD ["serve"]

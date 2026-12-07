@@ -403,3 +403,16 @@ Use these draft thresholds for a target-stack rehearsal. At the four-in-flight a
 | Production | **Gated.** Separate authorization and validation are required for the intended ingress and storage, live providers and hosts, real data and employee outcomes, active migration, and production rollout. |
 
 Evidence is available in the [operational rehearsal](backups/kalai-ops-a9d4/operational-validation.log), [authorization regression](backups/kalai-ops-a9d4/authorization-regression.log), [browser regression](backups/kalai-ops-a9d4/browser-regression.log), [retention exercise](backups/kalai-ops-a9d4/retention.log), and [custody guard check](backups/kalai-ops-a9d4/custody-guard.log).
+
+## Target infrastructure preparation on 2026-12-07
+
+The deployment target is pending selection. The application, frontend, and SDK inputs still match `0b945857ae252427b55d8cb55c0747899123c4c2`, and the recorded schema head is `0033_phase8_host_feedback`. The local Docker client and Compose are available. The Docker daemon is stopped, so this turn validated preparation files without starting containers or contacting a database.
+
+The [portable staging runbook](deploy/staging/README.md) and [Compose package](deploy/staging/compose.yaml) specify PostgreSQL 17, two Uvicorn workers, default pooling, four concurrent retrievals, and a 17 req/s ingress rate. They also define private networks, stage-specific secret files, persistent volumes, TLS, health probes, safe log fields, and the recovery sequence. The API uses local storage with offline embedding settings and blank Groq credentials. The prior local 21.52 req/s and 240/315/388 ms result remains the sizing baseline. Target performance, TLS and admission behavior, and container recovery require a new staging run on the selected stack.
+
+| Area | Disposition |
+|---|---|
+| Deployment preparation | Static Compose validation, ingress policy assertions, staging guard checks, and the frozen frontend build with the HTTPS staging origin passed. Container build and runtime checks remain for the approved Docker host. |
+| Target stack | Pending target selection, isolated deployment, ingress and SDK verification, and target capacity measurements. |
+| Operational | Provisional 24-hour RPO, four-hour RTO, daily encrypted backups with 30-day retention, independent off-host custody, monthly recovery tests, and primary/secondary operator roles are documented for approval. Managed backup, alert delivery, and recovery drills await the approved environment. |
+| Production | Gated on target-stack evidence, approved recovery/key custody and named operators, tested monitoring and recovery, and separate rollout and active-migration authorization. |

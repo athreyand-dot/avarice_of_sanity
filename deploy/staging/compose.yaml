@@ -1,0 +1,151 @@
+name: kalai-phase8-staging
+x-runtime-env: &runtime-env
+  ENVIRONMENT: test
+  PYTHON_DOTENV_DISABLED: "1"
+  STORAGE_BACKEND: local
+  STORAGE_PATH: /var/lib/kalai/uploads
+  EMBEDDING_CACHE_DIR: /var/lib/kalai/embeddings
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  GROQ_API_KEY: ""
+  DEFAULT_TENANT_NAME: Kalai Synthetic Staging
+  MEKANIC_EMAIL: ${KALAI_STAGING_MEKANIC_EMAIL:-staging-mekanic@example.com}
+  CORS_ORIGINS: ${KALAI_STAGING_ORIGIN:-https://localhost:8443}
+x-logs: &logs
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+x-api-image: &api-image
+  image: ${COMPOSE_PROJECT_NAME:-kalai-phase8-staging}-api:0b94585
+  build:
+    context: ../..
+    dockerfile: deploy/staging/Dockerfile.api
+    args:
+      PYTHON_IMAGE: ${KALAI_PYTHON_IMAGE:-python:3.12-slim-bookworm}
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs:
+    - /tmp:size=128m
+
+services:
+  db:
+    logging: *logs
+    image: ${KALAI_POSTGRES_IMAGE:-postgres:17-bookworm}
+    environment:
+      POSTGRES_DB: kalai_phase8_staging
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=scram-sha-256
+    command: ["postgres", "-c", "max_connections=60", "-c", "shared_buffers=128MB"]
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'PGPASSWORD="$$(cat /run/secrets/db_admin)" psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d kalai_phase8_staging -Atqc "SELECT 1"'
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    cpus: 2
+    mem_limit: 1g
+    shm_size: 128m
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [database]
+    secrets: [db_admin, db_backup]
+
+  setup:
+    <<: *api-image
+    logging: *logs
+    command: [init]
+    environment:
+      <<: *runtime-env
+      KALAI_ALLOW_DISPOSABLE_MIGRATION: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    network_mode: service:db
+    secrets: [db_admin, db_migrator, db_runtime, db_backup, signing_key, mek_password]
+    volumes:
+      - app-data:/var/lib/kalai
+    cpus: 1
+    mem_limit: 512m
+    restart: "no"
+
+  api:
+    <<: *api-image
+    logging: *logs
+    command: [serve]
+    environment: *runtime-env
+    depends_on:
+      db:
+        condition: service_healthy
+      setup:
+        condition: service_completed_successfully
+    networks: [application, database]
+    secrets: [db_runtime, signing_key, mek_password]
+    volumes:
+      - app-data:/var/lib/kalai
+    healthcheck:
+      test: [CMD, python, staging.py, health]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    cpus: 2
+    mem_limit: 1g
+    stop_grace_period: 40s
+
+  ingress:
+    logging: *logs
+    image: ${COMPOSE_PROJECT_NAME:-kalai-phase8-staging}-ingress:0b94585
+    build:
+      context: ../..
+      dockerfile: deploy/staging/Dockerfile.ingress
+      args:
+        NODE_IMAGE: ${KALAI_NODE_IMAGE:-node:24-bookworm-slim}
+        NGINX_IMAGE: ${KALAI_NGINX_IMAGE:-nginx:1.28-alpine}
+        VITE_API_BASE: ${KALAI_STAGING_ORIGIN:-https://localhost:8443}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [edge, application]
+    ports:
+      - "127.0.0.1:${KALAI_STAGING_PORT:-8443}:8443"
+    secrets: [tls_cert, tls_key]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8081/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    cpus: 1
+    mem_limit: 256m
+
+networks:
+  edge: {}
+  application:
+    internal: true
+  database:
+    internal: true
+
+volumes:
+  db-data: {}
+  app-data: {}
+
+secrets:
+  db_admin:
+    file: ${KALAI_STAGING_SECRET_DIR:?Set the staging-only secrets directory}/db_admin
+  db_migrator:
+    file: ${KALAI_STAGING_SECRET_DIR:?Set the staging-only secrets directory}/db_migrator
+  db_runtime:
+    file: ${KALAI_STAGING_SECRET_DIR:?Set the staging-only secrets directory}/db_runtime
+  db_backup:
+    file: ${KALAI_STAGING_SECRET_DIR:?Set the staging-only secrets directory}/db_backup
+  signing_key:
+    file: ${KALAI_STAGING_SECRET_DIR:?Set the staging-only secrets directory}/signing_key
+  mek_password:
+    file: ${KALAI_STAGING_SECRET_DIR:?Set the staging-only secrets directory}/mek_password
+  tls_cert:
+    file: ${KALAI_STAGING_SECRET_DIR:?Set the staging-only secrets directory}/tls.crt
+  tls_key:
+    file: ${KALAI_STAGING_SECRET_DIR:?Set the staging-only secrets directory}/tls.key
