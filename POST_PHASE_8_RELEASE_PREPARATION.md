@@ -16,10 +16,11 @@ Status: prepared; no deployment, migration, Git operation or live integration is
 | Backup/restore/sanitize | PASS | Synthetic custom-format dump restored at `0033`; tenant/user rows survived; restore learning/discovery sanitization reported 0 remaining policies and 0 derived records. |
 | SDK | PASS | 16 SDK unit tests passed; dedicated SDK fixture passed 6 integration, 3 guidance and 2 passive scenarios. `--phase67-only` passed 3 Node host tests and 7 enclosing Python scenarios. |
 | Frontend/browser | PASS | Lint and build passed; 2 fresh Phase 8 Playwright tests passed. |
+| Complete backend regression | PASS | 373 passed, 3 skipped, zero failures. |
 | Production/paid providers | GATED | No Groq, MinIO, live host or employee pilot was activated. |
 | Deployment and active migration | GATED | No active database or production service was changed. |
 
-The baseline commit is `6ee03b6ebc6148f018bbeda308dcbfd434576d14`. PostgreSQL migration-safety fixes made after that commit remain the final reviewed release commit.
+The source baseline commit is `6ee03b6ebc6148f018bbeda308dcbfd434576d14`. PostgreSQL migration-safety and release-verification fixes are committed in the follow-up release commit `9646b59`.
 
 ## Release boundary
 
