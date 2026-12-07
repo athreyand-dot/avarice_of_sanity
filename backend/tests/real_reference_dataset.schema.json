@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kalai real reference evaluation dataset",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "dataset_type",
+    "tenants",
+    "products",
+    "documents",
+    "cases"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_type": {
+      "const": "real"
+    },
+    "tenants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/tenant"
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "positiveId": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tenant": {
+      "type": "object",
+      "required": [
+        "tenant_id",
+        "name",
+        "slug"
+      ],
+      "properties": {
+        "tenant_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "product_id",
+        "tenant_id",
+        "name",
+        "brand"
+      ],
+      "properties": {
+        "product_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "tenant_id",
+        "slug",
+        "title",
+        "path",
+        "version",
+        "category",
+        "subrole",
+        "approval_status",
+        "product_ids"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "pattern": "\\.md$"
+        },
+        "version": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "category": {
+          "enum": [
+            "product_truth",
+            "creative_brief",
+            "brand_guidelines",
+            "platform_guidelines",
+            "approved_copy",
+            "manager_feedback"
+          ]
+        },
+        "subrole": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_status": {
+          "enum": [
+            "approved",
+            "pending",
+            "rejected"
+          ]
+        },
+        "product_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/positiveId"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "referenceLabel": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "version"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "version": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "acceptable_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "forbiddenReferenceLabel": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "version",
+        "reason"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "version": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "label_status",
+        "scenario",
+        "tenant_id",
+        "brand",
+        "subrole",
+        "task_type",
+        "query",
+        "expected_references",
+        "forbidden_references",
+        "expected_insufficient_evidence"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label_status": {
+          "enum": [
+            "draft",
+            "reviewed"
+          ]
+        },
+        "scenario": {
+          "enum": [
+            "positive",
+            "negative",
+            "ambiguous",
+            "missing_information"
+          ]
+        },
+        "tenant_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "subrole": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product_id": {
+          "$ref": "#/$defs/positiveId"
+        },
+        "require_product_identity": {
+          "type": "boolean"
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "required_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_missing_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/referenceLabel"
+          }
+        },
+        "forbidden_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/forbiddenReferenceLabel"
+          }
+        },
+        "conflict_groups": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/positiveId"
+            }
+          }
+        },
+        "expected_insufficient_evidence": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

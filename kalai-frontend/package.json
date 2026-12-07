@@ -1,0 +1,40 @@
+{
+  "name": "kalai-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test:phase55:browser": "node tests/acceptance/run-phase55-operations-review.mjs",
+    "test:phase56:browser": "node tests/acceptance/run-phase56-expansion.mjs",
+    "test:phase57:browser": "node tests/acceptance/run-phase57-cross-industry.mjs",
+    "test:phase5a4:browser": "node tests/acceptance/run-phase5a4-clarification.mjs",
+    "test:phase5a5:browser": "node tests/acceptance/run-phase5a5-department-access.mjs",
+    "test:phase62:browser": "node tests/acceptance/run-phase5a6-handoffs.mjs --phase62",
+    "test:phase63:browser": "node tests/acceptance/run-phase5a6-handoffs.mjs --phase63",
+    "test:phase65:browser": "node tests/acceptance/run-phase5a6-handoffs.mjs --phase65",
+    "test:phase66:browser": "node tests/acceptance/run-phase5a6-handoffs.mjs --phase66",
+    "test:phase67:browser": "node tests/acceptance/run-phase5a6-handoffs.mjs --phase67",
+    "test:phase8:browser": "node tests/acceptance/run-phase5a6-handoffs.mjs --phase8",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.89.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5"
+  }
+}

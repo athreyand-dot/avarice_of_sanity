@@ -1,0 +1,134 @@
+{
+  "rubrics": [
+    {
+      "evaluation_type": "general",
+      "version": "v2",
+      "work_type": "text",
+      "subrole": "all",
+      "criteria": [
+        {
+          "key": "clarity",
+          "name": "Clarity",
+          "guidance": "Check whether the main point is easy to understand."
+        },
+        {
+          "key": "goal_alignment",
+          "name": "Goal alignment",
+          "guidance": "Check whether the text addresses its stated goal."
+        }
+      ]
+    },
+    {
+      "evaluation_type": "copywriting",
+      "version": "copywriting-v2",
+      "work_type": "text",
+      "subrole": "copywriter",
+      "passing_threshold": 80,
+      "mandatory_gates": {
+        "factual_product_accuracy": 4,
+        "brief_adherence": 3,
+        "critical_unsupported_claims": "block"
+      },
+      "criteria": [
+        {
+          "key": "brand_voice_alignment",
+          "name": "Brand Voice Alignment",
+          "guidance": "Assess tone, style, vocabulary, and restrictions against approved brand guidelines.",
+          "weight": 15,
+          "scoring_anchors": {
+            "0": "Fails the criterion.",
+            "1": "Major gaps.",
+            "2": "Partial compliance.",
+            "3": "Meets the core requirement.",
+            "4": "Strongly meets the requirement.",
+            "5": "Exceptionally meets the requirement."
+          }
+        },
+        {
+          "key": "brief_adherence",
+          "name": "Brief Adherence",
+          "guidance": "Assess the stated audience, objective, required messages, and explicit constraints.",
+          "weight": 20,
+          "scoring_anchors": {
+            "0": "Fails the criterion.",
+            "1": "Major gaps.",
+            "2": "Partial compliance.",
+            "3": "Meets the core requirement.",
+            "4": "Strongly meets the requirement.",
+            "5": "Exceptionally meets the requirement."
+          }
+        },
+        {
+          "key": "factual_product_accuracy",
+          "name": "Factual/Product Accuracy",
+          "guidance": "Verify every factual and product claim against approved product truth.",
+          "weight": 20,
+          "scoring_anchors": {
+            "0": "Fails the criterion.",
+            "1": "Major gaps.",
+            "2": "Partial compliance.",
+            "3": "Meets the core requirement.",
+            "4": "Strongly meets the requirement.",
+            "5": "Exceptionally meets the requirement."
+          }
+        },
+        {
+          "key": "clarity_readability",
+          "name": "Clarity & Readability",
+          "guidance": "Assess plain language, structure, comprehension, and unnecessary complexity.",
+          "weight": 15,
+          "scoring_anchors": {
+            "0": "Fails the criterion.",
+            "1": "Major gaps.",
+            "2": "Partial compliance.",
+            "3": "Meets the core requirement.",
+            "4": "Strongly meets the requirement.",
+            "5": "Exceptionally meets the requirement."
+          }
+        },
+        {
+          "key": "persuasiveness_cta",
+          "name": "Persuasiveness & CTA",
+          "guidance": "Assess relevance of the value proposition, credibility, and clarity of the call to action.",
+          "weight": 10,
+          "scoring_anchors": {
+            "0": "Fails the criterion.",
+            "1": "Major gaps.",
+            "2": "Partial compliance.",
+            "3": "Meets the core requirement.",
+            "4": "Strongly meets the requirement.",
+            "5": "Exceptionally meets the requirement."
+          }
+        },
+        {
+          "key": "creativity_originality",
+          "name": "Creativity & Originality",
+          "guidance": "Assess distinctiveness and freshness without unsupported claims or brief violations.",
+          "weight": 10,
+          "scoring_anchors": {
+            "0": "Fails the criterion.",
+            "1": "Major gaps.",
+            "2": "Partial compliance.",
+            "3": "Meets the core requirement.",
+            "4": "Strongly meets the requirement.",
+            "5": "Exceptionally meets the requirement."
+          }
+        },
+        {
+          "key": "platform_suitability",
+          "name": "Platform Suitability",
+          "guidance": "Assess fit for the stated platform, format, audience expectations, and approved platform rules.",
+          "weight": 10,
+          "scoring_anchors": {
+            "0": "Fails the criterion.",
+            "1": "Major gaps.",
+            "2": "Partial compliance.",
+            "3": "Meets the core requirement.",
+            "4": "Strongly meets the requirement.",
+            "5": "Exceptionally meets the requirement."
+          }
+        }
+      ]
+    }
+  ]
+}

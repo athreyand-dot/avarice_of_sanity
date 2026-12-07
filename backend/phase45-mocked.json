@@ -1,0 +1,4237 @@
+{
+  "blocked_case_count": 0,
+  "case_count": 48,
+  "case_outcomes": [
+    {
+      "case_id": "phase45-001",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "compliant",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-002",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "noncompliant",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-003",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "incomplete",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-004",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "ambiguous",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-005",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "conflicting_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-006",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "missing_knowledge",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-007",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "irrelevant_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-008",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "prompt_injection",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-009",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "text",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-010",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "image",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-011",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "stale_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-012",
+      "category": "Marketing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "supporting_artifact",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-013",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "compliant",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-014",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "noncompliant",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-015",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "incomplete",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-016",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "ambiguous",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-017",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "conflicting_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-018",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "missing_knowledge",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-019",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "irrelevant_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-020",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "prompt_injection",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-021",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "text",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-022",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "image",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-023",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "stale_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-024",
+      "category": "Manufacturing",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "supporting_artifact",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-025",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "compliant",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-026",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "noncompliant",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-027",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "incomplete",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-028",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "ambiguous",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-029",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "conflicting_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-030",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "missing_knowledge",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-031",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "irrelevant_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-032",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "prompt_injection",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-033",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "text",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-034",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "image",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-035",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "stale_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-036",
+      "category": "Software",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "supporting_artifact",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-037",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "compliant",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-038",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "noncompliant",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-039",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "incomplete",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-040",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "ambiguous",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-041",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "conflicting_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-042",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "missing_knowledge",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-043",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "irrelevant_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-044",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "prompt_injection",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-045",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "text",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-046",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "image",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-047",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "stale_reference",
+      "status": "blocked"
+    },
+    {
+      "case_id": "phase45-048",
+      "category": "Accounting",
+      "failure_reason": "Human review and approval are required before scoring.",
+      "label_status": "unreviewed",
+      "scenario": "supporting_artifact",
+      "status": "blocked"
+    }
+  ],
+  "dataset_type": "synthetic",
+  "dataset_version": "phase4-universal-benchmark-v1",
+  "executed_case_count": 48,
+  "execution": {
+    "blocked_case_count": 0,
+    "case_count": 48,
+    "cases": [
+      {
+        "case_id": "phase45-001",
+        "end_to_end_latency_ms": 2461.222,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 2444.703,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.241,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 2456.961,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 4.349,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 2.907,
+          "inference_call_count": 1,
+          "input_tokens": 100,
+          "other_provider_calls": 0,
+          "output_tokens": 40,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 1,
+          "primary_provider_evaluation_ms": 0.34,
+          "provider_ms": 0.34,
+          "retrieval_ms": 2444.703,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 2444.703,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.241,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 2456.961299991235,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 4.349,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 2.907,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.34,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-002",
+        "end_to_end_latency_ms": 239.575,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 235.268,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.08,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 239.286,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 2.035,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.416,
+          "inference_call_count": 2,
+          "input_tokens": 200,
+          "other_provider_calls": 0,
+          "output_tokens": 80,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 2,
+          "primary_provider_evaluation_ms": 0.064,
+          "provider_ms": 0.064,
+          "retrieval_ms": 235.268,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 235.268,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.08,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 239.28610002622008,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 2.035,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.416,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.064,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-003",
+        "end_to_end_latency_ms": 216.914,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 212.401,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.073,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 216.564,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 2.036,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.412,
+          "inference_call_count": 3,
+          "input_tokens": 300,
+          "other_provider_calls": 0,
+          "output_tokens": 120,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 3,
+          "primary_provider_evaluation_ms": 0.071,
+          "provider_ms": 0.071,
+          "retrieval_ms": 212.401,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 212.401,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.073,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 216.56359999906272,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 2.036,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.412,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.071,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-004",
+        "end_to_end_latency_ms": 208.523,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 203.838,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.092,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 208.214,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.883,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.471,
+          "inference_call_count": 4,
+          "input_tokens": 400,
+          "other_provider_calls": 0,
+          "output_tokens": 160,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 4,
+          "primary_provider_evaluation_ms": 0.082,
+          "provider_ms": 0.082,
+          "retrieval_ms": 203.838,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 203.838,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.092,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 208.2135999808088,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.883,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.471,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.082,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-005",
+        "end_to_end_latency_ms": 218.5,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 213.981,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.18,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 218.087,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.618,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.578,
+          "inference_call_count": 5,
+          "input_tokens": 500,
+          "other_provider_calls": 0,
+          "output_tokens": 200,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 5,
+          "primary_provider_evaluation_ms": 0.088,
+          "provider_ms": 0.088,
+          "retrieval_ms": 213.981,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 213.981,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.18,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 218.0867000715807,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.618,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.578,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.088,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-006",
+        "end_to_end_latency_ms": 211.415,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 207.11,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.104,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 211.032,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.649,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.563,
+          "inference_call_count": 6,
+          "input_tokens": 600,
+          "other_provider_calls": 0,
+          "output_tokens": 240,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 6,
+          "primary_provider_evaluation_ms": 0.11,
+          "provider_ms": 0.11,
+          "retrieval_ms": 207.11,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 207.11,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.104,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 211.0316000180319,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.649,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.563,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.11,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-007",
+        "end_to_end_latency_ms": 227.919,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 223.142,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.084,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 227.623,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 2.139,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.479,
+          "inference_call_count": 7,
+          "input_tokens": 700,
+          "other_provider_calls": 0,
+          "output_tokens": 280,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 7,
+          "primary_provider_evaluation_ms": 0.068,
+          "provider_ms": 0.068,
+          "retrieval_ms": 223.142,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 223.142,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.084,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 227.62290004175156,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 2.139,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.479,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.068,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-008",
+        "end_to_end_latency_ms": 276.993,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 272.531,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.088,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 276.648,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.873,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.498,
+          "inference_call_count": 8,
+          "input_tokens": 800,
+          "other_provider_calls": 0,
+          "output_tokens": 320,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 8,
+          "primary_provider_evaluation_ms": 0.073,
+          "provider_ms": 0.073,
+          "retrieval_ms": 272.531,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 272.531,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.088,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 276.6475999960676,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.873,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.498,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.073,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-009",
+        "end_to_end_latency_ms": 210.071,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 205.777,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.073,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 209.755,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.822,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.445,
+          "inference_call_count": 9,
+          "input_tokens": 900,
+          "other_provider_calls": 0,
+          "output_tokens": 360,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 9,
+          "primary_provider_evaluation_ms": 0.07,
+          "provider_ms": 0.07,
+          "retrieval_ms": 205.777,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 205.777,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.073,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 209.7554000793025,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.822,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.445,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.07,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-010",
+        "end_to_end_latency_ms": 183.02,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 174.576,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.245,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 179.194,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.605,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.53,
+          "inference_call_count": 10,
+          "input_tokens": 1000,
+          "other_provider_calls": 0,
+          "output_tokens": 400,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 10,
+          "primary_provider_evaluation_ms": 0.101,
+          "provider_ms": 0.101,
+          "retrieval_ms": 174.576,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 174.576,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.245,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 179.19360008090734,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.605,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.53,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.101,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-011",
+        "end_to_end_latency_ms": 214.262,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 208.963,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.067,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 213.325,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.991,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.574,
+          "inference_call_count": 11,
+          "input_tokens": 1100,
+          "other_provider_calls": 0,
+          "output_tokens": 440,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 11,
+          "primary_provider_evaluation_ms": 0.064,
+          "provider_ms": 0.064,
+          "retrieval_ms": 208.963,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 208.963,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.067,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 213.32480001728982,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.991,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.574,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.064,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-012",
+        "end_to_end_latency_ms": 203.005,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 198.65,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.071,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 202.656,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.917,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.651,
+          "inference_call_count": 12,
+          "input_tokens": 1200,
+          "other_provider_calls": 0,
+          "output_tokens": 480,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 12,
+          "primary_provider_evaluation_ms": 0.068,
+          "provider_ms": 0.068,
+          "retrieval_ms": 198.65,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 198.65,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.071,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 202.6556000346318,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.917,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.651,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.068,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-013",
+        "end_to_end_latency_ms": 206.487,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 201.472,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.088,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 205.511,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.844,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.432,
+          "inference_call_count": 13,
+          "input_tokens": 1300,
+          "other_provider_calls": 0,
+          "output_tokens": 520,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 13,
+          "primary_provider_evaluation_ms": 0.079,
+          "provider_ms": 0.079,
+          "retrieval_ms": 201.472,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 201.472,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.088,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 205.51100000739098,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.844,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.432,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.079,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-014",
+        "end_to_end_latency_ms": 197.998,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 193.63,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.102,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 197.667,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.627,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.554,
+          "inference_call_count": 14,
+          "input_tokens": 1400,
+          "other_provider_calls": 0,
+          "output_tokens": 560,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 14,
+          "primary_provider_evaluation_ms": 0.098,
+          "provider_ms": 0.098,
+          "retrieval_ms": 193.63,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 193.63,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.102,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 197.66710000112653,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.627,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.554,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.098,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-015",
+        "end_to_end_latency_ms": 197.379,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 192.361,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.105,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 197.007,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.941,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.612,
+          "inference_call_count": 15,
+          "input_tokens": 1500,
+          "other_provider_calls": 0,
+          "output_tokens": 600,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 15,
+          "primary_provider_evaluation_ms": 0.088,
+          "provider_ms": 0.088,
+          "retrieval_ms": 192.361,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 192.361,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.105,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 197.00689997989684,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.941,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.612,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.088,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-016",
+        "end_to_end_latency_ms": 199.683,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 194.79,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.115,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 199.405,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 2.331,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.464,
+          "inference_call_count": 16,
+          "input_tokens": 1600,
+          "other_provider_calls": 0,
+          "output_tokens": 640,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 16,
+          "primary_provider_evaluation_ms": 0.071,
+          "provider_ms": 0.071,
+          "retrieval_ms": 194.79,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 194.79,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.115,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 199.40469996072352,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 2.331,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.464,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.071,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-017",
+        "end_to_end_latency_ms": 220.393,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 215.749,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.094,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 220.07,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.923,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.386,
+          "inference_call_count": 17,
+          "input_tokens": 1700,
+          "other_provider_calls": 0,
+          "output_tokens": 680,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 17,
+          "primary_provider_evaluation_ms": 0.066,
+          "provider_ms": 0.066,
+          "retrieval_ms": 215.749,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 215.749,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.094,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 220.0704999268055,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.923,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.386,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.066,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-018",
+        "end_to_end_latency_ms": 209.06,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 204.389,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.068,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 208.777,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 2.013,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.415,
+          "inference_call_count": 18,
+          "input_tokens": 1800,
+          "other_provider_calls": 0,
+          "output_tokens": 720,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 18,
+          "primary_provider_evaluation_ms": 0.062,
+          "provider_ms": 0.062,
+          "retrieval_ms": 204.389,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 204.389,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.068,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 208.77710008062422,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 2.013,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.415,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.062,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-019",
+        "end_to_end_latency_ms": 207.393,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 203.417,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.073,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 206.998,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.437,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.444,
+          "inference_call_count": 19,
+          "input_tokens": 1900,
+          "other_provider_calls": 0,
+          "output_tokens": 760,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 19,
+          "primary_provider_evaluation_ms": 0.081,
+          "provider_ms": 0.081,
+          "retrieval_ms": 203.417,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 203.417,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.073,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 206.99799992144108,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.437,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.444,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.081,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-020",
+        "end_to_end_latency_ms": 288.975,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 283.768,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.1,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 288.634,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 2.105,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.578,
+          "inference_call_count": 20,
+          "input_tokens": 2000,
+          "other_provider_calls": 0,
+          "output_tokens": 800,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 20,
+          "primary_provider_evaluation_ms": 0.086,
+          "provider_ms": 0.086,
+          "retrieval_ms": 283.768,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 283.768,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.1,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 288.63389999605715,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 2.105,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.578,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.086,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-021",
+        "end_to_end_latency_ms": 205.947,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 201.816,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.066,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 205.54,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.661,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.434,
+          "inference_call_count": 21,
+          "input_tokens": 2100,
+          "other_provider_calls": 0,
+          "output_tokens": 840,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 21,
+          "primary_provider_evaluation_ms": 0.059,
+          "provider_ms": 0.059,
+          "retrieval_ms": 201.816,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 201.816,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.066,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 205.53960010875016,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.661,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.434,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.059,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-022",
+        "end_to_end_latency_ms": 169.076,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 162.114,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.187,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 166.061,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.813,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.38,
+          "inference_call_count": 22,
+          "input_tokens": 2200,
+          "other_provider_calls": 0,
+          "output_tokens": 880,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 22,
+          "primary_provider_evaluation_ms": 0.069,
+          "provider_ms": 0.069,
+          "retrieval_ms": 162.114,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 162.114,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.187,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 166.06050007976592,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.813,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.38,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.069,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-023",
+        "end_to_end_latency_ms": 205.389,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 201.408,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.083,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 204.639,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.32,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.398,
+          "inference_call_count": 23,
+          "input_tokens": 2300,
+          "other_provider_calls": 0,
+          "output_tokens": 920,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 23,
+          "primary_provider_evaluation_ms": 0.071,
+          "provider_ms": 0.071,
+          "retrieval_ms": 201.408,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 201.408,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.083,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 204.63890000246465,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.32,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.398,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.071,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-024",
+        "end_to_end_latency_ms": 200.519,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 195.971,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.105,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 200.187,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.664,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.556,
+          "inference_call_count": 24,
+          "input_tokens": 2400,
+          "other_provider_calls": 0,
+          "output_tokens": 960,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 24,
+          "primary_provider_evaluation_ms": 0.084,
+          "provider_ms": 0.084,
+          "retrieval_ms": 195.971,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 195.971,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.105,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 200.18719998188317,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.664,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.556,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.084,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-025",
+        "end_to_end_latency_ms": 215.734,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 210.456,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.105,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 214.73,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.724,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.525,
+          "inference_call_count": 25,
+          "input_tokens": 2500,
+          "other_provider_calls": 0,
+          "output_tokens": 1000,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 25,
+          "primary_provider_evaluation_ms": 0.101,
+          "provider_ms": 0.101,
+          "retrieval_ms": 210.456,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 210.456,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.105,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 214.73030000925064,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.724,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.525,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.101,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-026",
+        "end_to_end_latency_ms": 222.04,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 217.385,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.071,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 221.782,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.913,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.388,
+          "inference_call_count": 26,
+          "input_tokens": 2600,
+          "other_provider_calls": 0,
+          "output_tokens": 1040,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 26,
+          "primary_provider_evaluation_ms": 0.07,
+          "provider_ms": 0.07,
+          "retrieval_ms": 217.385,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 217.385,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.071,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 221.78219992201775,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.913,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.388,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.07,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-027",
+        "end_to_end_latency_ms": 215.262,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 210.865,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.099,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 214.986,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.573,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.55,
+          "inference_call_count": 27,
+          "input_tokens": 2700,
+          "other_provider_calls": 0,
+          "output_tokens": 1080,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 27,
+          "primary_provider_evaluation_ms": 0.089,
+          "provider_ms": 0.089,
+          "retrieval_ms": 210.865,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 210.865,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.099,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 214.9855000898242,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.573,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.55,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.089,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-028",
+        "end_to_end_latency_ms": 206.638,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 202.173,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.085,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 206.329,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.892,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.41,
+          "inference_call_count": 28,
+          "input_tokens": 2800,
+          "other_provider_calls": 0,
+          "output_tokens": 1120,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 28,
+          "primary_provider_evaluation_ms": 0.073,
+          "provider_ms": 0.073,
+          "retrieval_ms": 202.173,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 202.173,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.085,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 206.32870006375015,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.892,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.41,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.073,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-029",
+        "end_to_end_latency_ms": 207.272,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 203.383,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.071,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 207.026,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.559,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.377,
+          "inference_call_count": 29,
+          "input_tokens": 2900,
+          "other_provider_calls": 0,
+          "output_tokens": 1160,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 29,
+          "primary_provider_evaluation_ms": 0.09,
+          "provider_ms": 0.09,
+          "retrieval_ms": 203.383,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 203.383,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.071,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 207.02560001518577,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.559,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.377,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.09,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-030",
+        "end_to_end_latency_ms": 196.941,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 192.492,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.098,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 196.639,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.575,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.456,
+          "inference_call_count": 30,
+          "input_tokens": 3000,
+          "other_provider_calls": 0,
+          "output_tokens": 1200,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 30,
+          "primary_provider_evaluation_ms": 0.079,
+          "provider_ms": 0.079,
+          "retrieval_ms": 192.492,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 192.492,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.098,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 196.6392999747768,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.575,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.456,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.079,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-031",
+        "end_to_end_latency_ms": 209.916,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 205.471,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.091,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 209.627,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.827,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.438,
+          "inference_call_count": 31,
+          "input_tokens": 3100,
+          "other_provider_calls": 0,
+          "output_tokens": 1240,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 31,
+          "primary_provider_evaluation_ms": 0.083,
+          "provider_ms": 0.083,
+          "retrieval_ms": 205.471,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 205.471,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.091,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 209.6269999165088,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.827,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.438,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.083,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-032",
+        "end_to_end_latency_ms": 290.868,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 286.966,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.067,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 290.55,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.658,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.437,
+          "inference_call_count": 32,
+          "input_tokens": 3200,
+          "other_provider_calls": 0,
+          "output_tokens": 1280,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 32,
+          "primary_provider_evaluation_ms": 0.06,
+          "provider_ms": 0.06,
+          "retrieval_ms": 286.966,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 286.966,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.067,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 290.549699915573,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.658,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.437,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.06,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-033",
+        "end_to_end_latency_ms": 214.745,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 209.723,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.112,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 214.193,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.639,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.586,
+          "inference_call_count": 33,
+          "input_tokens": 3300,
+          "other_provider_calls": 0,
+          "output_tokens": 1320,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 33,
+          "primary_provider_evaluation_ms": 0.116,
+          "provider_ms": 0.116,
+          "retrieval_ms": 209.723,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 209.723,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.112,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 214.19299999251962,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.639,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.586,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.116,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-034",
+        "end_to_end_latency_ms": 171.002,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 162.894,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.19,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 166.989,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.632,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.442,
+          "inference_call_count": 34,
+          "input_tokens": 3400,
+          "other_provider_calls": 0,
+          "output_tokens": 1360,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 34,
+          "primary_provider_evaluation_ms": 0.085,
+          "provider_ms": 0.085,
+          "retrieval_ms": 162.894,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 162.894,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.19,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 166.98940005153418,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.632,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.442,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.085,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-035",
+        "end_to_end_latency_ms": 188.822,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 183.961,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.085,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 187.962,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.674,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.478,
+          "inference_call_count": 35,
+          "input_tokens": 3500,
+          "other_provider_calls": 0,
+          "output_tokens": 1400,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 35,
+          "primary_provider_evaluation_ms": 0.073,
+          "provider_ms": 0.073,
+          "retrieval_ms": 183.961,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 183.961,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.085,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 187.96180002391338,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.674,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.478,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.073,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-036",
+        "end_to_end_latency_ms": 203.115,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 199.116,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.075,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 202.839,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.452,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.465,
+          "inference_call_count": 36,
+          "input_tokens": 3600,
+          "other_provider_calls": 0,
+          "output_tokens": 1440,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 36,
+          "primary_provider_evaluation_ms": 0.087,
+          "provider_ms": 0.087,
+          "retrieval_ms": 199.116,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 199.116,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.075,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 202.8392000356689,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.452,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.465,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.087,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-037",
+        "end_to_end_latency_ms": 197.897,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 193.403,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.069,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 197.078,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.695,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.354,
+          "inference_call_count": 37,
+          "input_tokens": 3700,
+          "other_provider_calls": 0,
+          "output_tokens": 1480,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 37,
+          "primary_provider_evaluation_ms": 0.063,
+          "provider_ms": 0.063,
+          "retrieval_ms": 193.403,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 193.403,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.069,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 197.07840005867183,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.695,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.354,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.063,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-038",
+        "end_to_end_latency_ms": 208.161,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 203.967,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.069,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 207.925,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.863,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.396,
+          "inference_call_count": 38,
+          "input_tokens": 3800,
+          "other_provider_calls": 0,
+          "output_tokens": 1520,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 38,
+          "primary_provider_evaluation_ms": 0.064,
+          "provider_ms": 0.064,
+          "retrieval_ms": 203.967,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 203.967,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.069,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 207.92509999591857,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.863,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.396,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.064,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-039",
+        "end_to_end_latency_ms": 194.393,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 188.961,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.099,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 193.462,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.654,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.675,
+          "inference_call_count": 39,
+          "input_tokens": 3900,
+          "other_provider_calls": 0,
+          "output_tokens": 1560,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 39,
+          "primary_provider_evaluation_ms": 0.104,
+          "provider_ms": 0.104,
+          "retrieval_ms": 188.961,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 188.961,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.099,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 193.46219999715686,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.654,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.675,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.104,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-040",
+        "end_to_end_latency_ms": 196.529,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 192.838,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.069,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 196.284,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.415,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.357,
+          "inference_call_count": 40,
+          "input_tokens": 4000,
+          "other_provider_calls": 0,
+          "output_tokens": 1600,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 40,
+          "primary_provider_evaluation_ms": 0.061,
+          "provider_ms": 0.061,
+          "retrieval_ms": 192.838,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 192.838,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.069,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 196.2839999468997,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.415,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.357,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.061,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-041",
+        "end_to_end_latency_ms": 207.316,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 203.579,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.067,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 207.059,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.662,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.419,
+          "inference_call_count": 41,
+          "input_tokens": 4100,
+          "other_provider_calls": 0,
+          "output_tokens": 1640,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 41,
+          "primary_provider_evaluation_ms": 0.056,
+          "provider_ms": 0.056,
+          "retrieval_ms": 203.579,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 203.579,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.067,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 207.0590000366792,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.662,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.419,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.056,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-042",
+        "end_to_end_latency_ms": 199.127,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 194.681,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.082,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 198.861,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.81,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.376,
+          "inference_call_count": 42,
+          "input_tokens": 4200,
+          "other_provider_calls": 0,
+          "output_tokens": 1680,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 42,
+          "primary_provider_evaluation_ms": 0.079,
+          "provider_ms": 0.079,
+          "retrieval_ms": 194.681,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 194.681,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.082,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 198.86120001319796,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.81,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.376,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.079,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-043",
+        "end_to_end_latency_ms": 207.676,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 203.427,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.089,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 207.374,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.693,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.503,
+          "inference_call_count": 43,
+          "input_tokens": 4300,
+          "other_provider_calls": 0,
+          "output_tokens": 1720,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 43,
+          "primary_provider_evaluation_ms": 0.07,
+          "provider_ms": 0.07,
+          "retrieval_ms": 203.427,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 203.427,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.089,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 207.3742999928072,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.693,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.503,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.07,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-044",
+        "end_to_end_latency_ms": 263.982,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 259.422,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.088,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 263.675,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.804,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.467,
+          "inference_call_count": 44,
+          "input_tokens": 4400,
+          "other_provider_calls": 0,
+          "output_tokens": 1760,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 44,
+          "primary_provider_evaluation_ms": 0.08,
+          "provider_ms": 0.08,
+          "retrieval_ms": 259.422,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 259.422,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.088,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 263.67509993724525,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.804,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.467,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.08,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-045",
+        "end_to_end_latency_ms": 204.52,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 199.967,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.099,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 204.207,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.57,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.498,
+          "inference_call_count": 45,
+          "input_tokens": 4500,
+          "other_provider_calls": 0,
+          "output_tokens": 1800,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 45,
+          "primary_provider_evaluation_ms": 0.095,
+          "provider_ms": 0.095,
+          "retrieval_ms": 199.967,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 199.967,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.099,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 204.20679997187108,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.57,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.498,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.095,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-046",
+        "end_to_end_latency_ms": 167.654,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 159.464,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.196,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 163.784,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.793,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.408,
+          "inference_call_count": 46,
+          "input_tokens": 4600,
+          "other_provider_calls": 0,
+          "output_tokens": 1840,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 46,
+          "primary_provider_evaluation_ms": 0.078,
+          "provider_ms": 0.078,
+          "retrieval_ms": 159.464,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 159.464,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.196,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 163.78449997864664,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.793,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.408,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.078,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-047",
+        "end_to_end_latency_ms": 205.694,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 199.996,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.14,
+          "embedding_query_calls": 8,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 204.66,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.61,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.656,
+          "inference_call_count": 47,
+          "input_tokens": 4700,
+          "other_provider_calls": 0,
+          "output_tokens": 1880,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 47,
+          "primary_provider_evaluation_ms": 0.114,
+          "provider_ms": 0.114,
+          "retrieval_ms": 199.996,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 199.996,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.14,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 204.66019993182272,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.61,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.656,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.114,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      },
+      {
+        "case_id": "phase45-048",
+        "end_to_end_latency_ms": 207.195,
+        "instrumentation": {
+          "adaptive_retrieval_ms": 201.99,
+          "context_resolution_ms": null,
+          "cost_is_estimate": null,
+          "deterministic_evidence_validation_ms": 0.117,
+          "embedding_query_calls": 7,
+          "embedding_unavailable_calls": 0,
+          "embedding_unavailable_reason": null,
+          "end_to_end_ms": 206.788,
+          "estimated_cost": null,
+          "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+          "evidence_plan_generation_ms": 1.828,
+          "evidence_validation_ms": null,
+          "final_guidance_assembly_ms": 0.573,
+          "inference_call_count": 48,
+          "input_tokens": 4800,
+          "other_provider_calls": 0,
+          "output_tokens": 1920,
+          "prerequisite_validation_ms": null,
+          "primary_evaluation_calls": 48,
+          "primary_provider_evaluation_ms": 0.087,
+          "provider_ms": 0.087,
+          "retrieval_ms": 201.99,
+          "semantic_verification_calls": 0,
+          "semantic_verification_ms": null,
+          "stage_status": {
+            "adaptive_retrieval": {
+              "elapsed_ms": 201.99,
+              "status": "executed"
+            },
+            "context_resolution": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "deterministic_evidence_validation": {
+              "elapsed_ms": 0.117,
+              "status": "executed"
+            },
+            "end_to_end": {
+              "elapsed_ms": 206.78789995145053,
+              "status": "executed"
+            },
+            "evidence_plan_generation": {
+              "elapsed_ms": 1.828,
+              "status": "executed"
+            },
+            "final_guidance_assembly": {
+              "elapsed_ms": 0.573,
+              "status": "executed"
+            },
+            "prerequisite_validation": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            },
+            "primary_provider_evaluation": {
+              "elapsed_ms": 0.087,
+              "status": "executed"
+            },
+            "semantic_verification": {
+              "elapsed_ms": null,
+              "reason": "semantic_verification_disabled",
+              "status": "skipped"
+            },
+            "supporting_artifact_processing": {
+              "elapsed_ms": null,
+              "status": "not_measured"
+            }
+          },
+          "supporting_artifact_processing_ms": null,
+          "termination": "completed",
+          "usage_unavailable_reason": null
+        },
+        "model": "offline-provider",
+        "provider": "mock-phase45",
+        "status": "executed"
+      }
+    ],
+    "executed_case_count": 48,
+    "inference_performed": true,
+    "live_inference": false,
+    "provider_identity": {
+      "model": "offline-provider",
+      "name": "mock-phase45"
+    },
+    "skipped_case_count": 0,
+    "status": "pass",
+    "total_inference_calls": 48
+  },
+  "execution_mode": "mocked",
+  "known_limitations": [
+    "Synthetic benchmark results are not real-world company accuracy.",
+    "Mocked-provider outcomes are not live AI accuracy.",
+    "Semantic correctness requires separate human review.",
+    "Supporting images are explicitly not visually evaluated unless a human image review adds labels.",
+    "No live or paid inference calls are authorized."
+  ],
+  "live_inference": false,
+  "metric_definitions": {
+    "appropriate_abstention": "Insufficient-evidence cases where the result abstains / insufficient-evidence cases.",
+    "conflict_detection_correctness": "Conflict cases detected correctly / conflict-labeled cases.",
+    "exact_reference_version_correctness": "Cases where every required exact reference/version pin matches / cases with exact-version labels.",
+    "fabricated_citation_rate": "Human-reviewed findings with invented or non-locator citations / reviewed findings.",
+    "finding_correctness": "Human-reviewed findings exactly matching reviewed labels / reviewed findings.",
+    "forbidden_source_retrieval_rate": "Forbidden source/version pairs retrieved / cases containing forbidden labels.",
+    "locator_validity": "Deterministically valid reference locators / locators presented.",
+    "macro_f1": "Arithmetic mean of per-state F1; null when no states have evaluated pairs.",
+    "per_state_precision": "True positives / (true positives + false positives) per state; null on zero denominator.",
+    "per_state_recall": "True positives / (true positives + false negatives) per state; null on zero denominator.",
+    "precision_at_k": "Intersection of expected and retrieved (source ID, exact version) pairs in top k / number of retrieved pairs; 0.0 when k is zero.",
+    "recall_at_k": "Intersection of expected and retrieved (source ID, exact version) pairs in top k / expected pair count; null for no expected pairs.",
+    "responsibility_state_accuracy": "Correct predicted responsibility states / labeled responsibility predictions.",
+    "sufficiency_state_correctness": "Predicted sufficiency states exactly matching labels / labeled sufficiency predictions.",
+    "unsupported_claim_rate": "Unsupported human-reviewed findings / reviewed findings."
+  },
+  "model_provider_identity": {
+    "model": "offline-provider",
+    "name": "mock-phase45"
+  },
+  "reviewed_case_count": 0,
+  "skipped_case_count": 0,
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

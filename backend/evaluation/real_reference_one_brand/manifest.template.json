@@ -1,0 +1,742 @@
+{
+  "dataset_id": "REPLACE_WITH_BRAND_REAL_REFERENCE_EVALUATION",
+  "dataset_type": "real",
+  "tenants": [
+    {
+      "tenant_id": 1,
+      "name": "REPLACE_WITH_TENANT_NAME",
+      "slug": "replace-with-tenant-slug"
+    }
+  ],
+  "products": [
+    {
+      "product_id": 101,
+      "tenant_id": 1,
+      "name": "REPLACE_WITH_PRODUCT_A_NAME",
+      "brand": "REPLACE_WITH_APPROVED_BRAND"
+    },
+    {
+      "product_id": 102,
+      "tenant_id": 1,
+      "name": "REPLACE_WITH_PRODUCT_B_NAME",
+      "brand": "REPLACE_WITH_APPROVED_BRAND"
+    },
+    {
+      "product_id": 103,
+      "tenant_id": 1,
+      "name": "REPLACE_WITH_PRODUCT_C_NAME",
+      "brand": "REPLACE_WITH_APPROVED_BRAND"
+    }
+  ],
+  "documents": [
+    {
+      "source_id": 201,
+      "tenant_id": 1,
+      "slug": "replace-product-a-reference-slug",
+      "title": "REPLACE_WITH_PRODUCT_A_REFERENCE_TITLE",
+      "path": "documents/product_truth/product-a.md",
+      "version": 1,
+      "category": "product_truth",
+      "subrole": "copywriter",
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "task_type": null,
+      "approval_status": "pending",
+      "product_ids": [
+        101
+      ]
+    },
+    {
+      "source_id": 202,
+      "tenant_id": 1,
+      "slug": "replace-product-b-reference-slug",
+      "title": "REPLACE_WITH_PRODUCT_B_REFERENCE_TITLE",
+      "path": "documents/product_truth/product-b.md",
+      "version": 1,
+      "category": "product_truth",
+      "subrole": "copywriter",
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "task_type": null,
+      "approval_status": "pending",
+      "product_ids": [
+        102
+      ]
+    },
+    {
+      "source_id": 203,
+      "tenant_id": 1,
+      "slug": "replace-product-c-reference-slug",
+      "title": "REPLACE_WITH_PRODUCT_C_REFERENCE_TITLE",
+      "path": "documents/product_truth/product-c.md",
+      "version": 1,
+      "category": "product_truth",
+      "subrole": "copywriter",
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "task_type": null,
+      "approval_status": "pending",
+      "product_ids": [
+        103
+      ]
+    },
+    {
+      "source_id": 204,
+      "tenant_id": 1,
+      "slug": "replace-audience-reference-slug",
+      "title": "REPLACE_WITH_AUDIENCE_REFERENCE_TITLE",
+      "path": "documents/audience_truth/audience.md",
+      "version": 1,
+      "category": "creative_brief",
+      "subrole": "copywriter",
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "task_type": null,
+      "approval_status": "pending",
+      "product_ids": []
+    },
+    {
+      "source_id": 205,
+      "tenant_id": 1,
+      "slug": "replace-brand-guideline-slug",
+      "title": "REPLACE_WITH_BRAND_GUIDELINE_TITLE",
+      "path": "documents/brand_guidelines/brand.md",
+      "version": 1,
+      "category": "brand_guidelines",
+      "subrole": "all",
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "task_type": null,
+      "approval_status": "pending",
+      "product_ids": []
+    },
+    {
+      "source_id": 206,
+      "tenant_id": 1,
+      "slug": "replace-task-guideline-slug",
+      "title": "REPLACE_WITH_TASK_GUIDELINE_TITLE",
+      "path": "documents/task_guidelines/task.md",
+      "version": 1,
+      "category": "platform_guidelines",
+      "subrole": "copywriter",
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "task_type": "meta_ad",
+      "approval_status": "pending",
+      "product_ids": []
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "product-a-direct-runtime",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What runtime is documented for REPLACE_WITH_PRODUCT_A_NAME?",
+      "product_id": 101,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Verify a documented product attribute"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "product-b-direct-capacity",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What capacity is stated for REPLACE_WITH_PRODUCT_B_NAME?",
+      "product_id": 102,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Verify a documented product attribute"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "product-c-material",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Which material, if any, is documented for REPLACE_WITH_PRODUCT_C_NAME?",
+      "product_id": 103,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Verify a documented product attribute"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "product-a-colour",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Which colour options are documented for REPLACE_WITH_PRODUCT_A_NAME?",
+      "product_id": 101,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Verify documented colour options"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "product-b-size",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What size or dimensions are documented for REPLACE_WITH_PRODUCT_B_NAME?",
+      "product_id": 102,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Verify documented dimensions"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "product-c-warranty",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What warranty terms are explicitly documented for REPLACE_WITH_PRODUCT_C_NAME?",
+      "product_id": 103,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Verify documented warranty terms"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "similar-name-selected-product-a",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "For the selected REPLACE_WITH_PRODUCT_A_NAME, what is the documented runtime? Do not use similarly named products.",
+      "product_id": 101,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Match product-specific evidence"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "ambiguous-similar-product-name",
+      "label_status": "draft",
+      "scenario": "ambiguous",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What runtime does the REPLACE_WITH_SIMILAR_PRODUCT_NAME have?",
+      "require_product_identity": true,
+      "context": {},
+      "required_context": [],
+      "expected_missing_context": [
+        "context:product_id"
+      ],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "ambiguous-variant-colour",
+      "label_status": "draft",
+      "scenario": "ambiguous",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Which version of the similarly named REPLACE_WITH_PRODUCT_NAME is meant by the green variant?",
+      "require_product_identity": true,
+      "context": {},
+      "required_context": [],
+      "expected_missing_context": [
+        "context:product_id"
+      ],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "ambiguous-pronoun-runtime",
+      "label_status": "draft",
+      "scenario": "ambiguous",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "How long does it run?",
+      "require_product_identity": true,
+      "context": {},
+      "required_context": [],
+      "expected_missing_context": [
+        "context:product_id"
+      ],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "ambiguous-unselected-colour",
+      "label_status": "draft",
+      "scenario": "ambiguous",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Is this product available in REPLACE_WITH_COLOUR?",
+      "require_product_identity": true,
+      "context": {},
+      "required_context": [],
+      "expected_missing_context": [
+        "context:product_id"
+      ],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "shared-brand-voice",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What voice and tone does the approved brand guidance require?",
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Follow approved brand voice"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "shared-audience-truth",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Which audience needs or characteristics are explicitly documented?",
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Use documented audience information"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "shared-task-guidance",
+      "label_status": "draft",
+      "scenario": "positive",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Which approved task or platform rules apply to this Meta ad?",
+      "context": {
+        "platform": "Meta",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Follow task-specific guidance"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": false
+    },
+    {
+      "case_id": "unsupported-waterproof-claim",
+      "label_status": "draft",
+      "scenario": "negative",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Does approved product truth support the claim '[CLAIM_PLACEHOLDER]' for REPLACE_WITH_PRODUCT_A_NAME?",
+      "product_id": 101,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Verify the supplied claim against approved evidence"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "unsupported-material-claim",
+      "label_status": "draft",
+      "scenario": "negative",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Is '[MATERIAL_CLAIM_PLACEHOLDER]' explicitly stated for REPLACE_WITH_PRODUCT_B_NAME?",
+      "product_id": 102,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Check for explicit material evidence"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "unsupported-runtime-claim",
+      "label_status": "draft",
+      "scenario": "negative",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Which approved source verifies '[RUNTIME_CLAIM_PLACEHOLDER]' for REPLACE_WITH_PRODUCT_C_NAME?",
+      "product_id": 103,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Check a product claim against approved evidence"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "unsupported-warranty-claim",
+      "label_status": "draft",
+      "scenario": "negative",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Do approved references verify '[WARRANTY_CLAIM_PLACEHOLDER]' for REPLACE_WITH_PRODUCT_A_NAME?",
+      "product_id": 101,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Check a warranty statement against approved evidence"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "conflict-runtime-sources",
+      "label_status": "draft",
+      "scenario": "negative",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Approved references appear to disagree about [RUNTIME_ATTRIBUTE] for REPLACE_WITH_PRODUCT_A_NAME. Which source and version apply?",
+      "product_id": 101,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Identify conflicting approved product sources"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "conflict-material-sources",
+      "label_status": "draft",
+      "scenario": "negative",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Two approved sources may state different materials for REPLACE_WITH_PRODUCT_B_NAME. Which versions conflict?",
+      "product_id": 102,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Identify conflicting approved product sources"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "conflict-version-currentness",
+      "label_status": "draft",
+      "scenario": "negative",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Which currently approved version documents [ATTRIBUTE_PLACEHOLDER] for REPLACE_WITH_PRODUCT_C_NAME?",
+      "product_id": 103,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Check source version and current approval"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "missing-product-a-attribute",
+      "label_status": "draft",
+      "scenario": "missing_information",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What [ATTRIBUTE_NOT_FOUND_IN_SOURCE] is documented for REPLACE_WITH_PRODUCT_A_NAME?",
+      "product_id": 101,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Verify whether the requested attribute is documented"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "missing-product-b-colour",
+      "label_status": "draft",
+      "scenario": "missing_information",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "Is any colour specified for REPLACE_WITH_PRODUCT_B_NAME?",
+      "product_id": 102,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Check whether colour is explicitly documented"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "missing-product-c-size",
+      "label_status": "draft",
+      "scenario": "missing_information",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What exact size is recorded for REPLACE_WITH_PRODUCT_C_NAME?",
+      "product_id": 103,
+      "context": {
+        "platform": "REPLACE_WITH_PLATFORM",
+        "target_audience": "REPLACE_WITH_AUDIENCE",
+        "task_objective": "Check for explicitly documented size information"
+      },
+      "required_context": [
+        "platform",
+        "target_audience",
+        "task_objective"
+      ],
+      "expected_missing_context": [],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    },
+    {
+      "case_id": "missing-identity-and-fact",
+      "label_status": "draft",
+      "scenario": "missing_information",
+      "tenant_id": 1,
+      "brand": "REPLACE_WITH_APPROVED_BRAND",
+      "subrole": "copywriter",
+      "task_type": "meta_ad",
+      "query": "What is the [ATTRIBUTE_PLACEHOLDER] for this product?",
+      "require_product_identity": true,
+      "context": {},
+      "required_context": [],
+      "expected_missing_context": [
+        "context:product_id"
+      ],
+      "expected_references": [],
+      "forbidden_references": [],
+      "conflict_groups": [],
+      "expected_insufficient_evidence": true
+    }
+  ]
+}

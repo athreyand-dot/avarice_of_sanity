@@ -1,0 +1,24 @@
+{
+  "name": "@kalai/integration-sdk",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Server-side Node.js SDK for Kalai v1 work ingestion and explicit guidance",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "node": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node ../kalai-frontend/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "typecheck": "node ../kalai-frontend/node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "test": "node tests/unit.test.mjs",
+    "test:integration": "node tests/integration.test.mjs"
+  }
+}

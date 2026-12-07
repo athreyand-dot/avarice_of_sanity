@@ -1,0 +1,63 @@
+# Exclusion-first baseline for the Kalai workspace.
+# Secrets and runtime configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Databases and recovery media
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+**/recovery_backups/
+**/backups/
+**/backup/
+
+# Employee data, uploads and generated storage
+**/storage/
+**/uploads/
+**/employee-data/
+**/employee_exports/
+*.csv
+*.xlsx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# Dependencies and generated build/runtime artifacts
+.venv/
+**/.venv/
+node_modules/
+**/dist/
+**/build/
+**/.vite/
+**/coverage/
+.pytest_cache/
+**/.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.phase6-maintenance-*/
+playwright-artifacts/
+test-results/
+*.tgz
+*.log
+
+# IDE and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

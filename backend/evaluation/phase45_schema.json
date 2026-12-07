@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 4.5 Universal Evaluation Benchmark",
+  "type": "object",
+  "required": [
+    "dataset_type",
+    "manifest_version",
+    "dataset_version",
+    "review_gate",
+    "live_model_allowed",
+    "case_count",
+    "industry_distribution",
+    "cases"
+  ],
+  "properties": {
+    "dataset_type": {"const": "synthetic"},
+    "manifest_version": {"type": "string", "minLength": 1},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "review_gate": {"const": "DRAFT"},
+    "live_model_allowed": {"const": false},
+    "case_count": {"const": 48},
+    "industry_distribution": {
+      "type": "object",
+      "required": ["Marketing", "Manufacturing", "Software", "Accounting"],
+      "properties": {
+        "Marketing": {"const": 12},
+        "Manufacturing": {"const": 12},
+        "Software": {"const": 12},
+        "Accounting": {"const": 12}
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 48,
+      "maxItems": 48,
+      "items": {"$ref": "#/$defs/case"}
+    }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "dataset_version",
+        "category",
+        "scenario",
+        "status",
+        "professional_role",
+        "responsibility_definitions",
+        "task",
+        "rubric",
+        "submission",
+        "approved_references",
+        "expected_responsibility_states",
+        "expected_findings",
+        "acceptable_evidence",
+        "forbidden_evidence",
+        "expected_sufficiency_states",
+        "expected_uncertainty_or_conflict",
+        "source_hashes",
+        "reviewer_status",
+        "review",
+        "adjudication_history",
+        "fixture_keys",
+        "fixture_hash"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^phase45-[0-9]{3}$"},
+        "dataset_version": {"type": "string"},
+        "category": {"enum": ["Marketing", "Manufacturing", "Software", "Accounting"]},
+        "scenario": {"type": "string"},
+        "status": {"const": "DRAFT"},
+        "professional_role": {"type": "object"},
+        "responsibility_definitions": {"type": "array", "minItems": 1},
+        "task": {"type": "object"},
+        "rubric": {"type": "object"},
+        "submission": {"type": "object"},
+        "approved_references": {"type": "array", "minItems": 1},
+        "expected_responsibility_states": {"type": "array", "minItems": 1},
+        "expected_findings": {"type": "array", "minItems": 1},
+        "acceptable_evidence": {"type": "array"},
+        "forbidden_evidence": {"type": "array"},
+        "acceptable_evidence_marker": {
+          "enum": ["explicitly-reviewed-not-applicable"]
+        },
+        "forbidden_evidence_marker": {
+          "enum": ["explicitly-reviewed-not-applicable"]
+        },
+        "expected_sufficiency_states": {"type": "array", "minItems": 1},
+        "expected_uncertainty_or_conflict": {"type": "string"},
+        "source_hashes": {"type": "object"},
+        "reviewer_status": {"const": "unreviewed"},
+        "review": {
+          "type": "object",
+          "required": ["approval_status"],
+          "properties": {
+            "approval_status": {"const": "DRAFT"}
+          }
+        },
+        "adjudication_history": {"type": "array"},
+        "fixture_keys": {"type": "object"},
+        "fixture_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}
