@@ -2,6 +2,25 @@
 
 Status: prepared; no deployment, migration, Git operation or live integration is authorized.
 
+## 2026-12-07 execution record
+
+| Area | Result | Observed evidence |
+|---|---|---|
+| Git baseline | PASS | Local `main` initialized; 257 safe source/documentation files committed; zero remotes; databases, `.env`, recovery backups, uploads, storage, dependencies and build artifacts excluded. |
+| Secret/staged scan | PASS | No AWS, Groq-key, private-key or embedded-password patterns were found in committed source; `.env.example` is the only environment template. The real `.env` was not opened or committed. |
+| PostgreSQL fresh migration | PASS | PostgreSQL 17.5 loopback cluster migrated cleanly through `0033_phase8_host_feedback`; Alembic reported no drift. |
+| PostgreSQL populated migration | PASS | Synthetic tenant/user/membership rows remained usable while upgrading `0031 -> 0032 -> 0033`. |
+| PostgreSQL constraints/immutability | PASS | Feedback and host-feedback update triggers, tenant/fingerprint unique indexes and partial active-scope index were observed. |
+| PostgreSQL Phase 8/recovery | PASS | 18 Phase 8/migration tests passed, 1 skipped; 14 recovery tests passed. |
+| PostgreSQL performance | PASS for synthetic scope | Active lookup: 56 SQL statements, 52.0 ms; 10 sources + 4 holdout: 56 SQL statements, p50 46.2 ms, p95 57.1 ms; 4-worker concurrency passed in the Phase 8 suite. |
+| Backup/restore/sanitize | PASS | Synthetic custom-format dump restored at `0033`; tenant/user rows survived; restore learning/discovery sanitization reported 0 remaining policies and 0 derived records. |
+| SDK | PASS | 16 SDK unit tests passed; dedicated SDK fixture passed 6 integration, 3 guidance and 2 passive scenarios. `--phase67-only` passed 3 Node host tests and 7 enclosing Python scenarios. |
+| Frontend/browser | PASS | Lint and build passed; 2 fresh Phase 8 Playwright tests passed. |
+| Production/paid providers | GATED | No Groq, MinIO, live host or employee pilot was activated. |
+| Deployment and active migration | GATED | No active database or production service was changed. |
+
+The baseline commit is `6ee03b6ebc6148f018bbeda308dcbfd434576d14`. PostgreSQL migration-safety fixes made after that commit remain the final reviewed release commit.
+
 ## Release boundary
 
 Freeze the deterministic Phase 8 scope at schema `0033_phase8_host_feedback`. Do not implement later roadmap phases or alter the accepted architecture:

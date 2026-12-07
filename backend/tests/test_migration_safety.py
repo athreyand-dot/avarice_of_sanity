@@ -5,7 +5,10 @@ import uuid
 
 import pytest
 
-from app.migration_safety import validate_disposable_migration_target
+from app.migration_safety import (
+    validate_disposable_migration_target,
+    validate_disposable_postgres_migration_target,
+)
 
 
 def _arguments(path: Path) -> dict[str, str]:
@@ -22,6 +25,25 @@ def test_accepts_exact_disposable_sqlite_target_under_temp():
     path = Path(tempfile.gettempdir()).resolve() / "kalai-disposable-check.db"
     path.parent.mkdir(parents=True, exist_ok=True)
     assert validate_disposable_migration_target(**_arguments(path)) == path
+
+
+def test_accepts_only_explicit_loopback_postgresql_test_target():
+    args = {
+        "database_url": "postgresql+psycopg://postgres@127.0.0.1:55432/kalai_phase8",
+        "allow_disposable_migration": "1",
+        "dotenv_disabled": "1",
+        "environment": "test",
+    }
+    assert validate_disposable_postgres_migration_target(**args) == args["database_url"]
+
+    with pytest.raises(RuntimeError, match="loopback host"):
+        validate_disposable_postgres_migration_target(
+            **{**args, "database_url": "postgresql+psycopg://postgres@db.example.test/kalai_phase8"}
+        )
+    with pytest.raises(RuntimeError, match="test prefix"):
+        validate_disposable_postgres_migration_target(
+            **{**args, "database_url": "postgresql+psycopg://postgres@127.0.0.1:55432/production"}
+        )
 
 
 @pytest.mark.parametrize(

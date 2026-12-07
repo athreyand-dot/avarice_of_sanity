@@ -104,3 +104,29 @@ def validate_disposable_migration_target(
     if not actual_path.parent.is_dir():
         raise RuntimeError("The disposable migration database parent directory must already exist.")
     return actual_path
+
+
+def validate_disposable_postgres_migration_target(
+    *,
+    database_url: str,
+    allow_disposable_migration: str | None,
+    dotenv_disabled: str | None,
+    environment: str,
+) -> str:
+    if allow_disposable_migration != "1":
+        raise RuntimeError("Set KALAI_ALLOW_DISPOSABLE_MIGRATION=1 to run migrations.")
+    if (dotenv_disabled or "").strip().lower() not in _TRUE_VALUES:
+        raise RuntimeError("PYTHON_DOTENV_DISABLED must be enabled for migrations.")
+    if environment.strip().lower() != "test":
+        raise RuntimeError("Migrations are allowed only with ENVIRONMENT=test.")
+
+    url = make_url(database_url)
+    if url.get_backend_name() not in {"postgresql", "postgresql+psycopg"}:
+        raise RuntimeError("PostgreSQL migration target must use a PostgreSQL URL.")
+    host = (url.host or "").strip().lower()
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        raise RuntimeError("Disposable PostgreSQL migrations require a loopback host.")
+    database = (url.database or "").strip().lower()
+    if not database.startswith(("kalai_phase8", "kalai_test", "kalai_disposable")):
+        raise RuntimeError("Disposable PostgreSQL database name must start with a Kalai test prefix.")
+    return database_url

@@ -24,10 +24,21 @@ os.environ["STORAGE_PATH"] = str(
 
 def pytest_collection_finish(session):
     from app.database import engine
-    from app.migration_safety import validate_isolated_sqlite_database_url
+    from app.migration_safety import (
+        validate_disposable_postgres_migration_target,
+        validate_isolated_sqlite_database_url,
+    )
 
     try:
-        validate_isolated_sqlite_database_url(str(engine.url))
+        if engine.url.get_backend_name() in {"postgresql", "postgresql+psycopg"}:
+            validate_disposable_postgres_migration_target(
+                database_url=str(engine.url),
+                allow_disposable_migration=os.getenv("KALAI_ALLOW_DISPOSABLE_MIGRATION"),
+                dotenv_disabled=os.getenv("PYTHON_DOTENV_DISABLED"),
+                environment=os.getenv("ENVIRONMENT", ""),
+            )
+        else:
+            validate_isolated_sqlite_database_url(str(engine.url))
     except RuntimeError as exc:
         raise pytest.UsageError(f"Unsafe backend test database: {exc}") from exc
 

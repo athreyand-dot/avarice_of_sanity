@@ -10,20 +10,31 @@ if os.getenv("PYTHON_DOTENV_DISABLED", "").strip().lower() not in {"1", "true", 
 from app import learning_models, models
 from app.config import settings
 from app.database import Base
-from app.migration_safety import validate_disposable_migration_target
+from app.migration_safety import (
+    validate_disposable_migration_target,
+    validate_disposable_postgres_migration_target,
+)
 
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 database_url = settings.DATABASE_URL
-validate_disposable_migration_target(
-    database_url=database_url,
-    declared_path=os.getenv("KALAI_DISPOSABLE_DATABASE_PATH"),
-    allow_disposable_migration=os.getenv("KALAI_ALLOW_DISPOSABLE_MIGRATION"),
-    dotenv_disabled=os.getenv("PYTHON_DOTENV_DISABLED"),
-    environment=settings.ENVIRONMENT,
-)
+if database_url.startswith(("postgresql://", "postgresql+psycopg://")):
+    validate_disposable_postgres_migration_target(
+        database_url=database_url,
+        allow_disposable_migration=os.getenv("KALAI_ALLOW_DISPOSABLE_MIGRATION"),
+        dotenv_disabled=os.getenv("PYTHON_DOTENV_DISABLED"),
+        environment=settings.ENVIRONMENT,
+    )
+else:
+    validate_disposable_migration_target(
+        database_url=database_url,
+        declared_path=os.getenv("KALAI_DISPOSABLE_DATABASE_PATH"),
+        allow_disposable_migration=os.getenv("KALAI_ALLOW_DISPOSABLE_MIGRATION"),
+        dotenv_disabled=os.getenv("PYTHON_DOTENV_DISABLED"),
+        environment=settings.ENVIRONMENT,
+    )
 if database_url.startswith("postgresql://"):
     database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
 config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
@@ -58,6 +69,17 @@ def run_migrations_online() -> None:
                 cursor.close()
 
     with connectable.connect() as connection:
+        if connection.dialect.name == "postgresql":
+            connection.exec_driver_sql(
+                "CREATE TABLE IF NOT EXISTS alembic_version "
+                "(version_num VARCHAR(255) NOT NULL, "
+                "CONSTRAINT alembic_version_pkc PRIMARY KEY (version_num))"
+            )
+            connection.exec_driver_sql(
+                "ALTER TABLE alembic_version "
+                "ALTER COLUMN version_num TYPE VARCHAR(255)"
+            )
+            connection.commit()
         if (
             connection.dialect.name == "sqlite"
             and connection.exec_driver_sql("PRAGMA foreign_keys").scalar_one() != 1
