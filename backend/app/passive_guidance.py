@@ -442,19 +442,21 @@ def _host_feedback(db: Session, request: Request, payload: HostFeedback) -> Host
 
 @router.post("/api/integrations/v1/host-feedback", response_model=HostFeedbackResult)
 async def submit_host_feedback(request: Request, db: Database):
+    headers = {"Cache-Control": "no-store"}
     try:
         payload = await read_external_json(request, HostFeedback, max_bytes=MAX_GUIDANCE_BYTES)
         result = await run_in_threadpool(_host_feedback, db, request, payload)
-        return JSONResponse(result.model_dump(mode="json"), headers={"Cache-Control": "no-store"})
+        return JSONResponse(result.model_dump(mode="json"), headers=headers)
     except (IntelligenceError, HTTPException) as exc:
         await run_in_threadpool(db.rollback)
         outcome = getattr(exc, "code", None) or {
             401: "authentication_denied", 403: "authorization_denied",
-            404: "resource_unavailable", 409: "conflict",
+            404: "resource_unavailable", 409: "conflict", 429: "rate_limited",
         }.get(exc.status_code, "validation_failed")
+        headers.update(getattr(exc, "headers", None) or {})
         return JSONResponse(
             {"error": outcome, "detail": exc.detail if hasattr(exc, "detail") else None},
-            exc.status_code, headers={"Cache-Control": "no-store"},
+            exc.status_code, headers=headers,
         )
 
 

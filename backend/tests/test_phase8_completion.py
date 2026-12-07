@@ -482,3 +482,17 @@ def test_host_feedback_immutability_retention_purge_and_policy_rollback(fixture)
         assert db.query(HostFeedbackEvent).count() == 0
         reset_restored_learning(db)
 
+
+def test_host_feedback_preserves_integration_retry_after(fixture, monkeypatch):
+    client, _, _ = fixture
+    monkeypatch.setattr("app.external_applications._budget.allow", lambda _peer: False)
+
+    response = client.post("/api/integrations/v1/host-feedback", json={
+        "version": "1", "guidance_event_id": "evt-1", "sequence": 1,
+        "ingestion_id": str(uuid4()), "work_id": "synthetic-work", "work_revision": "r1",
+        "operation_id": "review", "finding_id": "a" * 64, "kind": "guidance_accepted",
+    })
+
+    assert response.status_code == 429
+    assert response.headers.get("Retry-After") == "60"
+    assert response.json()["error"] == "rate_limited"
