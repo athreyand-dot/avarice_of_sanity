@@ -55,11 +55,13 @@ def authorize_reference_document(
 
     membership = None
     if user is not None:
-        membership = db.query(Membership).filter(
+        # Read fresh role values for this decision and its audit entry.
+        membership = db.query(Membership.role, Membership.subroles).filter(
             Membership.user_id == user.id,
             Membership.tenant_id == tenant_id,
         ).first()
 
+    actor_role = membership.role if membership is not None else RoleName.USER.value
     roles = _string_values(membership.subroles) if membership is not None else set()
     department_memberships = []
     if user is not None and membership is not None:
@@ -108,15 +110,15 @@ def authorize_reference_document(
     ).hexdigest()
 
     if document.department_id is None:
-        user_role_names = set()
-        if user is not None:
-            user_role_names = {
+        user_role_names = {actor_role.lower()}
+        if user is not None and user.tenant_id != tenant_id:
+            user_role_names.update(
                 role.lower()
                 for (role,) in db.query(Membership.role).filter(
                     Membership.user_id == user.id,
-                    Membership.tenant_id.in_({tenant_id, user.tenant_id}),
+                    Membership.tenant_id == user.tenant_id,
                 ).all()
-            }
+            )
         privileged = bool(user_role_names.intersection({
             RoleName.ADMIN.value,
             RoleName.MEKANIC.value,
@@ -137,7 +139,7 @@ def authorize_reference_document(
                 "legacy_unscoped_reference" if not privileged else "existing_manager_reference_privilege",
                 revision,
             )
-        _record_decision(db, user, tenant_id, document, operation, decision)
+        _record_decision(db, user, tenant_id, document, operation, decision, actor_role=actor_role)
         return decision
 
     if membership is None:
@@ -189,7 +191,7 @@ def authorize_reference_document(
                 False, "department_membership_or_grant", reason, revision,
             )
 
-    _record_decision(db, user, tenant_id, document, operation, decision)
+    _record_decision(db, user, tenant_id, document, operation, decision, actor_role=actor_role)
     return decision
 
 
@@ -200,6 +202,8 @@ def _record_decision(
     document: ReferenceDocument,
     operation: str,
     decision: ResourceAuthorizationDecision,
+    *,
+    actor_role: str | None = None,
 ) -> None:
     if user is None:
         return
@@ -215,11 +219,12 @@ def _record_decision(
     if key in recorded:
         return
     recorded.add(key)
-    membership = db.query(Membership).filter(
-        Membership.user_id == user.id,
-        Membership.tenant_id == tenant_id,
-    ).first()
-    actor_role = membership.role if membership is not None else RoleName.USER.value
+    if actor_role is None:
+        membership_role = db.query(Membership.role).filter(
+            Membership.user_id == user.id,
+            Membership.tenant_id == tenant_id,
+        ).scalar()
+        actor_role = membership_role if membership_role is not None else RoleName.USER.value
     db.add(AuditLog(
         tenant_id=tenant_id,
         actor_user_id=user.id,
