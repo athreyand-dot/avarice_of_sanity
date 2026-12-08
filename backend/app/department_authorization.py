@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from sqlalchemy.orm import Session
@@ -43,56 +45,100 @@ def authorize_reference_document(
     operation: str,
     requested_subrole: str | None = None,
 ) -> ResourceAuthorizationDecision:
+    return authorize_reference_documents(
+        db, user=user, tenant_id=tenant_id, documents=[document],
+        operation=operation, requested_subrole=requested_subrole,
+    )[0]
+
+
+def authorize_reference_documents(
+    db: Session,
+    *,
+    user: User | None,
+    tenant_id: int,
+    documents: Sequence[ReferenceDocument],
+    operation: str,
+    requested_subrole: str | None = None,
+) -> list[ResourceAuthorizationDecision]:
+    """Read current access inputs once for this batch and audit each resource decision."""
     if operation not in REFERENCE_OPERATIONS:
         raise ValueError(f"Unsupported reference operation: {operation}")
+    if not documents:
+        return []
 
-    if document.tenant_id != tenant_id:
-        decision = ResourceAuthorizationDecision(
-            False, "tenant_membership", "company_mismatch", "",
-        )
-        _record_decision(db, user, tenant_id, document, operation, decision)
-        return decision
-
-    membership = None
+    document_ids = [document.id for document in documents if document.tenant_id == tenant_id]
+    memberships = {}
     if user is not None:
-        # Read fresh role values for this decision and its audit entry.
-        membership = db.query(Membership.role, Membership.subroles).filter(
-            Membership.user_id == user.id,
-            Membership.tenant_id == tenant_id,
-        ).first()
+        memberships = {
+            row.tenant_id: row
+            for row in db.query(Membership.tenant_id, Membership.role, Membership.subroles).filter(
+                Membership.user_id == user.id,
+                Membership.tenant_id.in_({tenant_id, user.tenant_id}),
+            )
+        }
 
+    membership = memberships.get(tenant_id)
+    home_membership = memberships.get(user.tenant_id) if user is not None else None
     actor_role = membership.role if membership is not None else RoleName.USER.value
     roles = _string_values(membership.subroles) if membership is not None else set()
+    role_names = {actor_role.lower()}
+    if home_membership is not None:
+        role_names.add(home_membership.role.lower())
+    privileged = bool(role_names & {RoleName.ADMIN.value, RoleName.MEKANIC.value})
+
     department_memberships = []
-    if user is not None and membership is not None:
-        department_memberships = db.query(DepartmentMembership).filter(
+    if user is not None and membership is not None and document_ids:
+        department_memberships = db.query(
+            DepartmentMembership.id, DepartmentMembership.department_id, DepartmentMembership.revision,
+            DepartmentMembership.is_active,
+        ).filter(
             DepartmentMembership.tenant_id == tenant_id,
             DepartmentMembership.user_id == user.id,
             DepartmentMembership.is_active.is_(True),
         ).order_by(DepartmentMembership.department_id).all()
 
     department_ids = {item.department_id for item in department_memberships}
-    grant_rows = (
-        db.query(DepartmentResourceGrant)
-        .filter(
+    grants_by_document = defaultdict(list)
+    if department_ids:
+        for grant in db.query(
+            DepartmentResourceGrant.reference_id, DepartmentResourceGrant.id, DepartmentResourceGrant.department_id,
+            DepartmentResourceGrant.revision, DepartmentResourceGrant.is_active,
+            DepartmentResourceGrant.operations_json, DepartmentResourceGrant.allowed_roles_json,
+        ).filter(
             DepartmentResourceGrant.tenant_id == tenant_id,
-            DepartmentResourceGrant.reference_id == document.id,
+            DepartmentResourceGrant.reference_id.in_(document_ids),
             DepartmentResourceGrant.department_id.in_(department_ids),
-        )
-        .order_by(DepartmentResourceGrant.id)
-        .all()
-        if department_ids
-        else []
-    )
+        ).order_by(DepartmentResourceGrant.id):
+            grants_by_document[grant.reference_id].append(grant)
+
+    membership_revisions = [
+        [item.id, item.department_id, item.revision, item.is_active]
+        for item in department_memberships
+    ]
+    decisions = []
+    for document in documents:
+        if document.tenant_id == tenant_id:
+            decision = _reference_decision(
+                document, user, tenant_id, operation, requested_subrole, membership is not None,
+                roles, privileged, department_ids, membership_revisions, grants_by_document.get(document.id, ()),
+            )
+        else:
+            decision = ResourceAuthorizationDecision(False, "tenant_membership", "company_mismatch", "")
+        _record_decision(db, user, tenant_id, document, operation, decision, actor_role=actor_role)
+        decisions.append(decision)
+    return decisions
+
+
+def _reference_decision(
+    document, user, tenant_id, operation, requested_subrole, has_membership,
+    roles, privileged, department_ids, membership_revisions, grant_rows,
+) -> ResourceAuthorizationDecision:
     revision_payload = {
         "tenant_id": tenant_id,
         "document_id": document.id,
         "document_permission_revision": document.permission_revision,
         "user_id": user.id if user else None,
-        "memberships": [
-            [item.id, item.department_id, item.revision, item.is_active]
-            for item in department_memberships
-        ],
+        "memberships": membership_revisions,
         "grants": [
             [
                 item.id,
@@ -110,19 +156,6 @@ def authorize_reference_document(
     ).hexdigest()
 
     if document.department_id is None:
-        user_role_names = {actor_role.lower()}
-        if user is not None and user.tenant_id != tenant_id:
-            user_role_names.update(
-                role.lower()
-                for (role,) in db.query(Membership.role).filter(
-                    Membership.user_id == user.id,
-                    Membership.tenant_id == user.tenant_id,
-                ).all()
-            )
-        privileged = bool(user_role_names.intersection({
-            RoleName.ADMIN.value,
-            RoleName.MEKANIC.value,
-        }))
         if (
             not privileged
             and user is not None
@@ -139,10 +172,9 @@ def authorize_reference_document(
                 "legacy_unscoped_reference" if not privileged else "existing_manager_reference_privilege",
                 revision,
             )
-        _record_decision(db, user, tenant_id, document, operation, decision, actor_role=actor_role)
         return decision
 
-    if membership is None:
+    if not has_membership:
         decision = ResourceAuthorizationDecision(
             False, "department_membership_or_grant", "tenant_membership_required", revision,
         )
@@ -191,7 +223,6 @@ def authorize_reference_document(
                 False, "department_membership_or_grant", reason, revision,
             )
 
-    _record_decision(db, user, tenant_id, document, operation, decision, actor_role=actor_role)
     return decision
 
 
@@ -203,7 +234,7 @@ def _record_decision(
     operation: str,
     decision: ResourceAuthorizationDecision,
     *,
-    actor_role: str | None = None,
+    actor_role: str,
 ) -> None:
     if user is None:
         return
@@ -219,12 +250,6 @@ def _record_decision(
     if key in recorded:
         return
     recorded.add(key)
-    if actor_role is None:
-        membership_role = db.query(Membership.role).filter(
-            Membership.user_id == user.id,
-            Membership.tenant_id == tenant_id,
-        ).scalar()
-        actor_role = membership_role if membership_role is not None else RoleName.USER.value
     db.add(AuditLog(
         tenant_id=tenant_id,
         actor_user_id=user.id,

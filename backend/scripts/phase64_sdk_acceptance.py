@@ -18,6 +18,7 @@ import httpx
 
 from app.database import SessionLocal, engine
 from app.config import settings
+from app.external_applications import _VerificationBudget
 from app.main import app
 from app.migration_safety import validate_isolated_sqlite_database_url
 from app.models import AuthSession, BehavioralMemory, EvaluationEvent, ExternalIdentityMapping, ExternalWorkReceipt, Submission, utc_now
@@ -31,8 +32,10 @@ from tests.test_phase66 import EVENTS, PASSIVE
 
 
 @pytest.fixture
-def loopback(acceptance):
+def loopback(acceptance, monkeypatch):
     validate_isolated_sqlite_database_url(str(engine.url))
+    # Each temporary server starts with the verification budget of a fresh worker.
+    monkeypatch.setattr("app.external_applications._budget", _VerificationBudget())
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen()

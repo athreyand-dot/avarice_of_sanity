@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
-from app.department_authorization import authorize_reference_document
+from app.department_authorization import authorize_reference_documents
 from app.models import Product, ReferenceChunk, ReferenceDocument, ReferenceProduct, User
 from app.reference_embeddings import (
     EMBEDDING_DIMENSIONS,
@@ -122,19 +122,14 @@ def retrieve_reference_chunks(
             ReferenceDocument.task_type == "",
         )
     )
-    documents = documents_query.order_by(ReferenceDocument.id.asc()).all()
+    documents = documents_query.order_by(ReferenceDocument.id.asc()).populate_existing().all()
     actor = db.get(User, requesting_user_id) if requesting_user_id else None
+    decisions = authorize_reference_documents(
+        db, user=actor, tenant_id=tenant_id, documents=documents,
+        operation=authorization_operation, requested_subrole=requested_subrole or subrole,
+    )
     documents = [
-        document
-        for document in documents
-        if authorize_reference_document(
-            db,
-            user=actor,
-            tenant_id=tenant_id,
-            document=document,
-            operation=authorization_operation,
-            requested_subrole=requested_subrole or subrole,
-        ).allowed
+        document for document, decision in zip(documents, decisions) if decision.allowed
     ]
     if not documents:
         return []
@@ -162,55 +157,82 @@ def retrieve_reference_chunks(
             product_scoped_documents.append(document)
 
     versions = requested_versions or {}
-    eligible_documents = [
-        document for document in product_scoped_documents
+    eligible_documents = {
+        document.id: document for document in product_scoped_documents
         if versions.get(document.id, document.version) == document.version
-    ]
-
-    for document in eligible_documents:
-        has_current_chunks = db.query(ReferenceChunk.id).filter(
-            ReferenceChunk.tenant_id == tenant_id,
-            ReferenceChunk.reference_id == document.id,
-            ReferenceChunk.document_version == document.version,
-        ).first()
-        if has_current_chunks is None:
-            index_reference_document(db, document, allow_keyword_fallback=True)
-
-    try:
-        if embedding_stats is not None:
-            embedding_stats["query_calls"] = embedding_stats.get("query_calls", 0) + 1
-        query_vector = embed_query(query_text)
-    except EmbeddingUnavailable:
-        if embedding_stats is not None:
-            embedding_stats["unavailable_calls"] = embedding_stats.get("unavailable_calls", 0) + 1
-        logger.warning("reference query embedding unavailable; using keyword retrieval")
-        query_vector = None
-
-    eligible_ids = [document.id for document in eligible_documents]
-    if not eligible_ids:
+    }
+    if not eligible_documents:
         return []
-    chunks = db.query(ReferenceChunk, ReferenceDocument).join(
-        ReferenceDocument,
-        ReferenceDocument.id == ReferenceChunk.reference_id,
-    ).filter(
-        ReferenceChunk.tenant_id == tenant_id,
+
+    authorized_versions = {
+        identifier: (document.version, document.permission_revision)
+        for identifier, document in eligible_documents.items()
+    }
+    current_documents = (
         ReferenceDocument.tenant_id == tenant_id,
         ReferenceDocument.approval_status == "approved",
-        ReferenceDocument.id.in_(eligible_ids),
+    )
+    current_chunks = db.query(ReferenceChunk, ReferenceDocument.permission_revision).join(
+        ReferenceDocument, ReferenceDocument.id == ReferenceChunk.reference_id,
+    ).filter(
+        *current_documents, ReferenceChunk.tenant_id == tenant_id,
+        ReferenceDocument.id.in_(authorized_versions),
         ReferenceChunk.document_version == ReferenceDocument.version,
-    ).all()
+    )
+
+    def load_authorized_chunks():
+        return [
+            chunk for chunk, revision in current_chunks
+            if authorized_versions[chunk.reference_id] == (chunk.document_version, revision)
+        ]
+
+    chunks = load_authorized_chunks()
+    missing = eligible_documents.keys() - {chunk.reference_id for chunk in chunks}
+    if missing:
+        # Lock only legacy documents with no current chunks. Recheck after waiting for any other indexer.
+        lock_query = db.query(ReferenceDocument).filter(
+            *current_documents, ReferenceDocument.id.in_(missing),
+        ).order_by(ReferenceDocument.id).with_for_update().populate_existing()
+        indexable = [
+            document for document in lock_query
+            if authorized_versions[document.id] == (document.version, document.permission_revision)
+        ]
+        if indexable:
+            indexed_ids = {
+                identifier for (identifier,) in current_chunks.with_entities(ReferenceChunk.reference_id).filter(
+                    ReferenceChunk.reference_id.in_(missing),
+                ).distinct()
+            }
+            for document in indexable:
+                if document.id not in indexed_ids:
+                    index_reference_document(db, document, allow_keyword_fallback=True)
+            chunks = load_authorized_chunks()
+
+    vector_chunk_ids = {
+        chunk.id for chunk in chunks
+        if chunk.embedding_model == EMBEDDING_MODEL_ID
+        and chunk.embedding_version == EMBEDDING_MODEL_VERSION
+        and chunk.embedding_dimensions == EMBEDDING_DIMENSIONS
+        and chunk.embedding_json is not None
+    }
+    query_vector = None
+    if vector_chunk_ids:
+        try:
+            if embedding_stats is not None:
+                embedding_stats["query_calls"] = embedding_stats.get("query_calls", 0) + 1
+            query_vector = embed_query(query_text)
+        except EmbeddingUnavailable:
+            if embedding_stats is not None:
+                embedding_stats["unavailable_calls"] = embedding_stats.get("unavailable_calls", 0) + 1
+            logger.warning("reference query embedding unavailable; using keyword retrieval")
 
     ranked: list[dict[str, Any]] = []
     below_threshold: list[dict[str, Any]] = []
-    for chunk, document in chunks:
+    for chunk in chunks:
+        document = eligible_documents[chunk.reference_id]
         score = None
         search_type = "keyword"
-        if (
-            query_vector is not None
-            and chunk.embedding_model == EMBEDDING_MODEL_ID
-            and chunk.embedding_version == EMBEDDING_MODEL_VERSION
-            and chunk.embedding_dimensions == EMBEDDING_DIMENSIONS
-        ):
+        if query_vector is not None and chunk.id in vector_chunk_ids:
             score = cosine_similarity(query_vector, chunk.embedding_json)
             if score is not None:
                 search_type = "vector"

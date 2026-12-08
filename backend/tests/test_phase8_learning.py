@@ -14,11 +14,11 @@ from app.feedback import LearningActor
 from app.learning import preferred_reference, reset_restored_learning
 from app.learning_models import FeedbackEvent, LearningCandidate, LearningVersion
 from app.models import (
-    AuthSession, Department, DepartmentMembership, EvaluationEvent, EvaluationManagerReview, Membership,
+    AuditLog, AuthSession, Department, DepartmentMembership, EvaluationEvent, EvaluationManagerReview, Membership,
     ReferenceChunk, ReferenceDocument, RubricVersion, SubmissionRevision, TaskDefinition, TaskDefinitionVersion,
     TaskVersionReference, TaskVersionRole, User, utc_now,
 )
-from app.reference_embeddings import EmbeddingUnavailable
+from app.reference_embeddings import EMBEDDING_DIMENSIONS, EmbeddingUnavailable
 from app.reference_retrieval import retrieve_reference_chunks
 from app.workflow_discovery import reset_restored_work_discovery
 from tests.test_phase71 import fixture, headers, identities, put_policy, seed_config
@@ -106,6 +106,63 @@ def validate(client, reviewer, event_id, status_code=200, decision="confirm"):
 
 def reference_feedback(work, reference, kind="reference_useful"):
     return {"submission_id": work, "kind": kind, "reference_id": reference, "reference_version": 1}
+
+
+def test_keyword_retrieval_batches_reads_and_indexes_only_missing_current_chunks(fixture, monkeypatch):
+    _, sessions, engine = fixture
+    admin, employee = identities(sessions, "batched-reference")
+    _, _, role = seed_config(sessions, admin.tenant_id)
+    assign(sessions, employee, role)
+    indexed_ids = {document(sessions, admin, f"indexed-{i}") for i in range(12)}
+    legacy_id = document(sessions, admin, "legacy")
+    with sessions() as db:
+        db.add_all([
+            ReferenceChunk(
+                tenant_id=admin.tenant_id, reference_id=reference_id,
+                document_version=1 if reference_id in indexed_ids else 0, chunk_index=0,
+                chunk_text="Synthetic reference evidence", content_sha256="a" * 64,
+            )
+            for reference_id in indexed_ids | {legacy_id}
+        ])
+        db.commit()
+
+    def count_select(_conn, _cursor, statement, _params, _context, _many):
+        if statement.strip().lower().startswith("select"):
+            selects.append(" ".join(statement.lower().split()))
+
+    def unexpected_embedding(_query):
+        pytest.fail("A keyword-only corpus should never need a query embedding")
+
+    selects = []
+    retrieval_args = dict(
+        tenant_id=admin.tenant_id, subrole=role, query_text="Synthetic reference evidence",
+        requesting_user_id=employee.user_id,
+    )
+    with sessions() as db, monkeypatch.context() as keyword_only:
+        keyword_only.setattr("app.reference_retrieval.embed_query", unexpected_embedding)
+        event.listen(engine, "before_cursor_execute", count_select)
+        try:
+            result = retrieve_reference_chunks(db, **retrieval_args, reference_ids=indexed_ids)
+        finally:
+            event.remove(engine, "before_cursor_execute", count_select)
+        assert result and all(item["search_type"] == "keyword" for item in result)
+        assert sum("from memberships " in sql for sql in selects) == 1
+        assert sum("from department_memberships " in sql for sql in selects) == 1
+        assert sum("from reference_chunks " in sql for sql in selects) == 1
+        db.flush()
+        assert {
+            (row.resource_id, row.outcome, row.actor_role)
+            for row in db.query(AuditLog).filter_by(action="resource_authorization_decision")
+        } == {(str(identifier), "success", "user") for identifier in indexed_ids}
+
+    vector = [1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 1)
+    monkeypatch.setattr("app.reference_embeddings.embed_passages", lambda passages: [vector] * len(passages))
+    monkeypatch.setattr("app.reference_retrieval.embed_query", lambda _query: vector)
+    with sessions() as db:
+        result = retrieve_reference_chunks(db, **retrieval_args, reference_ids={legacy_id})
+        assert result[0]["chunk"].document_version == 1
+        assert result[0]["search_type"] == "vector"
+        assert {row.document_version for row in db.query(ReferenceChunk).filter_by(reference_id=legacy_id)} == {0, 1}
 
 
 def test_feedback_authority_replay_revision_and_retention(fixture):
