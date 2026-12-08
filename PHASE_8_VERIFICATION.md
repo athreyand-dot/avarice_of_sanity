@@ -2,6 +2,8 @@
 
 The [operational readiness and capacity validation](POST_PHASE_8_RELEASE_PREPARATION.md#operational-readiness-and-capacity-validation-on-2026-12-07) records the subsequent local Git baseline, PostgreSQL acceptance, capacity measurements, and remaining release gates. The sections below retain the original Phase 8 closure record.
 
+The [Docker acceptance closeout](POST_PHASE_8_RELEASE_PREPARATION.md#docker-acceptance-closeout-on-2026-12-08) records the authenticated HTTPS measurements for the synthetic deployment and its staging recovery gates.
+
 ## Baseline and dependency map
 
 Phase 7 closure reported 363 backend passes and three skips. The closure rerun reported 372 backend passes and three skips after the Phase 8 audit fixes. Phase 8 builds on schema `0031_phase7_clarification`. Initial learning can use explicit, authorized sources independently of the gated Phase 7 host adapters, semantic discovery and inferred passive-host associations.

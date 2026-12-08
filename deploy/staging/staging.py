@@ -1,8 +1,10 @@
 """Start or prepare only the dedicated Compose staging database."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from urllib.request import ProxyHandler, build_opener
@@ -13,6 +15,7 @@ from sqlalchemy import URL, text
 
 DB_NAME = "kalai_phase8_staging"
 HEAD = "0033_phase8_host_feedback"
+DATABASE_STATE = "kalai_staging.gate"
 MIGRATOR = "kalai_migrator"
 RUNTIME = "kalai_runtime"
 BACKUP = "kalai_backup"
@@ -78,13 +81,10 @@ def configure_roles(admin):
         sql.Identifier(DB_NAME), sql.Identifier(MIGRATOR),
     ))
     admin.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC").format(sql.Identifier(DB_NAME)))
-    admin.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO {}, {}").format(
-        sql.Identifier(DB_NAME), sql.Identifier(RUNTIME), sql.Identifier(BACKUP),
+    admin.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
+        sql.Identifier(DB_NAME), sql.Identifier(BACKUP),
     ))
     admin.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
-    for role in passwords:
-        with database_connection(role) as connection:
-            connection.execute("SELECT 1")
 
 
 def grant_access(admin):
@@ -97,6 +97,39 @@ def grant_access(admin):
         "GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO kalai_backup",
     ):
         admin.execute(command)
+    admin.execute(sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
+        sql.Identifier(DB_NAME), sql.Identifier(RUNTIME),
+    ))
+
+
+def database_state(connection):
+    # Read the database owner's persistent setting, independent of client/session overrides.
+    return connection.execute("""
+        SELECT split_part(setting, '=', 2)
+        FROM pg_db_role_setting s
+        JOIN pg_database d ON d.oid = s.setdatabase
+        CROSS JOIN LATERAL unnest(s.setconfig) AS setting
+        WHERE d.datname = current_database() AND s.setrole = 0
+          AND split_part(setting, '=', 1) = %s
+    """, (DATABASE_STATE,)).fetchone()
+
+
+def set_database_state(admin, value):
+    admin.execute(sql.SQL("ALTER DATABASE {} SET {} TO {}").format(
+        sql.Identifier(DB_NAME), sql.Identifier(*DATABASE_STATE.split(".")), sql.Literal(value),
+    ))
+
+
+def assert_serve_authorized(connection, signing_key):
+    if database_state(connection) == ("initialized",):
+        return False
+    if database_state(connection) == ("recovered:" + sha256(signing_key.encode()),):
+        return True
+    raise RuntimeError("Staging database has no valid startup authorization")
+
+
+def sha256(value):
+    return hashlib.sha256(value).hexdigest()
 
 
 def assert_head(connection):
@@ -104,12 +137,16 @@ def assert_head(connection):
         raise RuntimeError("Unexpected staging schema revision")
 
 
-def app_environment(host):
+def app_environment(host, signing_key, *, recovered=False):
+    os.environ["DATABASE_URL"] = database_url(RUNTIME, host)
+    os.environ["SECRET_KEY"] = signing_key
+    if recovered:
+        os.environ.pop("MEKANIC_EMAIL", None)
+        os.environ.pop("MEKANIC_PASSWORD", None)
+        return
     email = os.environ.get("MEKANIC_EMAIL", "")
     if not email.lower().endswith("@example.com") or not email.split("@", 1)[0]:
         raise RuntimeError("Use a synthetic example.com Mekanic identity")
-    os.environ["DATABASE_URL"] = database_url(RUNTIME, host)
-    os.environ["SECRET_KEY"] = read_secret("signing_key", minimum=32)
     os.environ["MEKANIC_PASSWORD"] = read_secret("mek_password")
 
 
@@ -160,30 +197,123 @@ def verify_and_sanitize():
     print(json.dumps(results))
 
 
+def reconcile_recovery(admin, approval, password, signing_key):
+    # The operator supplies a digest from the authorized decision independently of the file.
+    fingerprint = sha256(approval)
+    if fingerprint != os.environ.get("KALAI_RECOVERY_DECISION_SHA256"):
+        raise RuntimeError("Recovery decision digest is missing or does not match")
+    decision = json.loads(approval)
+    if (
+        set(decision) != {"decision_id", "source_signing_key_sha256", "identity"}
+        or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", decision["decision_id"])
+        or not re.fullmatch(r"[0-9a-f]{64}", decision["source_signing_key_sha256"])
+        or sha256(signing_key.encode()) == decision["source_signing_key_sha256"]
+        or signing_key == password
+    ):
+        raise RuntimeError("Invalid recovery decision or recovery secrets were not rotated")
+    identity = decision["identity"]
+    if (
+        set(identity) != {"id", "email", "tenant_id", "memberships"}
+        or not re.fullmatch(r"[^@\s]+@example\.com", identity["email"])
+        or type(identity["id"]) is not int
+        or type(identity["tenant_id"]) is not int
+    ):
+        raise RuntimeError("Recovery requires an exact synthetic identity")
+
+    from app.security import hash_password, verify_password
+
+    with admin.transaction():
+        user = admin.execute(
+            "SELECT email, tenant_id, is_active, password_hash FROM users WHERE id=%s FOR UPDATE",
+            (identity["id"],),
+        ).fetchone()
+        if not user or user[:3] != (identity["email"], identity["tenant_id"], True):
+            raise RuntimeError("Approved recovery identity is absent, inactive, or mismatched")
+        memberships = [
+            {"tenant_id": tenant_id, "role": role, "subroles": subroles}
+            for tenant_id, role, subroles in admin.execute(
+                "SELECT tenant_id, role, subroles FROM memberships WHERE user_id=%s ORDER BY tenant_id FOR UPDATE",
+                (identity["id"],),
+            )
+        ]
+        if memberships != identity["memberships"] or not any(
+            entry["tenant_id"] == identity["tenant_id"] for entry in memberships
+        ):
+            raise RuntimeError("Approved memberships differ from the restored membership set")
+        if not user[3].startswith("pbkdf2_sha256$") or verify_password(password, user[3]):
+            raise RuntimeError("Use a new recovery password")
+
+        admin.execute("UPDATE users SET is_active=false, password_hash='!recovered', updated_at=now() WHERE id<>%s",
+                      (identity["id"],))
+        admin.execute("UPDATE users SET password_hash=%s, updated_at=now() WHERE id=%s",
+                      (hash_password(password), identity["id"]))
+        for table in ("auth_sessions", "external_application_credentials", "external_identity_mappings"):
+            admin.execute(sql.SQL("UPDATE {} SET revoked_at=now() WHERE revoked_at IS NULL").format(
+                sql.Identifier(table),
+            ))
+        admin.execute("UPDATE tenant_invitations SET revoked_at=now() WHERE revoked_at IS NULL AND redeemed_at IS NULL")
+        admin.execute("""
+            UPDATE external_applications SET disabled_at=now(), updated_at=now(),
+                authorization_revision=authorization_revision+1 WHERE disabled_at IS NULL
+        """)
+        for table in ("department_memberships", "department_resource_grants"):
+            admin.execute(sql.SQL("""
+                UPDATE {} SET is_active=false, revoked_at=coalesce(revoked_at, now()), revision=revision+1
+                WHERE is_active
+            """).format(sql.Identifier(table)))
+        admin.execute("""
+            INSERT INTO audit_logs (tenant_id, tenant_id_snapshot, actor_role, action, resource_type, resource_id,
+                                    outcome, details_json, created_at)
+            VALUES (%s, %s, 'recovery_operator', 'staging_recovery_authorized', 'database_recovery',
+                    %s, 'success', json_build_object('decision_sha256', %s::text, 'approved_user_id', %s::int), now())
+        """, (identity["tenant_id"], identity["tenant_id"], decision["decision_id"], fingerprint, identity["id"]))
+        set_database_state(admin, "recovered:" + sha256(signing_key.encode()))
+        grant_access(admin)
+    print(json.dumps({"recovery_decision_id": decision["decision_id"], "decision_sha256": fingerprint}))
+
+
 def setup(mode):
     if os.environ.get("KALAI_ALLOW_DISPOSABLE_MIGRATION") != "1":
         raise RuntimeError("Require the dedicated staging setup service")
     with database_connection("postgres") as admin:
         admin.execute("SELECT pg_advisory_lock(804533)")
+        state = database_state(admin)
+        empty = not admin.execute(
+            "SELECT EXISTS(SELECT 1 FROM pg_tables WHERE schemaname='public')"
+        ).fetchone()[0]
         if mode == "prepare-restore":
-            if admin.execute(
-                "SELECT count(*) FROM pg_tables WHERE schemaname='public'"
-            ).fetchone()[0]:
+            if not empty or state not in (None, ("restore_pending",)):
                 raise RuntimeError("A restore requires an empty staging database")
-            configure_roles(admin)
+            with admin.transaction():
+                configure_roles(admin)
+                admin.execute(sql.SQL("REVOKE CONNECT ON DATABASE {} FROM {}").format(
+                    sql.Identifier(DB_NAME), sql.Identifier(RUNTIME),
+                ))
+                set_database_state(admin, "restore_pending")
             return
         if mode == "init":
+            if state is not None and state[0].startswith("recovered:"):
+                assert_head(admin)
+                assert_serve_authorized(admin, read_secret("signing_key", minimum=32))
+                return
+            if state not in (None, ("initializing",), ("initialized",)) or (state is None and not empty):
+                raise RuntimeError("Staging init requires an empty or initialized database")
+            if state != ("initialized",):
+                set_database_state(admin, "initializing")
             configure_roles(admin)
             migration_env = {**os.environ, "DATABASE_URL": database_url(MIGRATOR, "127.0.0.1")}
             subprocess.run(["alembic", "upgrade", HEAD], env=migration_env, check=True)
             assert_head(admin)
             grant_access(admin)
-            app_environment("127.0.0.1")
+            app_environment("127.0.0.1", read_secret("signing_key", minimum=32))
             from app.database import SessionLocal
             from app.main import ensure_default_tenant_and_mekanic
             with SessionLocal() as db:
                 ensure_default_tenant_and_mekanic(db)
+            set_database_state(admin, "initialized")
             return
+        if state != ("restore_pending",):
+            raise RuntimeError("Recovery requires a quarantined restore")
         assert_head(admin)
         if admin.execute(
             "SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE datname=current_database() AND usename=%s)",
@@ -195,7 +325,12 @@ def setup(mode):
         ).fetchone()[0]:
             raise RuntimeError("Restore contains an unvalidated foreign key")
         verify_and_sanitize()
-        grant_access(admin)
+        reconcile_recovery(
+            admin,
+            Path("/run/secrets/recovery_decision").read_bytes(),
+            read_secret("mek_password"),
+            read_secret("signing_key", minimum=32),
+        )
 
 
 def main():
@@ -206,9 +341,11 @@ def main():
     if mode in {"init", "prepare-restore", "sanitize"}:
         setup(mode)
     elif mode == "serve":
-        app_environment("db")
+        signing_key = read_secret("signing_key", minimum=32)
         with database_connection(RUNTIME, host="db") as connection:
             assert_head(connection)
+            recovered = assert_serve_authorized(connection, signing_key)
+        app_environment("db", signing_key, recovered=recovered)
         os.execv(sys.executable, [
             sys.executable, "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0",
             "--port", "8000", "--workers", "2", "--no-proxy-headers", "--no-access-log",

@@ -414,5 +414,50 @@ The [portable staging runbook](deploy/staging/README.md) and [Compose package](d
 |---|---|
 | Deployment preparation | Static Compose validation, ingress policy assertions, staging guard checks, and the frozen frontend build with the HTTPS staging origin passed. Container build and runtime checks remain for the approved Docker host. |
 | Target stack | Pending target selection, isolated deployment, ingress and SDK verification, and target capacity measurements. |
+
+## Docker acceptance closeout on 2026-12-08
+
+### Authenticated HTTPS capacity
+
+The original `kalai-p8-accept-01` containers for `2d2248a3c83bc0384addc373798f991cee2edb02` were stopped when the rehearsal began. They were restarted from the existing local images. The load driver trusted the staging TLS certificate, signed in as a synthetic employee, and sent valid POSTs to `/api/learning/reference-guidance`. Every HTTP 200 returned a reference match and reported zero provider calls. The fixture had 128 approved documents with current keyword chunks and no live model dependency. The original release used two Uvicorn workers, a two-CPU API limit and PostgreSQL 17.
+
+Each matrix cell scheduled arrivals for 14 seconds at the indicated target. A busy client skipped its next scheduled arrival, so the **sent** count is the actual offered load. Admitted throughput divides the number of 200s by elapsed time including request drain. Latencies describe admitted requests. Resource columns show sampled peak CPU percent and MiB. Docker CPU percent uses 100% per core. PostgreSQL session peaks include active and idle application connections. All rows had zero 5xx, timeouts and reported provider calls.
+
+| Clients | Scheduled req/s | Sent | Admitted req/s | p50/p95/p99 ms | Rate/connection 429 | API CPU/MiB | DB CPU/MiB | Ingress CPU/MiB | DB sessions |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 15 | 32 | 2.27 | 353/536/642 | 0/0 | 111.6/307.5 | 20.5/67.1 | 4.5/7.0 | 2 |
+| 1 | 17 | 28 | 1.97 | 410/582/874 | 0/0 | 113.2/307.2 | 22.9/69.1 | 0.1/6.9 | 2 |
+| 1 | 19 | 35 | 2.50 | 346/429/660 | 0/0 | 128.0/293.8 | 12.8/70.9 | 4.6/6.8 | 2 |
+| 4 | 15 | 79 | 5.48 | 581/1035/1675 | 0/0 | 197.1/334.8 | 29.1/91.9 | 4.8/6.6 | 4 |
+| 4 | 17 | 85 | 5.92 | 577/905/973 | 0/0 | 197.7/349.5 | 34.8/101.4 | 0.3/7.0 | 5 |
+| 4 | 19 | 86 | 5.99 | 561/861/957 | 0/0 | 200.8/336.2 | 26.2/114.9 | 0.3/6.7 | 6 |
+| 8 | 15 | 209 | 5.85 | 586/935/971 | 0/125 | 203.2/356.6 | 36.9/121.7 | 5.1/6.8 | 6 |
+| 8 | 17 | 236 | 5.46 | 640/1160/1219 | 1/156 | 204.0/356.6 | 36.6/126.5 | 1.6/7.1 | 6 |
+| 8 | 19 | 264 | 6.02 | 592/859/1029 | 28/150 | 199.9/336.1 | 45.1/133.0 | 5.1/7.3 | 6 |
+
+- **Rate limit.** A 30-second 28 req/s schedule sent 839 valid requests. The rate stage rejected 332 and passed 507 to the connection stage (16.9 req/s). Of the latter, the connection stage rejected 343 and 164 returned HTTP 200. Ingress logs distinguish both limiters and every 429 carried `Retry-After: 1`. API/DB/ingress peak CPU and memory were 195.7%/373.4 MiB, 49.5%/160.8 MiB and 5.1%/7.1 MiB. The sampler saw seven application DB sessions.
+- **Concurrency limit.** Eight clients sent 210 valid requests over 15 seconds at 14 req/s. The rate stage passed all 210. A bounded PostgreSQL lock held retrievals for 12 seconds to expose simultaneous admission. The sampler observed four active retrieval sessions repeatedly during the hold. The connection stage rejected 194 requests. All 16 admitted requests completed. The no-lock eight-client 15 req/s matrix cell independently recorded 125 connection rejects and zero rate rejects.
+- **Capacity verdict.** The original Docker stack failed the provisional 17 req/s and 500 ms p95 envelope. The four-client cell scheduled at 17 req/s sent about 6 req/s, completed 5.92 req/s and reached 905 ms at p95. API CPU approached its quota while sampled DB sessions remained well below the 30-connection pool budget. The measurements cover the observed fixture and host over short windows. Sustainable production capacity remains unverified.
+
+The candidate ingress was retested at the 17 req/s schedule against the same original API, PostgreSQL and fixture. The isolated ingress comparison recorded zero 5xx and zero provider calls.
+
+| Clients | Sent | Admitted req/s | p50/p95/p99 ms | Rate/connection 429 | API CPU/MiB | DB CPU/MiB | Ingress CPU/MiB | DB sessions |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 37 | 2.59 | 320/489/759 | 0/0 | 116.8/313.8 | 24.2/138.1 | 0.2/5.4 | 2 |
+| 4 | 79 | 5.52 | 596/956/1772 | 0/0 | 193.1/333.0 | 33.1/163.9 | 0.7/5.6 | 6 |
+| 8 | 237 | 5.80 | 682/918/974 | 2/152 | 199.6/365.3 | 36.2/170.3 | 0.8/5.8 | 6 |
+
+### Recovery and release verification
+
+The original ingress produced 20 HTTP 502s during 52 probes across an API restart. The final 502 arrived 5.19 seconds after the restart command was issued. The recovery candidate adds a readiness subrequest and a controlled 503 for NGINX-generated upstream failures. The startup gate requires a database prepared for restoration, an explicitly pinned recovery decision, a fresh signing key and a rotated password for the one approved existing synthetic identity. Authorization and the database startup marker are committed together.
+
+- **Start and restart.** A fresh candidate database initialized and the configured synthetic Mekanic signed in through HTTPS. The cold restored Compose deployment reached readiness in 18.91 seconds after authorization. The controlled restart returned three HTTP 503s with `Retry-After: 1` on each of `/ready` and the authenticated API probe, with zero 502s. Both returned 200 again about 7 seconds after the restart command. Repeated probes confirmed recovery.
+- **Recovery gate.** Starting the API or running ordinary initialization before authorization failed. A wrong decision digest and a conflicting membership were rejected. The old employee password, bearer token and application credential each returned 401. A second backed-up identity also received 401. The approved user signed in with the replacement password and retrieved the original object. Cross-tenant access and restored learning each returned 403. Existing revocation timestamps and protected evaluation, uploaded-file and original audit history digests matched. No post-start SQL was used to authorize the restored service.
+- **Backup and integrity.** The encrypted PostgreSQL dump SHA-256 was `6bb2598cd1f601bd9dfffda9f09fefb696c6ab4f35c1f5c3f77518de2041b2a4`. The encrypted upload archive SHA-256 was `40686dfd072c062b1268f71569e87a4247708f6f5cc9df3f8c0e9e5ebcb70005`. Both were reopened, authenticated and checked against their plaintext digests. Modified ciphertext failed AES-GCM authentication even when the outer digest check was bypassed for that probe. Both restored files matched the source volume inventory. The authenticated object SHA-256 was `8ce05c45eca517008169212936505909119ae9fd470d67fe2856a5753160fa52`. The timer reached verified HTTPS access in 70.02 seconds, including backup capture, original-stack restart, quarantine, deliberate negative approval checks and candidate startup. The local drill used an in-process encryption key and kept plaintext archives in memory.
+- **Rollback.** The candidate was stopped and authenticated readiness, submission reads, object checksums and retrieval passed on the original retained stack. The original API image was `sha256:195f8dac22b7efb4cc174b6e6435247ac9dd23a19e9aa8742943fe95d4697536` and ingress was `sha256:443a9ac1665b942d5b4c391883dd9e849cc5feb87949a58e38110bf01d40c45e`. Candidate API and ingress were `sha256:73fb8191ab7c95bc304bc09aaa39f50dc4f8731631a7b2c0c17182d537188bd6` and `sha256:12cdb97fb72943ebd7b60c19f0c290616dcb8fdb2bf2345e6dd291ea8b37b6f2`, layered offline on the original images. This verifies fallback to the original data slot and exact artifacts. The first fallback workflow probe used an incomplete hand-built evaluation fixture. The replay used the supported submission read and verified the restored evaluation at the database digest level.
+- **Cleanup.** The temporary restore project and its volumes, generated recovery secrets, encrypted trial archives and DPAPI credential cache were removed. Both temporary source identities were disabled, their sessions revoked and their password hashes invalidated. The fixture application, mapping and credential were revoked. The original stack remained ready and the retired logins and application token returned 401.
+- **Regressions.** The focused Phase 8, migration safety and integrity-recovery suite passed 33 tests with one skip. The SDK build and all 16 unit tests passed. Application, frontend and SDK source stayed at the deployment commit.
+
+**Production readiness remains gated.** The synthetic runtime and recovery checks support a local staging closeout. Approvals for production deployment, active data, external providers, managed custody, off-host retention, target-environment RPO/RTO, capacity and operational ownership remain separate.
 | Operational | Provisional 24-hour RPO, four-hour RTO, daily encrypted backups with 30-day retention, independent off-host custody, monthly recovery tests, and primary/secondary operator roles are documented for approval. Managed backup, alert delivery, and recovery drills await the approved environment. |
 | Production | Gated on target-stack evidence, approved recovery/key custody and named operators, tested monitoring and recovery, and separate rollout and active-migration authorization. |

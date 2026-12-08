@@ -54,7 +54,7 @@ curl --fail --cacert /secure/operator/staging-ca.crt https://localhost:8443/heal
 curl --fail --cacert /secure/operator/staging-ca.crt https://localhost:8443/ready
 ```
 
-The base image defaults are version-family tags. Resolve approved image digests and record the built API and ingress image IDs for a repeatable deployment. The setup job installs the schema and seeds the default synthetic tenant and Mekanic before the two API workers start. API readiness checks PostgreSQL connectivity, and the API launch checks the exact schema revision. Ingress container health checks NGINX locally. The external /ready probe tests TLS, routing, API response, and database connectivity. Use dc stop for a controlled halt and keep the named volumes and prior images for recovery.
+The base image defaults are version-family tags. Resolve approved image digests and record the built API and ingress image IDs for a repeatable deployment. The setup job installs the schema and seeds the default synthetic tenant and Mekanic for an empty database before the two API workers start. The API launch checks the schema revision and database startup authorization. Upgrade a previously deployed unmarked database through a quarantined restore to a separate project. Ingress starts after the API is healthy. Once running, NGINX checks API readiness before proxying API requests and returns a JSON 503 with Retry-After during upstream connection and readiness failures. The external /ready probe tests TLS, routing, API response and database connectivity. Use dc stop for a controlled halt and keep the named volumes and prior images for recovery.
 
 Before declaring staging acceptance, test authentication, tenant isolation, immutable evaluation guards, exact reference revocation, and SDK retry handling. Pace authenticated retrieval at 4, 8, and 16 req/s, then probe saturation with a bounded synthetic burst. Capture offered and admitted throughput, p50/p95/p99, ingress 429 and API errors separately, CPU, memory, PostgreSQL sessions, pool wait, SQL counts, and deterministic provider attempts. Test the concurrency cap under more than four simultaneous requests as a separate case. Verify 429 headers survive the ingress, the SDK preserves the request on retries, and a direct connection to the API or database is unavailable from the external test network. Rehearse container restart and application rollback before accepting the measured capacity.
 
@@ -92,7 +92,7 @@ Record both ciphertext digests, release/image IDs, schema, timestamps in UTC, up
 ### Quarantined restore and application rollback
 
 1. Select a complete generation from the authenticated catalog and verify the downloaded ciphertext digests. Decrypt with the custodian on an authorized recovery workstation into a restricted path on encrypted storage. Verify that pg_restore can list the dump and the upload archive contains only expected relative files and directories. Retain the signed catalog as evidence. Reject a mismatch before applying any data.
-2. Define a separate dc function using absolute paths, a fresh recovery project name, distinct secrets, a distinct synthetic Mekanic email, and a spare loopback port. Tag the verified release API image for that recovery project or rebuild from the same verified source and base digests. Leave the ingress and API stopped. Prepare the empty staging database and its roles before applying the dump.
+2. Define a separate dc function using absolute paths, a fresh recovery project name, distinct secrets and a spare loopback port. Supply a newly generated signing key and put the approved user's new temporary password in the recovery project's mek_password secret. Tag the verified release API image for that recovery project or rebuild from the same verified source and base digests. Leave ingress and API stopped. Prepare the empty staging database and its roles before applying the dump. Preparation records quarantine in PostgreSQL and withholds runtime database access.
 
 ```sh
 dc up -d --wait db
@@ -104,11 +104,18 @@ dc exec -T db sh -ec '
 ' < /secure/recovery/db.dump
 dc run --rm --no-deps -T --entrypoint tar api -C /var/lib/kalai/uploads -xf - \
   < /secure/recovery/uploads.tar
-dc run --rm --no-deps setup sanitize
 ```
 
-3. Confirm the sanitizer's schema and foreign-key checks and its comparison of protected history digests. Verify evaluation and manager-review UPDATE and DELETE refusal and that the restored upload inventory and hashes match the source. The sanitizer calls the existing Phase 8 reset routines and verifies the learning purge and disabled work purposes. Backed-up credential records remain in the isolated restore. Revoke or reissue old credentials before exposing integration routes, and verify the previous signing key and old credentials are rejected as applicable.
-4. With restored state approved for synthetic testing, start the API and ingress. Verify tenant access, object retrieval and checksum, denied cross-tenant reads, disabled learning, absence of restored learned guidance, and successful health checks. End the drill with a recorded recovery point, elapsed recovery time, and approval disposition. Use a fresh encrypted recovery workspace and remove the decrypted copies under the approved handling procedure.
+3. Obtain an independent recovery decision for this backup generation. The operator's authenticated catalog should bind the selected backup and the decision file SHA-256. The decision JSON has exactly three top-level fields. Set `decision_id` to the recorded approval identifier, `source_signing_key_sha256` to the cataloged SHA-256 of the source signing key after trimming trailing CR/LF, and `identity` to the approved existing active synthetic user's `id`, `email`, home `tenant_id`, and full `memberships` array sorted by tenant ID. Each membership contains `tenant_id`, `role` and `subroles`. The recovery password must differ from this identity's backed-up password. Keep the decision and its authenticated digest under operator control.
+
+```sh
+dc run --rm --no-deps \
+  -v /secure/recovery/decision.json:/run/secrets/recovery_decision:ro \
+  -e KALAI_RECOVERY_DECISION_SHA256="$approved_decision_sha256" \
+  setup sanitize
+```
+
+4. Review the sanitizer's schema and foreign-key checks, protected history digests, learning purge, and disabled work purposes. The authorization step atomically grants runtime access, records the decision and binds startup to the new signing key. It rotates the approved password, disables other backed-up identities and effective department access, and revokes backed-up sessions, integration credentials, mappings and unredeemed invitations. Existing revocation timestamps and historical records are preserved. Recovery startup skips automatic Mekanic provisioning. Reissue additional access through separately approved workflows. Verify evaluation and manager-review UPDATE and DELETE refusal and compare restored uploads to the recorded inventory. Start API and ingress, then test the approved login, denial of backed-up credentials, authorized object checksum, cross-tenant denial, disabled learning and readiness. Record the recovery point, elapsed time, and approval disposition. Use a fresh encrypted recovery workspace and remove decrypted copies under the approved handling procedure.
 5. For application rollback, drain ingress and stop the API, then verify the previous image is compatible with the current Alembic head before starting it. Save the current release and data evidence. For data rollback, restore the prior generation into a separate project using the preceding quarantine sequence. Populated Phase 8 and recovery history require restore-based rollback. Keep the failed staging project available to the operator until the rollback review ends.
 
 ## Monitoring and escalation
