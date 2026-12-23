@@ -7,4 +7,4 @@ Currently it lacks in a few regions as mentioned above. Primarily it lacks the k
 
 Now, regarding the AI, the application so far has a solid architecture, however my testing with Groq has been very scarce. I've struggled due to issues with a string of similar errors popping up. 
 
-If any doubts on how to develop the application is required, please refer to the file README.me
+If any doubts on how to develop the application is required, please use the file README.me to use as a reference for an agent to understand what's the intention and the how to's execution of the application. 
