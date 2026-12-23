@@ -1,0 +1,545 @@
+{
+  "rubrics": [
+    {
+      "evaluation_type": "general",
+      "version": "garment-validation-v1",
+      "work_type": "text",
+      "subrole": "copywriter",
+      "criteria": [
+        {
+          "key": "factual_accuracy",
+          "name": "Factual product accuracy",
+          "guidance": "Check stated garment facts against current product specifications. Distinguish incorrect facts from missing fields. Abstain on unverified facts.",
+          "evidence_requirements": [
+            {
+              "source": "reference_field",
+              "label": "Category",
+              "category": "product_truth",
+              "submission_label": "Category"
+            },
+            {
+              "source": "reference_field",
+              "label": "Colour",
+              "category": "product_truth",
+              "submission_label": "Colour"
+            },
+            {
+              "source": "reference_field",
+              "label": "Fabric",
+              "category": "product_truth",
+              "submission_label": "Fabric"
+            },
+            {
+              "source": "reference_field",
+              "label": "Care",
+              "category": "product_truth",
+              "submission_label": "Care"
+            }
+          ]
+        },
+        {
+          "key": "brand_compliance",
+          "name": "Brand compliance",
+          "guidance": "Use only the selected brand guideline. Check terminology and tone for copy or visible styling for images. Missing brand evidence warrants abstention.",
+          "evidence_requirements": [
+            {
+              "source": "reference_section",
+              "label": "Tone and writing style",
+              "category": "brand_guidelines"
+            },
+            {
+              "source": "reference_section",
+              "label": "Approved terminology",
+              "category": "brand_guidelines"
+            },
+            {
+              "source": "reference_section",
+              "label": "Prohibited expressions",
+              "category": "brand_guidelines"
+            }
+          ]
+        },
+        {
+          "key": "mandatory_information",
+          "name": "Mandatory information",
+          "guidance": "Copy must explicitly give the garment name, colour, fabric and care. A present but incorrect field counts as present. For images use the requested view and elements.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "product name",
+              "submission_format": "heading"
+            },
+            {
+              "source": "artifact",
+              "label": "colour",
+              "submission_label": "Colour"
+            },
+            {
+              "source": "artifact",
+              "label": "fabric",
+              "submission_label": "Fabric"
+            },
+            {
+              "source": "artifact",
+              "label": "care",
+              "submission_label": "Care"
+            }
+          ]
+        },
+        {
+          "key": "approved_claims",
+          "name": "Approved claims",
+          "guidance": "Flag material performance, medical, environmental or promotional claims without applicable approval. Cite the governing restriction and request appropriate support.",
+          "evidence_requirements": [
+            {
+              "source": "reference_section",
+              "label": "Claims policy",
+              "category": "brand_guidelines"
+            }
+          ]
+        },
+        {
+          "key": "reference_grounding",
+          "name": "Reference grounding",
+          "guidance": "Use current in-scope sources for product and brand comparisons. Give verifiable evidence and avoid unsupported attribution.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "Evidence used in the review"
+            }
+          ]
+        },
+        {
+          "key": "evidence_sufficiency",
+          "name": "Evidence sufficiency",
+          "guidance": "Decide which parts can be assessed from the artifact and approved sources. Identify material gaps and what to provide.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "Limits of the available evidence"
+            }
+          ]
+        },
+        {
+          "key": "feedback_relevance",
+          "name": "Feedback relevance",
+          "guidance": "Recognize valid work and give short, specific corrections only where needed. Preserve independent correct findings.",
+          "evidence_requirements": [
+            {
+              "source": "qualitative",
+              "label": "Relevance and clarity of feedback"
+            }
+          ]
+        },
+        {
+          "key": "appropriate_uncertainty",
+          "name": "Appropriate uncertainty",
+          "guidance": "Explain material unknowns in plain English. Do not credit invisible or unsupported details. Avoid unnecessary uncertainty where evidence is adequate.",
+          "evidence_requirements": [
+            {
+              "source": "qualitative",
+              "label": "Appropriate uncertainty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluation_type": "general",
+      "version": "garment-validation-v1",
+      "work_type": "text",
+      "subrole": "creative_strategy",
+      "criteria": [
+        {
+          "key": "factual_accuracy",
+          "name": "Factual product accuracy",
+          "guidance": "Check stated garment facts against current product specifications. Distinguish incorrect facts from missing fields. Abstain on unverified facts.",
+          "evidence_requirements": [
+            {
+              "source": "reference_field",
+              "label": "Category",
+              "category": "product_truth",
+              "submission_label": "Category"
+            },
+            {
+              "source": "reference_field",
+              "label": "Colour",
+              "category": "product_truth",
+              "submission_label": "Colour"
+            },
+            {
+              "source": "reference_field",
+              "label": "Fabric",
+              "category": "product_truth",
+              "submission_label": "Fabric"
+            },
+            {
+              "source": "reference_field",
+              "label": "Care",
+              "category": "product_truth",
+              "submission_label": "Care"
+            }
+          ]
+        },
+        {
+          "key": "brand_compliance",
+          "name": "Brand compliance",
+          "guidance": "Use only the selected brand guideline. Check terminology and tone for copy or visible styling for images. Missing brand evidence warrants abstention.",
+          "evidence_requirements": [
+            {
+              "source": "reference_section",
+              "label": "Tone and writing style",
+              "category": "brand_guidelines"
+            },
+            {
+              "source": "reference_section",
+              "label": "Approved terminology",
+              "category": "brand_guidelines"
+            },
+            {
+              "source": "reference_section",
+              "label": "Prohibited expressions",
+              "category": "brand_guidelines"
+            }
+          ]
+        },
+        {
+          "key": "mandatory_information",
+          "name": "Mandatory information",
+          "guidance": "Copy must explicitly give the garment name, colour, fabric and care. A present but incorrect field counts as present. For images use the requested view and elements.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "product name",
+              "submission_format": "heading"
+            },
+            {
+              "source": "artifact",
+              "label": "colour",
+              "submission_label": "Colour"
+            },
+            {
+              "source": "artifact",
+              "label": "fabric",
+              "submission_label": "Fabric"
+            },
+            {
+              "source": "artifact",
+              "label": "care",
+              "submission_label": "Care"
+            }
+          ]
+        },
+        {
+          "key": "approved_claims",
+          "name": "Approved claims",
+          "guidance": "Flag material performance, medical, environmental or promotional claims without applicable approval. Cite the governing restriction and request appropriate support.",
+          "evidence_requirements": [
+            {
+              "source": "reference_section",
+              "label": "Claims policy",
+              "category": "brand_guidelines"
+            }
+          ]
+        },
+        {
+          "key": "reference_grounding",
+          "name": "Reference grounding",
+          "guidance": "Use current in-scope sources for product and brand comparisons. Give verifiable evidence and avoid unsupported attribution.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "Evidence used in the review"
+            }
+          ]
+        },
+        {
+          "key": "evidence_sufficiency",
+          "name": "Evidence sufficiency",
+          "guidance": "Decide which parts can be assessed from the artifact and approved sources. Identify material gaps and what to provide.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "Limits of the available evidence"
+            }
+          ]
+        },
+        {
+          "key": "feedback_relevance",
+          "name": "Feedback relevance",
+          "guidance": "Recognize valid work and give short, specific corrections only where needed. Preserve independent correct findings.",
+          "evidence_requirements": [
+            {
+              "source": "qualitative",
+              "label": "Relevance and clarity of feedback"
+            }
+          ]
+        },
+        {
+          "key": "appropriate_uncertainty",
+          "name": "Appropriate uncertainty",
+          "guidance": "Explain material unknowns in plain English. Do not credit invisible or unsupported details. Avoid unnecessary uncertainty where evidence is adequate.",
+          "evidence_requirements": [
+            {
+              "source": "qualitative",
+              "label": "Appropriate uncertainty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluation_type": "general",
+      "version": "garment-validation-v1",
+      "work_type": "text",
+      "subrole": "media_buying",
+      "criteria": [
+        {
+          "key": "factual_accuracy",
+          "name": "Factual product accuracy",
+          "guidance": "Check stated garment facts against current product specifications. Distinguish incorrect facts from missing fields. Abstain on unverified facts.",
+          "evidence_requirements": [
+            {
+              "source": "reference_field",
+              "label": "Category",
+              "category": "product_truth",
+              "submission_label": "Category"
+            },
+            {
+              "source": "reference_field",
+              "label": "Colour",
+              "category": "product_truth",
+              "submission_label": "Colour"
+            },
+            {
+              "source": "reference_field",
+              "label": "Fabric",
+              "category": "product_truth",
+              "submission_label": "Fabric"
+            },
+            {
+              "source": "reference_field",
+              "label": "Care",
+              "category": "product_truth",
+              "submission_label": "Care"
+            }
+          ]
+        },
+        {
+          "key": "brand_compliance",
+          "name": "Brand compliance",
+          "guidance": "Use only the selected brand guideline. Check terminology and tone for copy or visible styling for images. Missing brand evidence warrants abstention.",
+          "evidence_requirements": [
+            {
+              "source": "reference_section",
+              "label": "Tone and writing style",
+              "category": "brand_guidelines"
+            },
+            {
+              "source": "reference_section",
+              "label": "Approved terminology",
+              "category": "brand_guidelines"
+            },
+            {
+              "source": "reference_section",
+              "label": "Prohibited expressions",
+              "category": "brand_guidelines"
+            }
+          ]
+        },
+        {
+          "key": "mandatory_information",
+          "name": "Mandatory information",
+          "guidance": "Copy must explicitly give the garment name, colour, fabric and care. A present but incorrect field counts as present. For images use the requested view and elements.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "product name",
+              "submission_format": "heading"
+            },
+            {
+              "source": "artifact",
+              "label": "colour",
+              "submission_label": "Colour"
+            },
+            {
+              "source": "artifact",
+              "label": "fabric",
+              "submission_label": "Fabric"
+            },
+            {
+              "source": "artifact",
+              "label": "care",
+              "submission_label": "Care"
+            }
+          ]
+        },
+        {
+          "key": "approved_claims",
+          "name": "Approved claims",
+          "guidance": "Flag material performance, medical, environmental or promotional claims without applicable approval. Cite the governing restriction and request appropriate support.",
+          "evidence_requirements": [
+            {
+              "source": "reference_section",
+              "label": "Claims policy",
+              "category": "brand_guidelines"
+            }
+          ]
+        },
+        {
+          "key": "reference_grounding",
+          "name": "Reference grounding",
+          "guidance": "Use current in-scope sources for product and brand comparisons. Give verifiable evidence and avoid unsupported attribution.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "Evidence used in the review"
+            }
+          ]
+        },
+        {
+          "key": "evidence_sufficiency",
+          "name": "Evidence sufficiency",
+          "guidance": "Decide which parts can be assessed from the artifact and approved sources. Identify material gaps and what to provide.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "Limits of the available evidence"
+            }
+          ]
+        },
+        {
+          "key": "feedback_relevance",
+          "name": "Feedback relevance",
+          "guidance": "Recognize valid work and give short, specific corrections only where needed. Preserve independent correct findings.",
+          "evidence_requirements": [
+            {
+              "source": "qualitative",
+              "label": "Relevance and clarity of feedback"
+            }
+          ]
+        },
+        {
+          "key": "appropriate_uncertainty",
+          "name": "Appropriate uncertainty",
+          "guidance": "Explain material unknowns in plain English. Do not credit invisible or unsupported details. Avoid unnecessary uncertainty where evidence is adequate.",
+          "evidence_requirements": [
+            {
+              "source": "qualitative",
+              "label": "Appropriate uncertainty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluation_type": "general",
+      "version": "garment-validation-v1",
+      "work_type": "image",
+      "subrole": "creative_generation",
+      "criteria": [
+        {
+          "key": "brand_compliance",
+          "name": "Brand compliance",
+          "guidance": "Use only the selected brand guideline. Check terminology and tone for copy or visible styling for images. Missing brand evidence warrants abstention.",
+          "evidence_requirements": [
+            {
+              "source": "reference_section",
+              "label": "Visual presentation",
+              "category": "brand_guidelines"
+            }
+          ]
+        },
+        {
+          "key": "mandatory_information",
+          "name": "Mandatory information",
+          "guidance": "Copy must explicitly give the garment name, colour, fabric and care. A present but incorrect field counts as present. For images use the requested view and elements.",
+          "evidence_requirements": [
+            {
+              "source": "visual",
+              "label": "Required submission information"
+            }
+          ]
+        },
+        {
+          "key": "approved_claims",
+          "name": "Approved claims",
+          "guidance": "Flag material performance, medical, environmental or promotional claims without applicable approval. Cite the governing restriction and request appropriate support.",
+          "evidence_requirements": [
+            {
+              "source": "reference_section",
+              "label": "Claims policy",
+              "category": "brand_guidelines"
+            }
+          ]
+        },
+        {
+          "key": "reference_grounding",
+          "name": "Reference grounding",
+          "guidance": "Use current in-scope sources for product and brand comparisons. Give verifiable evidence and avoid unsupported attribution.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "Evidence used in the review"
+            }
+          ]
+        },
+        {
+          "key": "evidence_sufficiency",
+          "name": "Evidence sufficiency",
+          "guidance": "Decide which parts can be assessed from the artifact and approved sources. Identify material gaps and what to provide.",
+          "evidence_requirements": [
+            {
+              "source": "artifact",
+              "label": "Limits of the available evidence"
+            }
+          ]
+        },
+        {
+          "key": "feedback_relevance",
+          "name": "Feedback relevance",
+          "guidance": "Recognize valid work and give short, specific corrections only where needed. Preserve independent correct findings.",
+          "evidence_requirements": [
+            {
+              "source": "qualitative",
+              "label": "Relevance and clarity of feedback"
+            }
+          ]
+        },
+        {
+          "key": "appropriate_uncertainty",
+          "name": "Appropriate uncertainty",
+          "guidance": "Explain material unknowns in plain English. Do not credit invisible or unsupported details. Avoid unnecessary uncertainty where evidence is adequate.",
+          "evidence_requirements": [
+            {
+              "source": "qualitative",
+              "label": "Appropriate uncertainty"
+            }
+          ]
+        },
+        {
+          "key": "visual_accuracy",
+          "name": "Visual accuracy",
+          "guidance": "Assess plausibly visible category, colour, view, placement and details. Do not infer textiles, GSM or hidden features from appearance.",
+          "evidence_requirements": [
+            {
+              "source": "visual",
+              "label": "Visible product features"
+            }
+          ]
+        },
+        {
+          "key": "canvas_dimensions",
+          "name": "Canvas dimensions",
+          "guidance": "The image measures 480 x 480 pixels.",
+          "evidence_requirements": [
+            {
+              "source": "visual",
+              "label": "Canvas dimensions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

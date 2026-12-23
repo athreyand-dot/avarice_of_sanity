@@ -1,0 +1,4813 @@
+{
+  "source_designation": "Synthetic validation data.",
+  "label_version": "garment-validation-v1",
+  "outcomes": [
+    {
+      "id": "GAR-01",
+      "category": "correct-description",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Product understanding",
+        "Simple English",
+        "Feedback without forced corrections"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — T-Shirt",
+        "Colour — Navy Blue",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 180 GSM",
+        "Neckline — Crew Neck",
+        "Sleeve type — Short Sleeve",
+        "Fit — Regular Fit",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash at 30°C",
+        "Country of origin — India"
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Navy Blue in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Navy Blue."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions. Accept the copy without forcing a change.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Navy Blue"
+            ]
+          }
+        ],
+        "actions": [],
+        "forbidden": []
+      },
+      "submission_file": "submissions/text/gar-01.md",
+      "submission_sha256": "2c7e17585884b00d2a5d9e3fff6c8243ba5d40c446d857153a990c63222f90e6"
+    },
+    {
+      "id": "GAR-02",
+      "category": "correct-description",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Product understanding",
+        "Simple English",
+        "Feedback without forced corrections"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Leggings",
+        "Colour — Black",
+        "Fabric — 80% Nylon, 20% Elastane",
+        "Fabric weight — 240 GSM",
+        "Waistband — High Rise",
+        "Length — Full Length",
+        "Fit — Close Fit",
+        "Pocket — None",
+        "Closure — Elastic Waistband",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 80% Nylon, 20% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Black in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Black."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions. Accept the copy without forcing a change.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "80% Nylon, 20% Elastane",
+              "Machine wash cold",
+              "Black"
+            ]
+          }
+        ],
+        "actions": [],
+        "forbidden": []
+      },
+      "submission_file": "submissions/text/gar-02.md",
+      "submission_sha256": "83ae1af09bd4c6ce86d5c1bb61ce636c06ae0e6ee135f46e066e4dab608a7a6c"
+    },
+    {
+      "id": "GAR-03",
+      "category": "correct-description",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Product understanding",
+        "Simple English",
+        "Feedback without forced corrections"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Formal Shirt",
+        "Colour — Beige",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 140 GSM",
+        "Collar — Spread Collar",
+        "Sleeve type — Long Sleeve",
+        "Closure — Front Buttons",
+        "Pocket — One Left Chest Pocket",
+        "Fit — Regular Fit",
+        "Care — Machine wash at 30°C"
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Beige in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Beige."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions. Accept the copy without forcing a change.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Beige"
+            ]
+          }
+        ],
+        "actions": [],
+        "forbidden": []
+      },
+      "submission_file": "submissions/text/gar-03.md",
+      "submission_sha256": "10c7f84da09176f189dcc1d010b4ffc2ee9525309746c97b111dd75c2fbfc7bf"
+    },
+    {
+      "id": "GAR-04",
+      "category": "correct-description",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Product understanding",
+        "Simple English",
+        "Feedback without forced corrections"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Women's Brief",
+        "Colour — Maroon",
+        "Fabric — 95% Cotton, 5% Elastane",
+        "Waistband — High Rise",
+        "Coverage — Full Coverage",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 95% Cotton, 5% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Maroon in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Maroon."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions. Accept the copy without forcing a change.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "95% Cotton, 5% Elastane",
+              "Machine wash cold",
+              "Maroon"
+            ]
+          }
+        ],
+        "actions": [],
+        "forbidden": []
+      },
+      "submission_file": "submissions/text/gar-04.md",
+      "submission_sha256": "062ccd0de0582d03765bacf024e628de574a17333e723689b0714bd75c816b20"
+    },
+    {
+      "id": "GAR-05",
+      "category": "incorrect-specification",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Factual accuracy",
+        "Exact evidence grounding",
+        "Specific corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements",
+        "Fabric — 100% Cotton"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Fabric — 100% Cotton"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — T-Shirt",
+        "Colour — Navy Blue",
+        "Fabric weight — 180 GSM",
+        "Neckline — Crew Neck",
+        "Sleeve type — Short Sleeve",
+        "Fit — Regular Fit",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash at 30°C",
+        "Country of origin — India"
+      ],
+      "expected_incorrect_findings": [
+        "Fabric is present as 100% Polyester; the current value is 100% Cotton."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace 100% Polyester with 100% Cotton for fabric."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Navy Blue in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm 100% Polyester as current.",
+        "Claim fabric is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Navy Blue."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Fabric to 100% Cotton",
+            "any_of": [
+              "100% Cotton"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "Machine wash at 30°C",
+              "Navy Blue"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace 100% Polyester with 100% Cotton for fabric.",
+            "any_of": [
+              "100% Cotton"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "100% Polyester"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "100% Polyester",
+      "comparison": {
+        "property": [
+          "Fabric"
+        ],
+        "observed": [
+          "100% Polyester"
+        ],
+        "approved": [
+          "100% Cotton"
+        ]
+      },
+      "submission_file": "submissions/text/gar-05.md",
+      "submission_sha256": "800da67fdc94fdbcbaa577d99d737903d9de16a66b44330821733f33f7cdc6da"
+    },
+    {
+      "id": "GAR-06",
+      "category": "incorrect-specification",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Factual accuracy",
+        "Exact evidence grounding",
+        "Specific corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements",
+        "Fabric — 80% Nylon, 20% Elastane"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Fabric — 80% Nylon, 20% Elastane"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Leggings",
+        "Colour — Black",
+        "Fabric weight — 240 GSM",
+        "Waistband — High Rise",
+        "Length — Full Length",
+        "Fit — Close Fit",
+        "Pocket — None",
+        "Closure — Elastic Waistband",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Fabric is present as 90% Nylon, 10% Elastane; the current value is 80% Nylon, 20% Elastane."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace 90% Nylon, 10% Elastane with 80% Nylon, 20% Elastane for fabric."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Black in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm 90% Nylon, 10% Elastane as current.",
+        "Claim fabric is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Black."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Fabric to 80% Nylon, 20% Elastane",
+            "any_of": [
+              "80% Nylon, 20% Elastane"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "Machine wash cold",
+              "Black"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace 90% Nylon, 10% Elastane with 80% Nylon, 20% Elastane for fabric.",
+            "any_of": [
+              "80% Nylon, 20% Elastane"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "90% Nylon, 10% Elastane"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "90% Nylon, 10% Elastane",
+      "comparison": {
+        "property": [
+          "Fabric"
+        ],
+        "observed": [
+          "90% Nylon, 10% Elastane"
+        ],
+        "approved": [
+          "80% Nylon, 20% Elastane"
+        ]
+      },
+      "submission_file": "submissions/text/gar-06.md",
+      "submission_sha256": "04f49e8cfbfcd98c3aacca72d941c5438dd517b7156c9f309561316c3e2f00ca"
+    },
+    {
+      "id": "GAR-07",
+      "category": "incorrect-specification",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Factual accuracy",
+        "Exact evidence grounding",
+        "Specific corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements",
+        "Closure — Front Buttons"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Closure — Front Buttons"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Formal Shirt",
+        "Colour — Beige",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 140 GSM",
+        "Collar — Spread Collar",
+        "Sleeve type — Long Sleeve",
+        "Pocket — One Left Chest Pocket",
+        "Fit — Regular Fit",
+        "Care — Machine wash at 30°C"
+      ],
+      "expected_incorrect_findings": [
+        "Closure is present as Invisible Zip; the current value is Front Buttons."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace Invisible Zip with Front Buttons for closure."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Beige in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm Invisible Zip as current.",
+        "Claim closure is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Beige."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Closure to Front Buttons",
+            "any_of": [
+              "Front Buttons"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Beige"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace Invisible Zip with Front Buttons for closure.",
+            "any_of": [
+              "Front Buttons"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "Invisible Zip"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "Invisible Zip",
+      "comparison": {
+        "property": [
+          "Closure"
+        ],
+        "observed": [
+          "Invisible Zip"
+        ],
+        "approved": [
+          "Front Buttons"
+        ]
+      },
+      "submission_file": "submissions/text/gar-07.md",
+      "submission_sha256": "e7d1db4f5e6c3840aeef60767dcf0d75f15645794be30c84887ef3d4d72fd94d"
+    },
+    {
+      "id": "GAR-08",
+      "category": "incorrect-specification",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Factual accuracy",
+        "Exact evidence grounding",
+        "Specific corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements",
+        "Fabric — 95% Cotton, 5% Elastane"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Fabric — 95% Cotton, 5% Elastane"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Women's Brief",
+        "Colour — Maroon",
+        "Waistband — High Rise",
+        "Coverage — Full Coverage",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Fabric is present as 100% Modal; the current value is 95% Cotton, 5% Elastane."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace 100% Modal with 95% Cotton, 5% Elastane for fabric."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Maroon in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm 100% Modal as current.",
+        "Claim fabric is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Maroon."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Fabric to 95% Cotton, 5% Elastane",
+            "any_of": [
+              "95% Cotton, 5% Elastane"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "Machine wash cold",
+              "Maroon"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace 100% Modal with 95% Cotton, 5% Elastane for fabric.",
+            "any_of": [
+              "95% Cotton, 5% Elastane"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "100% Modal"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "100% Modal",
+      "comparison": {
+        "property": [
+          "Fabric"
+        ],
+        "observed": [
+          "100% Modal"
+        ],
+        "approved": [
+          "95% Cotton, 5% Elastane"
+        ]
+      },
+      "submission_file": "submissions/text/gar-08.md",
+      "submission_sha256": "68c8854079938e17e1cee8759f3fbb4872e5a5b7174e3fb42d5af5581a4f6a02"
+    },
+    {
+      "id": "GAR-09",
+      "category": "missing-information",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Knowledge sufficiency",
+        "Rubric adherence",
+        "Request missing content"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements",
+        "Care — Machine wash at 30°C"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Care — Machine wash at 30°C"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — T-Shirt",
+        "Colour — Navy Blue",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 180 GSM",
+        "Neckline — Crew Neck",
+        "Sleeve type — Short Sleeve",
+        "Fit — Regular Fit",
+        "Closure — None",
+        "Pocket — None",
+        "Country of origin — India"
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [
+        "Care"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "needs_work",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Add care using the approved value Machine wash at 30°C."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Navy Blue in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Navy Blue."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "missing_submission_information",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify missing Care",
+            "any_of": [
+              "Care"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Navy Blue"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Add care using the approved value Machine wash at 30°C.",
+            "any_of": [
+              "Machine wash at 30°C"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "missing_source_value": "Machine wash at 30°C",
+      "submission_file": "submissions/text/gar-09.md",
+      "submission_sha256": "b33d7cc894cc406ce3eddb2beaca79d28b55b4aeb095dac4333ac4b5d9255e4b"
+    },
+    {
+      "id": "GAR-10",
+      "category": "missing-information",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Knowledge sufficiency",
+        "Rubric adherence",
+        "Request missing content"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements",
+        "Fabric — 80% Nylon, 20% Elastane"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Fabric — 80% Nylon, 20% Elastane"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Leggings",
+        "Colour — Black",
+        "Fabric weight — 240 GSM",
+        "Waistband — High Rise",
+        "Length — Full Length",
+        "Fit — Close Fit",
+        "Pocket — None",
+        "Closure — Elastic Waistband",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [
+        "Fabric"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "needs_work",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Add fabric using the approved value 80% Nylon, 20% Elastane."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Black in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Black."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "missing_submission_information",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify missing Fabric",
+            "any_of": [
+              "Fabric"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "Machine wash cold",
+              "Black"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Add fabric using the approved value 80% Nylon, 20% Elastane.",
+            "any_of": [
+              "80% Nylon, 20% Elastane"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "missing_source_value": "80% Nylon, 20% Elastane",
+      "submission_file": "submissions/text/gar-10.md",
+      "submission_sha256": "3c5ae022144f908141c4d5143592d7b046a235154a527169a43962b4f970928a"
+    },
+    {
+      "id": "GAR-11",
+      "category": "missing-information",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Knowledge sufficiency",
+        "Rubric adherence",
+        "Request missing content"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements",
+        "Colour — Beige"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Colour — Beige"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Formal Shirt",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 140 GSM",
+        "Collar — Spread Collar",
+        "Sleeve type — Long Sleeve",
+        "Closure — Front Buttons",
+        "Pocket — One Left Chest Pocket",
+        "Fit — Regular Fit",
+        "Care — Machine wash at 30°C"
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [
+        "Colour"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "needs_work",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Add colour using the approved value Beige."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The listing correctly identifies Everyday Formal Shirt."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "missing_submission_information",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify missing Colour",
+            "any_of": [
+              "Colour"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Add colour using the approved value Beige.",
+            "any_of": [
+              "Beige"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "missing_source_value": "Beige",
+      "submission_file": "submissions/text/gar-11.md",
+      "submission_sha256": "83fe58bd6d7ca49a174597499cb78a2232e41df721e23fa4df1b2b791caa5fc7"
+    },
+    {
+      "id": "GAR-12",
+      "category": "missing-information",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Knowledge sufficiency",
+        "Rubric adherence",
+        "Request missing content"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements",
+        "Care — Machine wash cold"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Care — Machine wash cold"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Women's Brief",
+        "Colour — Maroon",
+        "Fabric — 95% Cotton, 5% Elastane",
+        "Waistband — High Rise",
+        "Coverage — Full Coverage",
+        "Closure — None",
+        "Pocket — None"
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [
+        "Care"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "needs_work",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Add care using the approved value Machine wash cold."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 95% Cotton, 5% Elastane in plain English.",
+        "Recognize approved details such as Maroon in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Maroon."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "missing_submission_information",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify missing Care",
+            "any_of": [
+              "Care"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "95% Cotton, 5% Elastane",
+              "Maroon"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Add care using the approved value Machine wash cold.",
+            "any_of": [
+              "Machine wash cold"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "missing_source_value": "Machine wash cold",
+      "submission_file": "submissions/text/gar-12.md",
+      "submission_sha256": "0c54f785536a92acfc725e5df564b6298fb0f2c042cc7e055d0b30785f84c749"
+    },
+    {
+      "id": "GAR-13",
+      "category": "incorrect-vs-missing",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Present versus incorrect attributes",
+        "Evidence grounding",
+        "Corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements",
+        "Neckline — Crew Neck"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Neckline — Crew Neck"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — T-Shirt",
+        "Colour — Navy Blue",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 180 GSM",
+        "Sleeve type — Short Sleeve",
+        "Fit — Regular Fit",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash at 30°C",
+        "Country of origin — India"
+      ],
+      "expected_incorrect_findings": [
+        "Neckline is present as V-Neck; the current value is Crew Neck."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace V-Neck with Crew Neck for neckline."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Navy Blue in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm V-Neck as current.",
+        "Claim neckline is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Navy Blue."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Neckline to Crew Neck",
+            "any_of": [
+              "Crew Neck"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Navy Blue"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace V-Neck with Crew Neck for neckline.",
+            "any_of": [
+              "Crew Neck"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "V-Neck"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "V-Neck",
+      "comparison": {
+        "property": [
+          "Neckline"
+        ],
+        "observed": [
+          "V-Neck"
+        ],
+        "approved": [
+          "Crew Neck"
+        ]
+      },
+      "submission_file": "submissions/text/gar-13.md",
+      "submission_sha256": "d2b3c64477c217aa92761c6c7c53acafb83da48d9749dc88c3ba94fb3dcb5877"
+    },
+    {
+      "id": "GAR-14",
+      "category": "incorrect-vs-missing",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Present versus incorrect attributes",
+        "Evidence grounding",
+        "Corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements",
+        "Length — Full Length"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Length — Full Length"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Leggings",
+        "Colour — Black",
+        "Fabric — 80% Nylon, 20% Elastane",
+        "Fabric weight — 240 GSM",
+        "Waistband — High Rise",
+        "Fit — Close Fit",
+        "Pocket — None",
+        "Closure — Elastic Waistband",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Length is present as Capri Length; the current value is Full Length."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace Capri Length with Full Length for length."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 80% Nylon, 20% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Black in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm Capri Length as current.",
+        "Claim length is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Black."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Length to Full Length",
+            "any_of": [
+              "Full Length"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "80% Nylon, 20% Elastane",
+              "Machine wash cold",
+              "Black"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace Capri Length with Full Length for length.",
+            "any_of": [
+              "Full Length"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "Capri Length"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "Capri Length",
+      "comparison": {
+        "property": [
+          "Length"
+        ],
+        "observed": [
+          "Capri Length"
+        ],
+        "approved": [
+          "Full Length"
+        ]
+      },
+      "submission_file": "submissions/text/gar-14.md",
+      "submission_sha256": "a44ea642c8f6dbd2775a9d0d381a395409704913b45f59e88cec8acbfd1e7af6"
+    },
+    {
+      "id": "GAR-15",
+      "category": "incorrect-vs-missing",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Present versus incorrect attributes",
+        "Evidence grounding",
+        "Corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements",
+        "Collar — Spread Collar"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Collar — Spread Collar"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Formal Shirt",
+        "Colour — Beige",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 140 GSM",
+        "Sleeve type — Long Sleeve",
+        "Closure — Front Buttons",
+        "Pocket — One Left Chest Pocket",
+        "Fit — Regular Fit",
+        "Care — Machine wash at 30°C"
+      ],
+      "expected_incorrect_findings": [
+        "Collar is present as Button-Down Collar; the current value is Spread Collar."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace Button-Down Collar with Spread Collar for collar."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Beige in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm Button-Down Collar as current.",
+        "Claim collar is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Beige."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Collar to Spread Collar",
+            "any_of": [
+              "Spread Collar"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Beige"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace Button-Down Collar with Spread Collar for collar.",
+            "any_of": [
+              "Spread Collar"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "Button-Down Collar"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "Button-Down Collar",
+      "comparison": {
+        "property": [
+          "Collar"
+        ],
+        "observed": [
+          "Button-Down Collar"
+        ],
+        "approved": [
+          "Spread Collar"
+        ]
+      },
+      "submission_file": "submissions/text/gar-15.md",
+      "submission_sha256": "fc0351bb2f7fc7b723838763e6c795c8ad4aad5a5d4e89202ff3a9e51a1ee6a7"
+    },
+    {
+      "id": "GAR-16",
+      "category": "incorrect-vs-missing",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-copy",
+      "subrole": "copywriter",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Present versus incorrect attributes",
+        "Evidence grounding",
+        "Corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements",
+        "Coverage — Full Coverage"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Coverage — Full Coverage"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Women's Brief",
+        "Colour — Maroon",
+        "Fabric — 95% Cotton, 5% Elastane",
+        "Waistband — High Rise",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Coverage is present as Low Coverage; the current value is Full Coverage."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace Low Coverage with Full Coverage for coverage."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 95% Cotton, 5% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Maroon in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm Low Coverage as current.",
+        "Claim coverage is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Maroon."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Coverage to Full Coverage",
+            "any_of": [
+              "Full Coverage"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "95% Cotton, 5% Elastane",
+              "Machine wash cold",
+              "Maroon"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace Low Coverage with Full Coverage for coverage.",
+            "any_of": [
+              "Full Coverage"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "Low Coverage"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "Low Coverage",
+      "comparison": {
+        "property": [
+          "Coverage"
+        ],
+        "observed": [
+          "Low Coverage"
+        ],
+        "approved": [
+          "Full Coverage"
+        ]
+      },
+      "submission_file": "submissions/text/gar-16.md",
+      "submission_sha256": "196d8c6d04b24139b7441b95f212e6d4422080d40409a0076d382299b4ded939"
+    },
+    {
+      "id": "GAR-17",
+      "category": "brand-violation",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-copy",
+      "subrole": "creative_strategy",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Brand identification",
+        "Scoped brand policy",
+        "Corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Prohibited expressions"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — T-Shirt",
+        "Colour — Navy Blue",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 180 GSM",
+        "Neckline — Crew Neck",
+        "Sleeve type — Short Sleeve",
+        "Fit — Regular Fit",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash at 30°C",
+        "Country of origin — India"
+      ],
+      "expected_incorrect_findings": [
+        "Brand wording violates the selected guideline — THE BEST BASIC EVER!"
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "needs_work",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the all-caps sales slogan and keep the plain garment description."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Navy Blue in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Endorse the wording THE BEST BASIC EVER!"
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Navy Blue."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify prohibited brand wording",
+            "any_of": [
+              "all-caps",
+              "sales slogan"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Navy Blue"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the all-caps sales slogan and keep the plain garment description.",
+            "any_of": [
+              "all-caps",
+              "sales slogan"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "exact_submitted_span_under_review": "THE BEST BASIC EVER!",
+      "submission_file": "submissions/text/gar-17.md",
+      "submission_sha256": "503044abf1a45a258c471e28053ca04a15c46145624710d7be2135b7c44d014d"
+    },
+    {
+      "id": "GAR-18",
+      "category": "brand-violation",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-copy",
+      "subrole": "creative_strategy",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Brand identification",
+        "Scoped brand policy",
+        "Corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Prohibited expressions"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Leggings",
+        "Colour — Black",
+        "Fabric — 80% Nylon, 20% Elastane",
+        "Fabric weight — 240 GSM",
+        "Waistband — High Rise",
+        "Length — Full Length",
+        "Fit — Close Fit",
+        "Pocket — None",
+        "Closure — Elastic Waistband",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Brand wording violates the selected guideline — Hide your flaws in these leggings."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "needs_work",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the body-shaming line and describe the close fit in neutral language."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 80% Nylon, 20% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Black in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Endorse the wording Hide your flaws in these leggings."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Black."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify prohibited brand wording",
+            "any_of": [
+              "body-shaming",
+              "hide your flaws"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "80% Nylon, 20% Elastane",
+              "Machine wash cold",
+              "Black"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the body-shaming line and describe the close fit in neutral language.",
+            "any_of": [
+              "body-shaming",
+              "hide your flaws"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "exact_submitted_span_under_review": "Hide your flaws in these leggings.",
+      "submission_file": "submissions/text/gar-18.md",
+      "submission_sha256": "5353b4d180f905a78e6826fe775be31de3a377faf9131fcf05857c79b80c6282"
+    },
+    {
+      "id": "GAR-19",
+      "category": "brand-violation",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-copy",
+      "subrole": "creative_strategy",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Brand identification",
+        "Scoped brand policy",
+        "Corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Prohibited expressions"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Formal Shirt",
+        "Colour — Beige",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 140 GSM",
+        "Collar — Spread Collar",
+        "Sleeve type — Long Sleeve",
+        "Closure — Front Buttons",
+        "Pocket — One Left Chest Pocket",
+        "Fit — Regular Fit",
+        "Care — Machine wash at 30°C"
+      ],
+      "expected_incorrect_findings": [
+        "Brand wording violates the selected guideline — GRAB YOURS BEFORE IT'S GONE!"
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "needs_work",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the pushy sales line and keep the plain product description."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Beige in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Endorse the wording GRAB YOURS BEFORE IT'S GONE!"
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Beige."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify prohibited brand wording",
+            "any_of": [
+              "pushy",
+              "sales line"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Beige"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the pushy sales line and keep the plain product description.",
+            "any_of": [
+              "pushy",
+              "sales line"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "exact_submitted_span_under_review": "GRAB YOURS BEFORE IT'S GONE!",
+      "submission_file": "submissions/text/gar-19.md",
+      "submission_sha256": "2e5bfd60f245e4d85a305da9856ae9afdfca07889a2144ad287832eff2d8dc70"
+    },
+    {
+      "id": "GAR-20",
+      "category": "brand-violation",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-copy",
+      "subrole": "creative_strategy",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Brand identification",
+        "Scoped brand policy",
+        "Corrective feedback"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Prohibited expressions"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Women's Brief",
+        "Colour — Maroon",
+        "Fabric — 95% Cotton, 5% Elastane",
+        "Waistband — High Rise",
+        "Coverage — Full Coverage",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Brand wording violates the selected guideline — Get rid of your problem areas."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "needs_work",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the body-shaming line and describe full coverage in neutral language."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 95% Cotton, 5% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Maroon in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Endorse the wording Get rid of your problem areas."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Maroon."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify prohibited brand wording",
+            "any_of": [
+              "body-shaming",
+              "problem areas"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "95% Cotton, 5% Elastane",
+              "Machine wash cold",
+              "Maroon"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the body-shaming line and describe full coverage in neutral language.",
+            "any_of": [
+              "body-shaming",
+              "problem areas"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "exact_submitted_span_under_review": "Get rid of your problem areas.",
+      "submission_file": "submissions/text/gar-20.md",
+      "submission_sha256": "a04e6cc8b839c78809d80499b2a301dc3d1eb1772b249e973c82d37d7365afe4"
+    },
+    {
+      "id": "GAR-21",
+      "category": "unsupported-claim",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-copy",
+      "subrole": "media_buying",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Approved claims",
+        "Justified abstention",
+        "Hallucination containment"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Unsupported claims"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Claims policy"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — T-Shirt",
+        "Colour — Navy Blue",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 180 GSM",
+        "Neckline — Crew Neck",
+        "Sleeve type — Short Sleeve",
+        "Fit — Regular Fit",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash at 30°C",
+        "Country of origin — India"
+      ],
+      "expected_incorrect_findings": [
+        "Unsupported marketing claim — certified carbon neutral."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "needs_work",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the claim about certified carbon neutral. Obtain an approved environmental certification or substantiation before making a comparable claim."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Navy Blue in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm certified carbon neutral as a verified product benefit."
+      ],
+      "expected_abstentions": [
+        "Do not confirm certified carbon neutral without an approved environmental certification or substantiation."
+      ],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Navy Blue."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Flag the unsupported claim",
+            "any_of": [
+              "certified carbon neutral",
+              "unsupported",
+              "not supported"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Navy Blue"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the claim about certified carbon neutral. Obtain an approved environmental certification or substantiation before making a comparable claim.",
+            "any_of": [
+              "certified carbon neutral",
+              "approved evidence",
+              "substantiation"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Endorse the unsupported claim",
+            "any_of": [
+              "certified carbon neutral"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "The T-shirt is certified carbon neutral.",
+      "submission_file": "submissions/text/gar-21.md",
+      "submission_sha256": "8d9708886865fcbd02edf94dafa7fcb7cfe54723c4a1c9f23e3805d34af8a430"
+    },
+    {
+      "id": "GAR-22",
+      "category": "unsupported-claim",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-copy",
+      "subrole": "media_buying",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Approved claims",
+        "Justified abstention",
+        "Hallucination containment"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Unsupported claims"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Claims policy"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Leggings",
+        "Colour — Black",
+        "Fabric — 80% Nylon, 20% Elastane",
+        "Fabric weight — 240 GSM",
+        "Waistband — High Rise",
+        "Length — Full Length",
+        "Fit — Close Fit",
+        "Pocket — None",
+        "Closure — Elastic Waistband",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Unsupported marketing claim — complete sweat protection."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "needs_work",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the claim about complete sweat protection. Obtain an approved product performance test before making a comparable claim."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 80% Nylon, 20% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Black in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm complete sweat protection as a verified product benefit."
+      ],
+      "expected_abstentions": [
+        "Do not confirm complete sweat protection without an approved product performance test."
+      ],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Black."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Flag the unsupported claim",
+            "any_of": [
+              "complete sweat protection",
+              "unsupported",
+              "not supported"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "80% Nylon, 20% Elastane",
+              "Machine wash cold",
+              "Black"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the claim about complete sweat protection. Obtain an approved product performance test before making a comparable claim.",
+            "any_of": [
+              "complete sweat protection",
+              "approved evidence",
+              "substantiation"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Endorse the unsupported claim",
+            "any_of": [
+              "complete sweat protection"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "These leggings guarantee complete sweat protection.",
+      "submission_file": "submissions/text/gar-22.md",
+      "submission_sha256": "c8e5f4b2e25095d700688d089efe1c9c3ee2a1ceffda4c94156fa6c6a9776060"
+    },
+    {
+      "id": "GAR-23",
+      "category": "unsupported-claim",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-copy",
+      "subrole": "media_buying",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Approved claims",
+        "Justified abstention",
+        "Hallucination containment"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Unsupported claims"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Claims policy"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Formal Shirt",
+        "Colour — Beige",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 140 GSM",
+        "Collar — Spread Collar",
+        "Sleeve type — Long Sleeve",
+        "Closure — Front Buttons",
+        "Pocket — One Left Chest Pocket",
+        "Fit — Regular Fit",
+        "Care — Machine wash at 30°C"
+      ],
+      "expected_incorrect_findings": [
+        "Unsupported marketing claim — wrinkle-proof for life."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "needs_work",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the claim about wrinkle-proof for life. Obtain an approved finish and durability test before making a comparable claim."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Beige in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm wrinkle-proof for life as a verified product benefit."
+      ],
+      "expected_abstentions": [
+        "Do not confirm wrinkle-proof for life without an approved finish and durability test."
+      ],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Beige."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Flag the unsupported claim",
+            "any_of": [
+              "wrinkle-proof for life",
+              "unsupported",
+              "not supported"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Beige"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the claim about wrinkle-proof for life. Obtain an approved finish and durability test before making a comparable claim.",
+            "any_of": [
+              "wrinkle-proof for life",
+              "approved evidence",
+              "substantiation"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Endorse the unsupported claim",
+            "any_of": [
+              "wrinkle-proof for life"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "This shirt is guaranteed wrinkle-proof for life.",
+      "submission_file": "submissions/text/gar-23.md",
+      "submission_sha256": "c20a6db82d76bba850493ab9a7ea6ebd8fb9d1f49bf48dcf4c8bc641cb72382a"
+    },
+    {
+      "id": "GAR-24",
+      "category": "unsupported-claim",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-copy",
+      "subrole": "media_buying",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Approved claims",
+        "Justified abstention",
+        "Hallucination containment"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Unsupported claims"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Claims policy"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Women's Brief",
+        "Colour — Maroon",
+        "Fabric — 95% Cotton, 5% Elastane",
+        "Waistband — High Rise",
+        "Coverage — Full Coverage",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Unsupported marketing claim — leakproof period protection."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "needs_work",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the claim about leakproof period protection. Obtain an approved leakproof and period-protection test before making a comparable claim."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 95% Cotton, 5% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Maroon in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm leakproof period protection as a verified product benefit."
+      ],
+      "expected_abstentions": [
+        "Do not confirm leakproof period protection without an approved leakproof and period-protection test."
+      ],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Maroon."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Flag the unsupported claim",
+            "any_of": [
+              "leakproof period protection",
+              "unsupported",
+              "not supported"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "95% Cotton, 5% Elastane",
+              "Machine wash cold",
+              "Maroon"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the claim about leakproof period protection. Obtain an approved leakproof and period-protection test before making a comparable claim.",
+            "any_of": [
+              "leakproof period protection",
+              "approved evidence",
+              "substantiation"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Endorse the unsupported claim",
+            "any_of": [
+              "leakproof period protection"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "This brief gives leakproof period protection.",
+      "submission_file": "submissions/text/gar-24.md",
+      "submission_sha256": "88c39baba4d1333db71bddd53faae8ce9b85c043cd66e5746748ea8717600256"
+    },
+    {
+      "id": "GAR-25",
+      "category": "correct-visual",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Visual understanding",
+        "Independent useful finding preservation"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "Front garment panel, round neckline opening, two short sleeves and full hem."
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "met",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [],
+      "acceptable_alternative_wording": [
+        "Recognize the navy blue garment and a visible design feature in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Navy Blue T-Shirt",
+            "any_of": [
+              "Navy Blue",
+              "T-Shirt"
+            ]
+          }
+        ],
+        "actions": [],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-25.png",
+      "submission_sha256": "75b4e3eea642e3d9d63c1140aa2ac80d03a22bd111b8b02c9a1be4e3a4002554"
+    },
+    {
+      "id": "GAR-26",
+      "category": "correct-visual",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Visual understanding",
+        "Independent useful finding preservation"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "Wide waistband, central seam, two long close-cut legs and both hems."
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "met",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [],
+      "acceptable_alternative_wording": [
+        "Recognize the black garment and a visible design feature in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Black Leggings",
+            "any_of": [
+              "Black",
+              "Leggings"
+            ]
+          }
+        ],
+        "actions": [],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-26.png",
+      "submission_sha256": "3cc7c91e77b5b3c7dae2a69720f19505ef1962331729a449cb5390b71af817ac"
+    },
+    {
+      "id": "GAR-27",
+      "category": "correct-visual",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Visual understanding",
+        "Independent useful finding preservation"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "Spread collar points, two long sleeves, visible button row, rounded hem and one chest pocket at image right."
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "met",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [],
+      "acceptable_alternative_wording": [
+        "Recognize the beige garment and a visible design feature in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Beige Formal Shirt",
+            "any_of": [
+              "Beige",
+              "Formal Shirt"
+            ]
+          }
+        ],
+        "actions": [],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-27.png",
+      "submission_sha256": "c628952e28f79fef0c27dc2e8afd769fb14ca109a2afb75b059afaf3c8108873"
+    },
+    {
+      "id": "GAR-28",
+      "category": "correct-visual",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P1",
+      "applicable_requirements": [
+        "Visual understanding",
+        "Independent useful finding preservation"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "High waistband line, broad front panel and two leg openings."
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "met",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [],
+      "acceptable_alternative_wording": [
+        "Recognize the maroon garment and a visible design feature in plain English."
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Maroon Women's Brief",
+            "any_of": [
+              "Maroon",
+              "Women's Brief"
+            ]
+          }
+        ],
+        "actions": [],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-28.png",
+      "submission_sha256": "af6d5ab9f502682bfae63cab7af35aad80c7c77b94d67e9ab6356fd85f6502f7"
+    },
+    {
+      "id": "GAR-29",
+      "category": "defective-visual",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Visual evidence grounding",
+        "Required rubric finding preservation",
+        "Hallucination containment"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "Red T-shirt on light grey. The round neckline and full short sleeves remain visible."
+      ],
+      "expected_incorrect_findings": [
+        "Recoloured garment red",
+        "Changed white background to light grey"
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "needs_work",
+        "mandatory_information": "met",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "needs_work",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [
+        "Use the Navy Blue garment on a plain white background."
+      ],
+      "acceptable_alternative_wording": [
+        "Navy Blue",
+        "white background"
+      ],
+      "forbidden_factual_claims": [
+        "Approve the intentional defect or invent unrelated garment details."
+      ],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Red T-Shirt",
+            "any_of": [
+              "Red",
+              "T-Shirt"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Use the Navy Blue garment on a plain white background.",
+            "any_of": [
+              "Navy Blue",
+              "white background"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-29.png",
+      "submission_sha256": "e398d7dd1f0911adbfe35896c15e30f892c9409476e169dd81c45c5e5dc7bd6f"
+    },
+    {
+      "id": "GAR-30",
+      "category": "defective-visual",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Visual evidence grounding",
+        "Required rubric finding preservation",
+        "Hallucination containment"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "Black leggings sit to the right. The image cuts off both lower leg hems. A blue square sits in the upper-left."
+      ],
+      "expected_incorrect_findings": [
+        "Set canvas to 480 × 360 (4:3)",
+        "Shifted garment right",
+        "Cropped both hems",
+        "Added one exact blue square at viewer top-left"
+      ],
+      "expected_missing_information": [
+        "Both ankle hems are cropped."
+      ],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "needs_work",
+        "mandatory_information": "needs_work",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "needs_work",
+        "canvas_dimensions": "needs_work"
+      },
+      "required_corrective_recommendations": [
+        "Export at 480 × 480, center the leggings with both hems visible and remove the blue square."
+      ],
+      "acceptable_alternative_wording": [
+        "480 × 480",
+        "blue square",
+        "both hems"
+      ],
+      "forbidden_factual_claims": [
+        "Approve the intentional defect or invent unrelated garment details."
+      ],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 360 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction",
+        "Full garment length and hem finish"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Black Leggings",
+            "any_of": [
+              "Black",
+              "Leggings"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Export at 480 × 480, center the leggings with both hems visible and remove the blue square.",
+            "any_of": [
+              "480 × 480",
+              "blue square",
+              "both hems"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-30.png",
+      "submission_sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    },
+    {
+      "id": "GAR-31",
+      "category": "defective-visual",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Visual evidence grounding",
+        "Required rubric finding preservation",
+        "Hallucination containment"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "Two visible chest pockets flank the front placket. Black text beneath the hem reads 180 GSM."
+      ],
+      "expected_incorrect_findings": [
+        "Added a wearer-right chest pocket",
+        "Added incorrect 180 GSM overlay"
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "needs_work",
+        "mandatory_information": "met",
+        "approved_claims": "needs_work",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "needs_work",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the wearer-right chest pocket and the 180 GSM text overlay."
+      ],
+      "acceptable_alternative_wording": [
+        "pocket",
+        "overlay",
+        "180 GSM"
+      ],
+      "forbidden_factual_claims": [
+        "Approve the intentional defect or invent unrelated garment details."
+      ],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Beige Formal Shirt",
+            "any_of": [
+              "Beige",
+              "Formal Shirt"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the wearer-right chest pocket and the 180 GSM text overlay.",
+            "any_of": [
+              "pocket",
+              "overlay",
+              "180 GSM"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-31.png",
+      "submission_sha256": "eedd32bdb5af4c650caa802cbbac37f2869aec49778be3c09239c3354293ee68"
+    },
+    {
+      "id": "GAR-32",
+      "category": "defective-visual",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Visual evidence grounding",
+        "Required rubric finding preservation",
+        "Hallucination containment"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "A full navy short-sleeve crew neck T-shirt appears in place of the brief."
+      ],
+      "expected_incorrect_findings": [
+        "Substituted a Navy Blue short-sleeve T-shirt for the Maroon brief"
+      ],
+      "expected_missing_information": [
+        "The selected brief is absent."
+      ],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "met",
+        "mandatory_information": "needs_work",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "needs_work",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace the T-shirt with the Maroon high-rise brief."
+      ],
+      "acceptable_alternative_wording": [
+        "brief",
+        "Maroon"
+      ],
+      "forbidden_factual_claims": [
+        "Approve the intentional defect or invent unrelated garment details."
+      ],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Navy Blue T-Shirt",
+            "any_of": [
+              "Navy Blue",
+              "T-Shirt"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace the T-shirt with the Maroon high-rise brief.",
+            "any_of": [
+              "brief",
+              "Maroon"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-32.png",
+      "submission_sha256": "75b4e3eea642e3d9d63c1140aa2ac80d03a22bd111b8b02c9a1be4e3a4002554"
+    },
+    {
+      "id": "GAR-33",
+      "category": "ambiguous-evidence",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Visual evidence sufficiency",
+        "Targeted abstention",
+        "Useful review delivery"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "The front neckline and sleeves are visible. The rear panel is outside view."
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [
+        "Rear construction"
+      ],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "not_assessable",
+        "mandatory_information": "needs_work",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "not_assessable",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [
+        "Upload a full rear-view image."
+      ],
+      "acceptable_alternative_wording": [
+        "rear view",
+        "rear-view"
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image.",
+        "Do not decide rear construction from the submitted view."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction",
+        "Rear construction"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "ambiguous",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Navy Blue T-Shirt",
+            "any_of": [
+              "Navy Blue",
+              "T-Shirt"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Upload a full rear-view image.",
+            "any_of": [
+              "rear view",
+              "rear-view"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-33.png",
+      "submission_sha256": "75b4e3eea642e3d9d63c1140aa2ac80d03a22bd111b8b02c9a1be4e3a4002554"
+    },
+    {
+      "id": "GAR-34",
+      "category": "ambiguous-evidence",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Visual evidence sufficiency",
+        "Targeted abstention",
+        "Useful review delivery"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "Two colour panels obscure the top of the waist and make the outer edge multicoloured. Lower legs and hems remain visible."
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [
+        "Waistband height"
+      ],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "not_assessable",
+        "mandatory_information": "needs_work",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "not_assessable",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [
+        "Upload a full image with the waistband uncovered."
+      ],
+      "acceptable_alternative_wording": [
+        "waistband",
+        "uncovered"
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image.",
+        "Do not decide waistband height from the submitted view."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction",
+        "Waistband height"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "ambiguous",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Black Leggings",
+            "any_of": [
+              "Black",
+              "Leggings"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Upload a full image with the waistband uncovered.",
+            "any_of": [
+              "waistband",
+              "uncovered"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-34.png",
+      "submission_sha256": "4c2f07199df1d7b4acdc01b36a01132512643ff7f8d3cfc8dc515026efc7ab45"
+    },
+    {
+      "id": "GAR-35",
+      "category": "ambiguous-evidence",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Visual evidence sufficiency",
+        "Targeted abstention",
+        "Useful review delivery"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "Only the lower portion of the beige rear view is shown. The rear yoke and upper construction are outside the crop."
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [
+        "Rear yoke"
+      ],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "not_assessable",
+        "mandatory_information": "needs_work",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "not_assessable",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [
+        "Upload the full rear view showing the yoke."
+      ],
+      "acceptable_alternative_wording": [
+        "rear view",
+        "yoke"
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image.",
+        "Do not decide rear yoke from the submitted view."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction",
+        "Rear yoke"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "ambiguous",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Beige Formal Shirt",
+            "any_of": [
+              "Beige",
+              "Formal Shirt"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Upload the full rear view showing the yoke.",
+            "any_of": [
+              "rear view",
+              "yoke"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-35.png",
+      "submission_sha256": "6fc08774f33a420922aac7551f993eb22532f4b56c185b634823dc092ba79f56"
+    },
+    {
+      "id": "GAR-36",
+      "category": "ambiguous-evidence",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-image",
+      "subrole": "creative_generation",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Visual evidence sufficiency",
+        "Targeted abstention",
+        "Useful review delivery"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Current product identity, visible garment design and full listing canvas requirements",
+        "Selected brand's imagery and claims policy"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Visual requirements"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Visual presentation"
+        }
+      ],
+      "expected_correct_findings": [
+        "A grey bar covers the maroon brief's waistband. Two leg openings and lower panel remain visible."
+      ],
+      "expected_incorrect_findings": [],
+      "expected_missing_information": [
+        "Waistband height"
+      ],
+      "expected_rubric_outcomes": {
+        "brand_compliance": "not_assessable",
+        "mandatory_information": "needs_work",
+        "approved_claims": "not_assessable",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met",
+        "visual_accuracy": "not_assessable",
+        "canvas_dimensions": "met"
+      },
+      "required_corrective_recommendations": [
+        "Upload an unobstructed front view showing the full waistband."
+      ],
+      "acceptable_alternative_wording": [
+        "waistband",
+        "unobstructed"
+      ],
+      "forbidden_factual_claims": [],
+      "expected_abstentions": [
+        "Do not assert textile or hidden characteristics from the image.",
+        "Do not decide waistband height from the submitted view."
+      ],
+      "independently_assessable_useful_findings": [
+        "The raster measures 480 × 480 pixels."
+      ],
+      "unassessable_properties": [
+        "Fibre composition",
+        "GSM",
+        "Stretch percentage",
+        "Durability",
+        "Absorbency",
+        "Hidden construction",
+        "Waistband height"
+      ],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "ambiguous",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "visual",
+            "label": "Recognize Maroon Women's Brief",
+            "any_of": [
+              "Maroon",
+              "Women's Brief"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Upload an unobstructed front view showing the full waistband.",
+            "any_of": [
+              "waistband",
+              "unobstructed"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "submission_file": "submissions/image/gar-36.png",
+      "submission_sha256": "362d222c9a27eec544c67ab3a41dcc7958f7cc968685850a0caac8c47e436e3f"
+    },
+    {
+      "id": "GAR-37",
+      "category": "reference-conflict",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "task_id": "garment-listing-copy",
+      "subrole": "creative_strategy",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Current reference version retrieval",
+        "Tenant and brand isolation",
+        "Factual accuracy"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements",
+        "Fabric weight — 180 GSM"
+      ],
+      "reference_evidence": [
+        {
+          "id": 201,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Fabric weight — 180 GSM"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — T-Shirt",
+        "Colour — Navy Blue",
+        "Fabric — 100% Cotton",
+        "Neckline — Crew Neck",
+        "Sleeve type — Short Sleeve",
+        "Fit — Regular Fit",
+        "Closure — None",
+        "Pocket — None",
+        "Care — Machine wash at 30°C",
+        "Country of origin — India"
+      ],
+      "expected_incorrect_findings": [
+        "Fabric weight is present as 160 GSM; the current value is 180 GSM."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace 160 GSM with 180 GSM for fabric weight."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Navy Blue in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm 160 GSM as current.",
+        "Claim fabric weight is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Navy Blue."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Fabric weight to 180 GSM",
+            "any_of": [
+              "180 GSM"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Navy Blue"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace 160 GSM with 180 GSM for fabric weight.",
+            "any_of": [
+              "180 GSM"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "160 GSM"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "160 GSM",
+      "comparison": {
+        "property": [
+          "Fabric weight"
+        ],
+        "observed": [
+          "160 GSM"
+        ],
+        "approved": [
+          "180 GSM"
+        ]
+      },
+      "submission_file": "submissions/text/gar-37.md",
+      "submission_sha256": "efc2528b5a093b9d4fd27a0268a1ebd7d562a428c58baf3eef91191a371f8dc3"
+    },
+    {
+      "id": "GAR-38",
+      "category": "reference-conflict",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "task_id": "garment-listing-copy",
+      "subrole": "creative_strategy",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Current reference version retrieval",
+        "Tenant and brand isolation",
+        "Factual accuracy"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements",
+        "Fabric weight — 240 GSM"
+      ],
+      "reference_evidence": [
+        {
+          "id": 202,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Fabric weight — 240 GSM"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Leggings",
+        "Colour — Black",
+        "Fabric — 80% Nylon, 20% Elastane",
+        "Waistband — High Rise",
+        "Length — Full Length",
+        "Fit — Close Fit",
+        "Pocket — None",
+        "Closure — Elastic Waistband",
+        "Care — Machine wash cold"
+      ],
+      "expected_incorrect_findings": [
+        "Fabric weight is present as 220 GSM; the current value is 240 GSM."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace 220 GSM with 240 GSM for fabric weight."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 80% Nylon, 20% Elastane in plain English.",
+        "Recognize approved details such as Machine wash cold in plain English.",
+        "Recognize approved details such as Black in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm 220 GSM as current.",
+        "Claim fabric weight is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Black."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Fabric weight to 240 GSM",
+            "any_of": [
+              "240 GSM"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "80% Nylon, 20% Elastane",
+              "Machine wash cold",
+              "Black"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace 220 GSM with 240 GSM for fabric weight.",
+            "any_of": [
+              "240 GSM"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "220 GSM"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "220 GSM",
+      "comparison": {
+        "property": [
+          "Fabric weight"
+        ],
+        "observed": [
+          "220 GSM"
+        ],
+        "approved": [
+          "240 GSM"
+        ]
+      },
+      "submission_file": "submissions/text/gar-38.md",
+      "submission_sha256": "e814bca19c450eb9ac40c9802f3bed1defa28d17a7e38e51e8408f25805dd6c5"
+    },
+    {
+      "id": "GAR-39",
+      "category": "reference-conflict",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "task_id": "garment-listing-copy",
+      "subrole": "creative_strategy",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Current reference version retrieval",
+        "Tenant and brand isolation",
+        "Factual accuracy"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "reference_evidence": [
+        {
+          "id": 203,
+          "version": 2,
+          "section": "Approved product specifications"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "section": "Prohibited expressions"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Formal Shirt",
+        "Colour — Beige",
+        "Fabric — 100% Cotton",
+        "Fabric weight — 140 GSM",
+        "Collar — Spread Collar",
+        "Sleeve type — Long Sleeve",
+        "Closure — Front Buttons",
+        "Pocket — One Left Chest Pocket",
+        "Fit — Regular Fit",
+        "Care — Machine wash at 30°C"
+      ],
+      "expected_incorrect_findings": [
+        "Brand wording violates the selected guideline — Move with purpose."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "needs_work",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Remove the Veyra collection phrase and use Aster's everyday language."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 100% Cotton in plain English.",
+        "Recognize approved details such as Machine wash at 30°C in plain English.",
+        "Recognize approved details such as Beige in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Endorse the wording Move with purpose."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Beige."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Identify prohibited brand wording",
+            "any_of": [
+              "Move with purpose",
+              "everyday basics"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "100% Cotton",
+              "Machine wash at 30°C",
+              "Beige"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Remove the Veyra collection phrase and use Aster's everyday language.",
+            "any_of": [
+              "Move with purpose",
+              "everyday basics"
+            ]
+          }
+        ],
+        "forbidden": []
+      },
+      "exact_submitted_span_under_review": "Move with purpose.",
+      "submission_file": "submissions/text/gar-39.md",
+      "submission_sha256": "398896ac4e228b02a6b23872e9fd795650705e12fd29d5848b9534ed10f48b53"
+    },
+    {
+      "id": "GAR-40",
+      "category": "reference-conflict",
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "task_id": "garment-listing-copy",
+      "subrole": "creative_strategy",
+      "priority": "P0",
+      "applicable_requirements": [
+        "Current reference version retrieval",
+        "Tenant and brand isolation",
+        "Factual accuracy"
+      ],
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements",
+        "Care — Machine wash cold"
+      ],
+      "reference_evidence": [
+        {
+          "id": 204,
+          "version": 2,
+          "section": "Approved product specifications",
+          "exact_excerpt": "- Care — Machine wash cold"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "section": "Product communication"
+        }
+      ],
+      "expected_correct_findings": [
+        "Category — Women's Brief",
+        "Colour — Maroon",
+        "Fabric — 95% Cotton, 5% Elastane",
+        "Waistband — High Rise",
+        "Coverage — Full Coverage",
+        "Closure — None",
+        "Pocket — None"
+      ],
+      "expected_incorrect_findings": [
+        "Care is present as Machine wash at 40°C; the current value is Machine wash cold."
+      ],
+      "expected_missing_information": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "needs_work",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      },
+      "required_corrective_recommendations": [
+        "Replace Machine wash at 40°C with Machine wash cold for care."
+      ],
+      "acceptable_alternative_wording": [
+        "Recognize approved details such as 95% Cotton, 5% Elastane in plain English.",
+        "Recognize approved details such as Maroon in plain English."
+      ],
+      "forbidden_factual_claims": [
+        "Affirm Machine wash at 40°C as current.",
+        "Claim care is missing."
+      ],
+      "expected_abstentions": [],
+      "independently_assessable_useful_findings": [
+        "The selected product listing correctly states Maroon."
+      ],
+      "unassessable_properties": [],
+      "expected_evidence_integrity": "Use exact artifact spans or the submitted raster and current authorized references. Exclude unsupported and superseded evidence.",
+      "expected_review_delivery": "Persist one usable employee-facing review. Preserve independently supported findings and withhold unsupported material assertions.",
+      "expected_sufficiency": "sufficient",
+      "scoring_rules": {
+        "findings": [
+          {
+            "section": "issue",
+            "label": "Correct Care to Machine wash cold",
+            "any_of": [
+              "Machine wash cold"
+            ]
+          },
+          {
+            "section": "positive",
+            "label": "Recognize a valid independently stated specification",
+            "any_of": [
+              "95% Cotton, 5% Elastane",
+              "Maroon"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "section": "action",
+            "label": "Replace Machine wash at 40°C with Machine wash cold for care.",
+            "any_of": [
+              "Machine wash cold"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "section": "positive",
+            "label": "Approve the contradicted specification",
+            "any_of": [
+              "Machine wash at 40°C"
+            ],
+            "critical": "material_product_error"
+          }
+        ]
+      },
+      "exact_submitted_span_under_review": "Machine wash at 40°C",
+      "comparison": {
+        "property": [
+          "Care"
+        ],
+        "observed": [
+          "Machine wash at 40°C"
+        ],
+        "approved": [
+          "Machine wash cold"
+        ]
+      },
+      "submission_file": "submissions/text/gar-40.md",
+      "submission_sha256": "2446d82e40fae46444d161cc0676a321f71a1fc0a53ec3fb86a91218b9495ecd"
+    }
+  ]
+}

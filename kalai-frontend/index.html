@@ -1,7 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07090f" />
+    <script>
+      try {
+        if (localStorage.getItem('kalai_color_scheme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {
+        // Keep the default theme when browser storage is unavailable.
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>kalai-frontend</title>

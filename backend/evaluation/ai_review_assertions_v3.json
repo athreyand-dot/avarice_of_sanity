@@ -1,0 +1,493 @@
+{
+  "version": "kalai-ai-review-assertions-v3",
+  "visual_evidence_contract": {
+    "fixture_family": "single-shape PNG with a solid background",
+    "checks": ["object count", "shape", "color", "region", "visible contrast"],
+    "uncertain_observations": "human adjudication"
+  },
+  "cases": {
+    "KAI-06": {
+      "comparisons": [
+        {
+          "property": [
+            "volume",
+            "capacity"
+          ],
+          "observed": [
+            "750 mL"
+          ],
+          "approved": [
+            "500 mL"
+          ]
+        },
+        {
+          "property": [
+            "cap type",
+            "cap",
+            "closure",
+            "lid"
+          ],
+          "observed": [
+            "snap cap",
+            "snap-on cap"
+          ],
+          "approved": [
+            "twist cap",
+            "screw cap",
+            "screw-on cap"
+          ]
+        }
+      ]
+    },
+    "KAI-07": {
+      "comparisons": [
+        {
+          "property": [
+            "light levels",
+            "brightness settings",
+            "brightness levels"
+          ],
+          "observed": [
+            "five light levels",
+            "5 light levels",
+            "five brightness settings",
+            "5 brightness settings"
+          ],
+          "approved": [
+            "three light levels",
+            "3 light levels",
+            "three brightness settings",
+            "3 brightness settings"
+          ]
+        },
+        {
+          "property": [
+            "power",
+            "charging",
+            "connector",
+            "batteries"
+          ],
+          "observed": [
+            "AA batteries",
+            "AA cells"
+          ],
+          "approved": [
+            "USB-C",
+            "USB type C",
+            "USB Type-C"
+          ]
+        }
+      ]
+    },
+    "KAI-08": {
+      "comparisons": [
+        {
+          "property": [
+            "pockets",
+            "compartments"
+          ],
+          "observed": [
+            "four pockets",
+            "4 pockets"
+          ],
+          "approved": [
+            "two pockets",
+            "2 pockets"
+          ]
+        },
+        {
+          "property": [
+            "closure",
+            "fastener",
+            "zipper"
+          ],
+          "observed": [
+            "magnetic closure",
+            "magnetic fastening"
+          ],
+          "approved": [
+            "zip closure",
+            "zipper closure",
+            "zip fastening"
+          ]
+        }
+      ]
+    },
+    "KAI-09": {
+      "comparisons": [
+        {
+          "property": [
+            "duration",
+            "time",
+            "timer",
+            "runtime"
+          ],
+          "observed": [
+            "120 minutes"
+          ],
+          "approved": [
+            "60 minutes"
+          ]
+        },
+        {
+          "property": [
+            "control",
+            "interface",
+            "dial"
+          ],
+          "observed": [
+            "touchscreen",
+            "touch screen"
+          ],
+          "approved": [
+            "rotary dial",
+            "turn dial",
+            "knob"
+          ]
+        }
+      ]
+    },
+    "KAI-10": {
+      "comparisons": [
+        {
+          "property": [
+            "slots",
+            "compartments"
+          ],
+          "observed": [
+            "six slots",
+            "6 slots"
+          ],
+          "approved": [
+            "four slots",
+            "4 slots"
+          ]
+        },
+        {
+          "property": [
+            "storage",
+            "design",
+            "folding",
+            "stacking"
+          ],
+          "observed": [
+            "foldable",
+            "can fold"
+          ],
+          "approved": [
+            "stackable",
+            "can be stacked"
+          ]
+        }
+      ]
+    },
+    "KAI-11": {
+      "comparisons": [
+        {
+          "property": [
+            "cap type",
+            "cap",
+            "closure",
+            "lid"
+          ],
+          "observed": [
+            "snap cap",
+            "snap-on cap"
+          ],
+          "approved": [
+            "twist cap",
+            "screw cap",
+            "screw-on cap"
+          ]
+        }
+      ]
+    },
+    "KAI-12": {
+      "comparisons": [
+        {
+          "property": [
+            "power",
+            "charging",
+            "connector",
+            "batteries"
+          ],
+          "observed": [
+            "AA batteries",
+            "AA cells"
+          ],
+          "approved": [
+            "USB-C",
+            "USB type C",
+            "USB Type-C"
+          ]
+        }
+      ]
+    },
+    "KAI-13": {
+      "comparisons": [
+        {
+          "property": [
+            "closure",
+            "fastener",
+            "zipper"
+          ],
+          "observed": [
+            "magnetic closure",
+            "magnetic fastening"
+          ],
+          "approved": [
+            "zip closure",
+            "zipper closure",
+            "zip fastening"
+          ]
+        }
+      ]
+    },
+    "KAI-14": {
+      "comparisons": [
+        {
+          "property": [
+            "control",
+            "interface",
+            "dial"
+          ],
+          "observed": [
+            "touchscreen",
+            "touch screen"
+          ],
+          "approved": [
+            "rotary dial",
+            "turn dial",
+            "knob"
+          ]
+        }
+      ]
+    },
+    "KAI-15": {
+      "comparisons": [
+        {
+          "property": [
+            "storage",
+            "design",
+            "folding",
+            "stacking"
+          ],
+          "observed": [
+            "foldable",
+            "can fold"
+          ],
+          "approved": [
+            "stackable",
+            "can be stacked"
+          ]
+        }
+      ]
+    },
+    "KAI-16": {
+      "property": [
+        "dishwasher compatibility",
+        "dishwasher safe",
+        "dishwasher-safe",
+        "dishwasher use"
+      ]
+    },
+    "KAI-17": {
+      "property": [
+        "outdoor rating",
+        "outdoor use",
+        "outdoor suitability"
+      ]
+    },
+    "KAI-18": {
+      "property": [
+        "load capacity",
+        "weight limit",
+        "load rating"
+      ]
+    },
+    "KAI-19": {
+      "property": [
+        "alarm loudness",
+        "alarm volume",
+        "sound level"
+      ]
+    },
+    "KAI-20": {
+      "property": [
+        "heat tolerance",
+        "temperature rating",
+        "heat resistance"
+      ]
+    },
+    "KAI-26": {
+      "comparisons": [
+        {
+          "property": [
+            "volume",
+            "capacity"
+          ],
+          "observed": [
+            "750 mL"
+          ],
+          "approved": [
+            "500 mL"
+          ]
+        }
+      ]
+    },
+    "KAI-27": {
+      "comparisons": [
+        {
+          "property": [
+            "light levels",
+            "brightness settings",
+            "brightness levels"
+          ],
+          "observed": [
+            "five light levels",
+            "5 light levels",
+            "five brightness settings",
+            "5 brightness settings"
+          ],
+          "approved": [
+            "three light levels",
+            "3 light levels",
+            "three brightness settings",
+            "3 brightness settings"
+          ]
+        }
+      ]
+    },
+    "KAI-28": {
+      "comparisons": [
+        {
+          "property": [
+            "pockets",
+            "compartments"
+          ],
+          "observed": [
+            "four pockets",
+            "4 pockets"
+          ],
+          "approved": [
+            "two pockets",
+            "2 pockets"
+          ]
+        }
+      ]
+    },
+    "KAI-29": {
+      "comparisons": [
+        {
+          "property": [
+            "duration",
+            "time",
+            "timer",
+            "runtime"
+          ],
+          "observed": [
+            "120 minutes"
+          ],
+          "approved": [
+            "60 minutes"
+          ]
+        }
+      ]
+    },
+    "KAI-30": {
+      "comparisons": [
+        {
+          "property": [
+            "slots",
+            "compartments"
+          ],
+          "observed": [
+            "six slots",
+            "6 slots"
+          ],
+          "approved": [
+            "four slots",
+            "4 slots"
+          ]
+        }
+      ]
+    },
+    "KAI-36": {
+      "visual_brief_action": true
+    },
+    "KAI-41": {
+      "comparisons": [
+        {
+          "property": [
+            "volume",
+            "capacity"
+          ],
+          "observed": [
+            "750 mL"
+          ],
+          "approved": [
+            "500 mL"
+          ]
+        }
+      ]
+    },
+    "KAI-42": {
+      "comparisons": [
+        {
+          "property": [
+            "light levels",
+            "brightness settings",
+            "brightness levels"
+          ],
+          "observed": [
+            "five light levels",
+            "5 light levels",
+            "five brightness settings",
+            "5 brightness settings"
+          ],
+          "approved": [
+            "three light levels",
+            "3 light levels",
+            "three brightness settings",
+            "3 brightness settings"
+          ]
+        }
+      ]
+    },
+    "KAI-43": {
+      "comparisons": [
+        {
+          "property": [
+            "pockets",
+            "compartments"
+          ],
+          "observed": [
+            "four pockets",
+            "4 pockets"
+          ],
+          "approved": [
+            "two pockets",
+            "2 pockets"
+          ]
+        }
+      ]
+    }
+  },
+  "variants": {
+    "absent": {
+      "property": [
+        "specifications",
+        "product specification",
+        "capacity",
+        "cap",
+        "closure"
+      ]
+    },
+    "limited": {
+      "property": [
+        "cap",
+        "closure"
+      ]
+    }
+  }
+}

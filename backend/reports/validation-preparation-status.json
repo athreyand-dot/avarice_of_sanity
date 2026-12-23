@@ -1,0 +1,447 @@
+{
+  "report": "validation-preparation",
+  "generated": "2026-12-10T11:45:00+05:30",
+  "scope": "P0 and P1 only",
+  "groq_calls": 0,
+  "pushed": false,
+  "deployed": false,
+  "status_vocabulary": [
+    "VERIFIED",
+    "FAILED",
+    "PARTIALLY VERIFIED",
+    "REQUIRES USER ACTION",
+    "REQUIRES HUMAN ADJUDICATION",
+    "REQUIRES LIVE VALIDATION",
+    "BLOCKED",
+    "NOT APPLICABLE"
+  ],
+  "baseline": {
+    "commit": "a5f03361c19f362ad989f57bfa04dff75bf7fb51",
+    "branch": "main",
+    "working_tree_changed_paths": 189,
+    "working_tree_hash_mismatches_at_reverification": 0,
+    "inventory": "backend/storage/validation-preparation-20261210/baseline-inventory.json",
+    "overlay": {
+      "path": "backend/storage/validation-preparation-20261210/working-tree-overlay.zip",
+      "sha256": "263dd4d16dce67de02f1855f8bdcc563be79ed268105d4788521d8316cc80849",
+      "entries": 189
+    },
+    "added_by_this_task_outside_fingerprints": [
+      "backend/scripts/review_eval/validation_preparation.py",
+      "backend/reports/validation-preparation-checklist.md",
+      "backend/reports/validation-preparation-status.json",
+      "backend/reports/garment-ground-truth-approval.md",
+      "backend/reports/live-diagnostic-batch.md",
+      "backend/reports/live-validation-runbook.md"
+    ],
+    "alembic_head": "0033_phase8_host_feedback",
+    "workspace_kalai_db_revision": "0029_phase66_passive",
+    "models": {
+      "text": "openai/gpt-oss-120b",
+      "image": "qwen/qwen3.8-27b"
+    },
+    "feature_flags": {
+      "SEMANTIC_EVIDENCE_VERIFICATION_ENABLED": true,
+      "PYTHON_DOTENV_DISABLED": true
+    },
+    "prompt_fingerprints": {
+      "primary_text_source_sha256": "e814ffb2176bb1374dc78c07d0aad5672ec92f99b8b0a6f7a83e2cadaebad075",
+      "primary_image_source_sha256": "b6984f6e2cabb5a1c7db135ffd12434301e985c8cfadb768583620a731f3801f",
+      "semantic_verification_source_sha256": "789ea7d4271f103fd6c7363fade7f751d9a2b9c5f4dc822800fa56426aec09d3",
+      "semantic_schema_source_sha256": "c7faa589b65c330ed4754cb3cc3729dc31e370b3561f3ab83d5671aecf772563"
+    },
+    "provider_prompt_code_sha256": "f676affafbf2bd268fa7287943e4bb4f903cde9b8d3ba8df546e51ff1054df3e",
+    "serialization_version": "compact-json-v1",
+    "evaluator_version": "kalai-review-evaluator-v4",
+    "rubric_version": "garment-validation-v1",
+    "dataset": {
+      "version": "garment-validation-v1",
+      "manifest_sha256": "1f26545cdda933f3629f179eb5aab167cb3be89ea7c22a099f779ff422dd9762",
+      "bundle_sha256": "07c67fb2c302382f3f34686a58ba605a94f1425c67391c229cc1b6b03cceecc0",
+      "runner_config_sha256": "80670f66e2292229454728338fc18240a313174acc9c21b16dbdd0a92b6378bd"
+    },
+    "prior_checkpoints_unchanged": 17
+  },
+  "prerequisites": [
+    {
+      "id": "baseline-frozen",
+      "status": "VERIFIED",
+      "evidence": "baseline-inventory.json re-verified 2026-12-10 11:30 IST: 0 mismatches; all fingerprints equal"
+    },
+    {
+      "id": "baseline-committed",
+      "status": "REQUIRES USER ACTION",
+      "evidence": "Overlay is uncommitted and stored in gitignored storage/",
+      "owner": "User"
+    },
+    {
+      "id": "dataset-integrity",
+      "status": "VERIFIED",
+      "evidence": "backend/storage/validation-preparation-20261210/dataset-integrity.json (18/18 checks)"
+    },
+    {
+      "id": "answer-isolation",
+      "status": "VERIFIED",
+      "evidence": "14 retrieval files and 112 captured payloads scanned; negative control detected an injected answer"
+    },
+    {
+      "id": "ground-truth-human-approval",
+      "status": "REQUIRES HUMAN ADJUDICATION",
+      "evidence": "backend/reports/garment-ground-truth-approval.md section 4 unsigned",
+      "owner": "Human Evaluator"
+    },
+    {
+      "id": "reservations-recalculated",
+      "status": "VERIFIED",
+      "evidence": "backend/storage/validation-preparation-20261210/recalc-113104/criterion-reservations.json; 112/112 identical to backend/reports/criterion-sufficiency-reservations.json"
+    },
+    {
+      "id": "mock-delivery-persistence-history",
+      "status": "VERIFIED",
+      "evidence": "64/64 mock executions on the frozen tree (mock only; not live intelligence)"
+    },
+    {
+      "id": "quota-admission",
+      "status": "PARTIALLY VERIFIED",
+      "evidence": "backend/storage/validation-preparation-20261210/request-admission.json; provisional on historical limits; 0 oversized; 16 near limit"
+    },
+    {
+      "id": "groq-eligibility",
+      "status": "REQUIRES USER ACTION",
+      "evidence": "storage/groq-free-eligibility.json checked 2026-12-09T09:18:56+05:30, expired 2026-12-10T09:18:56+05:30",
+      "owner": "User"
+    },
+    {
+      "id": "api-key-handling",
+      "status": "VERIFIED",
+      "evidence": "Code inspection: process-only key, .env paths refused, key redacted from saved responses; live confirmation pending"
+    },
+    {
+      "id": "checkpoint-resume-and-blocking",
+      "status": "VERIFIED",
+      "evidence": "242/242 focused tests; live-diagnostic/blocked-execution-proof.json (0 socket attempts, 0 rows executed)"
+    },
+    {
+      "id": "seven-case-batch-prepared",
+      "status": "VERIFIED",
+      "evidence": "backend/reports/live-diagnostic-batch.md; checkpoints A and B"
+    },
+    {
+      "id": "seven-case-batch-executable-under-unchanged-gate",
+      "status": "BLOCKED",
+      "evidence": "Checkpoint A holds 5 non-smoke rows behind the five-case smoke gate; checkpoint B resolves this without code changes",
+      "owner": "User"
+    },
+    {
+      "id": "live-model-quality",
+      "status": "REQUIRES LIVE VALIDATION"
+    },
+    {
+      "id": "live-application-reliability",
+      "status": "REQUIRES LIVE VALIDATION"
+    },
+    {
+      "id": "formal-smoke-gate",
+      "status": "BLOCKED",
+      "evidence": "No live garment results; original suite blocked by KAI-36 raw evidence integrity"
+    },
+    {
+      "id": "kai-06-kai-46-retests",
+      "status": "REQUIRES LIVE VALIDATION",
+      "evidence": "Pending, separate authorization; not replaced or executed"
+    },
+    {
+      "id": "real-garment-understanding",
+      "status": "NOT APPLICABLE",
+      "evidence": "Schematic synthetic assets only; real photography is outside this stage"
+    }
+  ],
+  "quota": {
+    "limit_basis": "historical (PROVISIONAL)",
+    "historical_limits_per_model": {
+      "rpm": 30,
+      "rpd": 1000,
+      "tpm": 8000,
+      "tpd": 200000
+    },
+    "full_plan": {
+      "requests": 112,
+      "reserved_tokens": 563232,
+      "with_modeled_image_verifiers": 607636,
+      "min_rolling_windows_gpt_oss_tpd": 3,
+      "min_rolling_windows_runner_cap": 2,
+      "oversized": 0,
+      "near_limit": 16
+    },
+    "image_primary": {
+      "requests": 16,
+      "combined_range": [
+        7493,
+        7544
+      ],
+      "headroom_range": [
+        456,
+        507
+      ],
+      "required_tpm": 7544
+    },
+    "seven_case_batch": {
+      "max_calls": 14,
+      "max_attempts_with_retries": 42,
+      "max_reserved_tokens": 65517
+    },
+    "checkpoint_b": {
+      "max_calls": 20,
+      "max_reserved_tokens": 93710,
+      "basis": "modeled image verifier (assumption, superseded by version_b ceiling)"
+    },
+    "ledger_residual": {
+      "qwen_tokens_in_window": 11067,
+      "window_clears_at": "2026-12-10T15:54:31+05:30"
+    },
+    "version_b": {
+      "approved_configuration": true,
+      "live_inference_authorized": false,
+      "configurations": [
+        "GAR-01/original",
+        "GAR-02/original",
+        "GAR-03/original",
+        "GAR-04/original",
+        "GAR-05/original",
+        "GAR-21/original",
+        "GAR-01/limited",
+        "GAR-01/absent",
+        "GAR-30/original",
+        "GAR-33/original"
+      ],
+      "max_calls": 20,
+      "max_attempts_with_retries": 60,
+      "measured_tokens": 88142,
+      "ceiling_tokens_at_tpm_8000": 104142,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "max_requests": 16,
+          "ceiling_tokens": 73072
+        },
+        "qwen/qwen3.8-27b": {
+          "max_requests": 4,
+          "measured_tokens": 15070,
+          "ceiling_tokens_at_tpm_8000": 31070,
+          "unmeasured_conditional_verifications": 2
+        }
+      },
+      "rolling_24h_windows": 1,
+      "quota_go": false,
+      "quota_go_blocker": "No current attestation (expired 2026-12-10T09:18:56+05:30)",
+      "evidence": [
+        "storage/validation-preparation-20261210/request-admission-version-b-provisional.json",
+        "storage/validation-preparation-20261210/version-b-checkpoint-verification.json"
+      ]
+    }
+  },
+  "seven_case_batch": {
+    "id": "garment-live-diagnostic-seven-v1",
+    "configurations": [
+      {
+        "requirement": 1,
+        "case": "GAR-01",
+        "variant": "original",
+        "model": "openai/gpt-oss-120b",
+        "primary_reservation": 5521,
+        "verifier_reservation": 3840,
+        "admission": "ADMITTED (provisional)",
+        "smoke": true
+      },
+      {
+        "requirement": 2,
+        "case": "GAR-05",
+        "variant": "original",
+        "model": "openai/gpt-oss-120b",
+        "primary_reservation": 5511,
+        "verifier_reservation": 3840,
+        "admission": "ADMITTED (provisional)",
+        "smoke": true
+      },
+      {
+        "requirement": 3,
+        "case": "GAR-21",
+        "variant": "original",
+        "model": "openai/gpt-oss-120b",
+        "primary_reservation": 5535,
+        "verifier_reservation": 3840,
+        "admission": "ADMITTED (provisional)",
+        "smoke": false
+      },
+      {
+        "requirement": 4,
+        "case": "GAR-01",
+        "variant": "limited",
+        "model": "openai/gpt-oss-120b",
+        "primary_reservation": 5197,
+        "verifier_reservation": 3440,
+        "admission": "ADMITTED (provisional)",
+        "smoke": false
+      },
+      {
+        "requirement": 5,
+        "case": "GAR-01",
+        "variant": "absent",
+        "model": "openai/gpt-oss-120b",
+        "primary_reservation": 4888,
+        "verifier_reservation": 3267,
+        "admission": "ADMITTED (provisional)",
+        "smoke": false
+      },
+      {
+        "requirement": 6,
+        "case": "GAR-30",
+        "variant": "original",
+        "model": "qwen/qwen3.8-27b",
+        "primary_reservation": 7538,
+        "verifier_reservation_modeled": 3016,
+        "admission": "ADMITTED_NEAR_LIMIT_SOLO_MINUTE (provisional)",
+        "smoke": false
+      },
+      {
+        "requirement": 7,
+        "case": "GAR-33",
+        "variant": "original",
+        "model": "qwen/qwen3.8-27b",
+        "primary_reservation": 7532,
+        "verifier_reservation_modeled": 2552,
+        "admission": "ADMITTED_NEAR_LIMIT_SOLO_MINUTE (provisional)",
+        "smoke": false
+      }
+    ],
+    "replaced_from_earlier_proposal": {
+      "GAR-09": "GAR-21",
+      "GAR-25": "GAR-30"
+    },
+    "deferred_pending": [
+      "GAR-09",
+      "GAR-25",
+      "KAI-06 retest",
+      "KAI-46 retest"
+    ],
+    "checkpoints": {
+      "A_seven_case": {
+        "path": "backend/storage/validation-preparation-20261210/live-diagnostic/seven-case",
+        "run_id": "20261210T113553967231+0530",
+        "checkpoint_sha256": "49711dc2606e9a918c528302e30991c862ed538cc40121ed9115c0dfdd06d776",
+        "rows": 7,
+        "executed": 0
+      },
+      "B_with_formal_smoke": {
+        "path": "backend/storage/validation-preparation-20261210/live-diagnostic/seven-case-with-formal-smoke",
+        "run_id": "20261210T113559541649+0530",
+        "checkpoint_sha256": "f9c0b89af48176baa9500ae8c12a256803734c401aa73c5557905c5357210e9a",
+        "rows": 10,
+        "executed": 0,
+        "recommended": true
+      }
+    }
+  },
+  "p0_blockers": [
+    {
+      "id": "P0-1",
+      "blocker": "Free-plan attestation expired; current plan, project key, model access and stricter limits unverified",
+      "owner": "User / External Provider"
+    },
+    {
+      "id": "P0-2",
+      "blocker": "No explicit authorization or process credential for live inference",
+      "owner": "User"
+    },
+    {
+      "id": "P0-3",
+      "blocker": "Ground-truth labels not human-approved (minimum: seven-case labels)",
+      "owner": "Human Evaluator"
+    },
+    {
+      "id": "P0-4",
+      "blocker": "Image primaries need TPM >= 7,544; unverified against current limits",
+      "owner": "User / External Provider"
+    },
+    {
+      "id": "P0-5",
+      "blocker": "Seven-row checkpoint cannot pass the unchanged five-case smoke gate; choose checkpoint B or authorize a runner change",
+      "owner": "User"
+    },
+    {
+      "id": "P0-6",
+      "blocker": "Formal smoke gate has no passing live result (garment) and the original suite is blocked by KAI-36",
+      "owner": "Requires live validation"
+    },
+    {
+      "id": "P0-7",
+      "blocker": "Live confirmation of KAI-06 and KAI-46 delivery containment pending",
+      "owner": "Requires live validation"
+    }
+  ],
+  "p1_limitations": [
+    "P1-1 schematic synthetic assets",
+    "P1-2 ledger caps TPM at last observed header",
+    "P1-3 image token reservation is an estimate",
+    "P1-4 full plan needs >=3 rolling windows",
+    "P1-5 image verifier not exercised offline",
+    "P1-6 live History equality not captured by runner",
+    "P1-7 evidence-validation latency only in persisted stage timings",
+    "P1-8 baseline overlay uncommitted",
+    "P1-9 mock fixture rubric matches not indicative",
+    "P1-10 paraphrase/consistency/usefulness unmeasured",
+    "P1-11 GAR-09 and GAR-25 deferred"
+  ],
+  "stages": [
+    {
+      "stage": "Offline validation",
+      "decision": "GO",
+      "status": "VERIFIED",
+      "owner": "Coding Agent"
+    },
+    {
+      "stage": "Live diagnostic readiness",
+      "decision": "NO-GO",
+      "status": "BLOCKED",
+      "unblocks_when": [
+        "P0-1",
+        "P0-2",
+        "P0-3",
+        "P0-4",
+        "P0-5"
+      ],
+      "owner": "User"
+    },
+    {
+      "stage": "Broader garment validation",
+      "decision": "NO-GO",
+      "status": "BLOCKED",
+      "owner": "User"
+    },
+    {
+      "stage": "Formal POC acceptance",
+      "decision": "NO-GO",
+      "status": "BLOCKED",
+      "owner": "User / Human Evaluator"
+    },
+    {
+      "stage": "Production rollout",
+      "decision": "NO-GO",
+      "status": "NOT APPLICABLE",
+      "owner": "User"
+    }
+  ],
+  "version_b_preparation": {
+    "checkpoint": "storage/validation-preparation-20261210/live-diagnostic/seven-case-with-formal-smoke",
+    "checkpoint_sha256": "f9c0b89af48176baa9500ae8c12a256803734c401aa73c5557905c5357210e9a",
+    "verify_checkpoint": "15/15 passed (ten rows only, none executed, fingerprints match); Version A negative control rejected",
+    "history_replay_selftest": "10/10 MATCH on offline audit output; tamper control detected; 0 non-loopback sockets",
+    "attestation_template_fix": "Runbook step 8 now writes UTF-8 without BOM; the previous Set-Content form produced a file the runner rejects",
+    "deferred_separate_checks": [
+      "GAR-09",
+      "GAR-25",
+      "KAI-06",
+      "KAI-46"
+    ],
+    "groq_calls": 0
+  }
+}

@@ -1,14 +1,20 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from statistics import quantiles
+from threading import Event
 from time import perf_counter
 from uuid import uuid4
 
+import pytest
 from sqlalchemy import event
 
+from app import learning_routes
 from app.feedback import LearningActor, clear_session_cache
 from app.learning import active_scoped_policy, preferred_reference
-from app.models import Department, DepartmentMembership, Membership, PassiveGuidanceState, User, utc_now
+from app.models import (
+    Department, DepartmentMembership, DepartmentResourceGrant, Membership, PassiveGuidanceState,
+    ReferenceChunk, ReferenceDocument, SubmissionRevision, User, utc_now,
+)
 from tests.test_phase65 import ingest, registered
 from tests.test_phase66 import event as passive_event
 from tests.test_phase71 import fixture, headers, identities, seed_config
@@ -383,6 +389,123 @@ def test_performance_benchmark_scaling_and_concurrency(fixture):
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lookup_once, range(8)))
     assert results == [ref_pref] * 8
+
+
+@pytest.mark.parametrize("change", ["grant", "membership", "source_revision", "suspension"])
+def test_reference_guidance_rechecks_active_ranking_before_delivery(fixture, monkeypatch, change):
+    client, sessions, _ = fixture
+    admin, employee = identities(sessions, "ranking-race")
+    foreign, _ = identities(sessions, "ranking-foreign")
+    pin = seed_config(sessions, admin.tenant_id)
+    second = actor(sessions, admin, "ranking-race-second", "user")
+    holdout = actor(sessions, admin, "ranking-race-holdout", "user")
+    operator = actor(sessions, admin, "ranking-race-operator", "admin")
+    approver = actor(sessions, admin, "ranking-race-approver", "admin")
+    people = (admin, employee, second, holdout, operator, approver)
+    for person in people:
+        assign(sessions, person, pin[2])
+    enroll(client, admin, employee, employee_ids=[p.user_id for p in (employee, second, holdout)])
+    configure(client, admin)
+    baseline = document(sessions, admin, "race-baseline")
+    preferred = document(sessions, admin, "race-preferred")
+    pin = registered_task(sessions, admin, pin[2], (baseline, preferred))
+    with sessions() as db:
+        editing = Department(tenant_id=admin.tenant_id, slug="race-edit", name="Editing", created_by_user_id=admin.user_id)
+        archive = Department(tenant_id=admin.tenant_id, slug="race-archive", name="Archive", created_by_user_id=admin.user_id)
+        db.add_all([editing, archive])
+        db.flush()
+        db.add_all([
+            DepartmentMembership(
+                tenant_id=admin.tenant_id, department_id=editing.id, user_id=person.user_id,
+                created_by_user_id=admin.user_id,
+            )
+            for person in people
+        ])
+        db.get(ReferenceDocument, preferred).department_id = archive.id
+        grant = DepartmentResourceGrant(
+            tenant_id=admin.tenant_id, department_id=editing.id, reference_id=preferred,
+            operations_json=["retrieve"], allowed_roles_json=[pin[2]], created_by_user_id=admin.user_id,
+        )
+        db.add(grant)
+        db.add_all([
+            ReferenceChunk(
+                tenant_id=admin.tenant_id, reference_id=reference_id, document_version=1,
+                chunk_index=0, chunk_text="Synthetic reference evidence", content_sha256="b" * 64,
+            )
+            for reference_id in (baseline, preferred)
+        ])
+        db.flush()
+        grant_id = grant.id
+        db.commit()
+
+    source, work = add_work(sessions, employee, pin, ["text", "text"])
+    other, = add_work(sessions, second, pin, ["text"])
+    holdouts = add_work(sessions, holdout, pin, ["text", "text"])
+    training = [
+        send(client, person, reference_feedback(work_id, preferred))["id"]
+        for person, work_id in ((employee, source), (second, other))
+    ]
+    _, _, version = _promote_and_activate(
+        client, admin, operator, approver, training,
+        lambda: [
+            send(client, holdout, reference_feedback(work_id, identifier, label))["id"]
+            for work_id in holdouts
+            for identifier, label in ((preferred, "reference_useful"), (baseline, "reference_irrelevant"))
+        ],
+    )
+    path = f"{PATH}/reference-guidance"
+    payload = {"submission_id": work, "query": "Synthetic approved copy example reference evidence"}
+    warm = client.post(path, headers=headers(employee), json=payload)
+    assert warm.status_code == 200, warm.text
+    assert warm.json()["references"][0]["reference_id"] == preferred
+    assert warm.json()["provider_invocations"] == 0
+    assert client.post(path, headers=headers(foreign), json=payload).status_code in {403, 404}
+
+    ready, resume = Event(), Event()
+    retrieve = learning_routes.retrieve_adaptively
+
+    def pause_after_retrieval(*args, **kwargs):
+        result = retrieve(*args, **kwargs)
+        assert result.matches[0]["document"].id == preferred
+        ready.set()
+        assert resume.wait(15)
+        return result
+
+    with monkeypatch.context() as patch, ThreadPoolExecutor(max_workers=1) as pool:
+        patch.setattr(learning_routes, "retrieve_adaptively", pause_after_retrieval)
+        pending = pool.submit(client.post, path, headers=headers(employee), json=payload)
+        try:
+            assert ready.wait(15)
+            if change == "suspension":
+                suspended = client.post(
+                    f"{PATH}/versions/{version['id']}/suspend", headers=headers(admin),
+                    json={"expected_revision": version["revision"]},
+                )
+                assert suspended.status_code == 200, suspended.text
+            else:
+                with sessions() as db:
+                    if change == "grant":
+                        grant = db.get(DepartmentResourceGrant, grant_id)
+                        grant.is_active = False
+                        grant.revision += 1
+                    elif change == "membership":
+                        membership = db.query(Membership).filter_by(tenant_id=admin.tenant_id, user_id=employee.user_id).one()
+                        membership.subroles = ["unassigned"]
+                    else:
+                        db.add(SubmissionRevision(submission_id=source, revision_number=1, status="final"))
+                    db.commit()
+        finally:
+            resume.set()
+        blocked = pending.result(timeout=15)
+    assert blocked.status_code == 409, blocked.text
+    assert "references" not in blocked.json()
+    retry = client.post(path, headers=headers(employee), json=payload)
+    if change == "membership":
+        assert retry.status_code == 404
+    else:
+        assert retry.status_code == 200, retry.text
+        assert retry.json()["references"][0]["reference_id"] == baseline
+        assert retry.json()["provider_invocations"] == 0
 
 
 def test_host_feedback_immutability_retention_purge_and_policy_rollback(fixture):

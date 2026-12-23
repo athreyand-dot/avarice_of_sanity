@@ -1,0 +1,131 @@
+{
+  "fixture": "GAR-30",
+  "execution": "offline transport; no model quality or provider usage measured",
+  "structured_measurements": [
+    {
+      "case": "GAR-30",
+      "control": "dimension-ok",
+      "expected": "supported",
+      "actual": "supported",
+      "method": "decoded_dimensions",
+      "sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    },
+    {
+      "case": "GAR-30",
+      "control": "dimension-false",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "method": "decoded_dimensions",
+      "sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    },
+    {
+      "case": "GAR-30",
+      "control": "ratio-ok",
+      "expected": "supported",
+      "actual": "supported",
+      "method": "exact_integer_ratio",
+      "sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    },
+    {
+      "case": "GAR-30",
+      "control": "ratio-false",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "method": "exact_integer_ratio",
+      "sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    },
+    {
+      "case": "GAR-30",
+      "control": "blue-square",
+      "expected": "supported",
+      "actual": "supported",
+      "method": "exact_png_component_template",
+      "sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    },
+    {
+      "case": "GAR-30",
+      "control": "wrong-location",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "method": "exact_background_region",
+      "sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    },
+    {
+      "case": "GAR-30",
+      "control": "invented-circle",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "method": "exact_background_region",
+      "sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    },
+    {
+      "case": "GAR-29",
+      "control": "wrong-colour",
+      "expected": "contradicted",
+      "actual": "contradicted",
+      "method": "exact_rgb_pixel",
+      "sha256": "e398d7dd1f0911adbfe35896c15e30f892c9409476e169dd81c45c5e5dc7bd6f"
+    },
+    {
+      "case": "GAR-29",
+      "control": "actual-colour",
+      "expected": "supported",
+      "actual": "supported",
+      "method": "exact_rgb_pixel",
+      "sha256": "e398d7dd1f0911adbfe35896c15e30f892c9409476e169dd81c45c5e5dc7bd6f"
+    },
+    {
+      "case": "GAR-34",
+      "control": "background-ambiguous",
+      "expected": "indeterminate",
+      "actual": "indeterminate",
+      "method": "exact_png_border",
+      "sha256": "4c2f07199df1d7b4acdc01b36a01132512643ff7f8d3cfc8dc515026efc7ab45"
+    },
+    {
+      "case": "GAR-36",
+      "control": "covered-waistband",
+      "expected": "indeterminate",
+      "actual": "indeterminate",
+      "method": "none",
+      "sha256": "362d222c9a27eec544c67ab3a41dcc7958f7cc968685850a0caac8c47e436e3f"
+    },
+    {
+      "case": "GAR-36",
+      "control": "hidden-waistband",
+      "expected": "indeterminate",
+      "actual": "indeterminate",
+      "method": "none",
+      "sha256": "362d222c9a27eec544c67ab3a41dcc7958f7cc968685850a0caac8c47e436e3f"
+    },
+    {
+      "case": "GAR-30",
+      "control": "mixed-impression",
+      "expected": "indeterminate",
+      "actual": "indeterminate",
+      "method": "none",
+      "sha256": "359868158a25a0b91417b2e6b442c100f9ebf7923033a58fd520af8e1a269810"
+    }
+  ],
+  "delivery_checks": {
+    "review_persisted": true,
+    "mixed_supported_measurement_kept": true,
+    "mixed_qualitative_impression_preserved_as_qualitative": true,
+    "independent_strength_kept": true,
+    "contradicted_location_detected": true,
+    "contradicted_location_absent_from_delivery": true,
+    "unsupported_rubric_credit_removed": true,
+    "independent_rubric_finding_preserved": true,
+    "output_finalized_and_review_retrieved": true,
+    "api_calls_zero": true
+  },
+  "http": {
+    "upload": 200,
+    "submission": 200,
+    "review": 200,
+    "finalize": 200,
+    "workflow": 200
+  },
+  "api_calls": 0,
+  "mock_calls": 1
+}

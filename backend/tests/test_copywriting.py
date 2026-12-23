@@ -1610,9 +1610,11 @@ def test_product_context_rag_evaluation_and_frontend_independent_review_api(copy
     assert workflow.json()["evaluations"][0]["evaluation_id"] == body["evaluation_id"]
 
 
+@pytest.mark.parametrize("link_by_title", [False, True])
 def test_product_scoped_retrieval_preserves_shared_guidance_and_excludes_other_products(
     copy_client,
     monkeypatch,
+    link_by_title,
 ):
     employee, employee_data, manager, _ = create_employee_and_manager(copy_client)
     tenant_id = employee_data["tenant_id"]
@@ -1777,12 +1779,12 @@ def test_product_scoped_retrieval_preserves_shared_guidance_and_excludes_other_p
         "/api/submissions",
         headers=auth(employee),
         json={
-            "title": "Product-aware API submission",
+            "title": "  traillite mini  " if link_by_title else "Product-aware API submission",
             "work_type": "text",
             "content_text": "TrailLite Mini runs for 12 hours.",
-            "product_id": mini["id"],
+            **({} if link_by_title else {"product_id": mini["id"]}),
             "role_context": {
-                "brand": "Acme",
+                "brand": "" if link_by_title else "Acme",
                 "task_type": "meta_ad",
                 "platform": "Instagram",
                 "target_audience": "hikers",
@@ -1792,6 +1794,9 @@ def test_product_scoped_retrieval_preserves_shared_guidance_and_excludes_other_p
         },
     )
     assert api_submission.status_code == 200, api_submission.text
+    metadata = api_submission.json()["metadata_json"]
+    assert metadata["product_id"] == mini["id"]
+    assert metadata["role_context"]["brand"] == mini["brand"]
     api_review = copy_client.post(
         f"/api/submissions/{api_submission.json()['id']}/review",
         headers=auth(employee),
@@ -1815,6 +1820,69 @@ def test_product_scoped_retrieval_preserves_shared_guidance_and_excludes_other_p
         },
     )
     assert wrong_brand.status_code == 422
+
+
+def test_submission_title_requires_choice_for_duplicate_products_and_ignores_partial_names(copy_client):
+    employee, data, manager, _ = create_employee_and_manager(copy_client)
+    tenant_id = data["tenant_id"]
+    first = create_product(copy_client, manager, tenant_id, name="XYZ1234")
+    second = create_product(copy_client, manager, tenant_id, name="xyz1234", brand="Another brand")
+
+    def submit(title, **options):
+        return copy_client.post(
+            "/api/submissions",
+            headers=auth(employee),
+            json={"title": title, "content_text": "Submitted work", **options},
+        )
+
+    ambiguous = submit("XYZ1234")
+    assert ambiguous.status_code == 422
+    assert "Select the intended product" in ambiguous.json()["detail"]
+    explicit = submit("XYZ1234", product_id=second["id"])
+    assert explicit.status_code == 200, explicit.text
+    assert explicit.json()["metadata_json"]["product_id"] == second["id"]
+    assert explicit.json()["metadata_json"]["role_context"]["brand"] == second["brand"]
+    unmatched = submit(first["name"] + " draft")
+    assert unmatched.status_code == 200, unmatched.text
+    assert "product_id" not in unmatched.json()["metadata_json"]
+
+
+def test_submission_title_supplies_configured_task_product_and_brand(copy_client):
+    employee, data, manager, _ = create_employee_and_manager(copy_client)
+    tenant_id = data["tenant_id"]
+    product = create_product(copy_client, manager, tenant_id, name="XYZ1234")
+    headers = manager_headers(manager, tenant_id)
+    definition = copy_client.post(
+        "/api/task-definitions", headers=headers, json={"key": "catalog-copy", "scope": "tenant"}
+    )
+    assert definition.status_code == 200, definition.text
+    task_id = definition.json()["id"]
+    task_url = f"/api/task-definitions/{task_id}/versions"
+    version = copy_client.post(task_url, headers=headers, json={
+        "name": "Catalog copy",
+        "review_work_types": ["text"],
+        "professional_role_ids": ["copywriter"],
+        "input_schema": [
+            {"key": "item", "label": "Item", "type": "product", "required": True},
+            {"key": "label", "label": "Brand", "type": "brand", "required": True},
+        ],
+    })
+    assert version.status_code == 200, version.text
+    version_id = version.json()["id"]
+    published = copy_client.post(f"{task_url}/{version_id}/publish", headers=headers)
+    assert published.status_code == 200, published.text
+
+    submission = copy_client.post("/api/submissions", headers=auth(employee), json={
+        "title": "XYZ1234",
+        "content_text": "Catalog copy",
+        "task_definition_id": task_id,
+        "task_version_id": version_id,
+        "performing_role_id": "copywriter",
+        "task_inputs": {},
+        "save_as_draft": True,
+    })
+    assert submission.status_code == 200, submission.text
+    assert submission.json()["task_inputs_json"] == {"item": product["id"], "label": product["brand"]}
 
 
 def test_product_identity_missing_returns_insufficient_evidence_without_provider_call(

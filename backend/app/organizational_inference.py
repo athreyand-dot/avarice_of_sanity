@@ -223,6 +223,8 @@ def infer_organizational_entities(
 
     ai_candidates: list[dict[str, Any]] = []
     provider_call_count = 0
+    provider_input_tokens: int | None = None
+    provider_output_tokens: int | None = None
     unresolved: list[UnresolvedEntityInterpretation] = []
     deterministic_entities = bool(candidates)
     historical_activity = any(
@@ -286,6 +288,12 @@ def infer_organizational_entities(
                     }
                 )
                 provider_call_count = 1
+                usage_records = getattr(selected_provider, "usage_records", None) or []
+                if usage_records:
+                    in_vals = [int(r["input_tokens"]) for r in usage_records if isinstance(r, dict) and r.get("input_tokens") is not None]
+                    out_vals = [int(r["output_tokens"]) for r in usage_records if isinstance(r, dict) and r.get("output_tokens") is not None]
+                    provider_input_tokens = sum(in_vals) if in_vals else None
+                    provider_output_tokens = sum(out_vals) if out_vals else None
                 if isinstance(result, dict):
                     ai_candidates = [
                         item for item in result.get("candidates", []) or []
@@ -524,6 +532,12 @@ def infer_organizational_entities(
         "provider": {
             "available": bool(settings.GROQ_API_KEY),
             "call_count": provider_call_count,
+            "provider_name": "groq",
+            "model_name": settings.GROQ_MODEL,
+            "input_tokens": provider_input_tokens,
+            "output_tokens": provider_output_tokens,
+            "estimated_cost": None,
+            "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
         },
         "inventory_fingerprint": inventory["inventory_fingerprint"],
         "source_fingerprints": [source["content_fingerprint"] for source in inventory["sources"]],

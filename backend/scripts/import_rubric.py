@@ -13,6 +13,7 @@ from app.copywriting import (
 from app.database import SessionLocal
 from app.models import AuditLog, RubricCriterion, RubricVersion, Tenant, User
 from app.subroles import SHARED_SUBROLE, SUBROLE_KEYS
+from app.schemas import RubricCriterionInput, criterion_evidence_anchors
 
 
 def _load_rubric_data(path: Path) -> list[dict[str, Any]]:
@@ -119,7 +120,10 @@ def import_rubric_data(
                     name=name,
                     guidance=guidance,
                     weight=0,
-                    scoring_anchors={},
+                    scoring_anchors=criterion_evidence_anchors(RubricCriterionInput.model_validate({
+                        "key": key, "name": name, "guidance": guidance,
+                        "evidence_requirements": item.get("evidence_requirements", []),
+                    }).evidence_requirements) if "evidence_requirements" in item else {},
                 ))
             passing_threshold = 80
             mandatory_gates = {}

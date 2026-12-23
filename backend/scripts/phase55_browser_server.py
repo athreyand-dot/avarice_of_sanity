@@ -505,7 +505,7 @@ class _MockOperationsProvider:
         return EvaluationDraft(
             strengths=["The report records checked totals and identifies a discrepancy."],
             mistakes=[],
-            improvements=["Identify the escalation owner for the unresolved variance."],
+            improvements=["Keep the source references with the variance follow-up record."],
             criteria=[{
                 "criterion_key": criterion["key"],
                 "assessment": "partial",
@@ -516,12 +516,13 @@ class _MockOperationsProvider:
             responsibility_assessments=responsibility_assessments,
         )
 
-    def verify_evidence_batch(self, findings, references):
+    def verify_evidence_batch(self, findings, references, *, text_context=None):
         from app.evidence_validation import SemanticVerificationBatch
 
         _METRICS["semantic_inputs"].append({
             "findings": findings,
             "references": references,
+            **({"text_context": text_context} if text_context is not None else {}),
         })
         grounding = all(
             str(item.get("finding_id", "")).startswith("requirement:")

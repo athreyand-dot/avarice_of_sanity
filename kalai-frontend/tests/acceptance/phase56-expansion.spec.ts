@@ -45,7 +45,7 @@ test('incremental stitching expansion preserves existing role', async ({ browser
 
   await signIn(page, adminEmail, adminPassword)
   await page.goto(`${frontendUrl}/onboarding`)
-  await expect(page.getByRole('heading', { name: 'Company onboarding' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Onboarding context', exact: true })).toBeVisible()
 
   let expansionPrompt = 0
   page.on('dialog', async (dialog) => {
@@ -75,17 +75,21 @@ test('incremental stitching expansion preserves existing role', async ({ browser
 
   const proposalPromise = apiResponse(page, /\/api\/onboarding\/sessions\/[^/]+\/proposal\/generate$/, 'POST')
   await page.getByRole('button', { name: 'Generate DRAFT proposal', exact: true }).click()
+  await page.getByRole('button', { name: 'Confirm & Run', exact: true }).click()
   const proposal = await (await proposalPromise).json()
   expect(proposal.status).toBe('draft')
   expect(proposal.entities.roles[0].match_type).toBe('existing_tenant_role')
   expect(proposal.entities.roles[0].existing_id).toBe(existingRoleId)
   expect(proposal.entities.tasks.some((item: { name: string }) => item.name === 'Stitching Inspection')).toBe(true)
 
-  const roleCard = page.locator('.content-panel').filter({ has: page.getByText('Quality Inspector', { exact: true }) })
-  const taskCard = page.locator('.content-panel').filter({ has: page.getByText('Stitching Inspection', { exact: true }) })
-  const responsibilityCard = page.locator('.content-panel').filter({ has: page.getByText('Inspect stitching quality', { exact: true }) })
-  const knowledgeCard = page.locator('.content-panel').filter({ has: page.getByText('Approved technical stitching specification and accuracy standard', { exact: true }) })
-  const rubricCard = page.locator('.content-panel').filter({ has: page.getByText('Stitching inspection accuracy', { exact: true }) })
+  const proposalCard = (section: string, title: string) => page
+    .getByRole('heading', { name: section, exact: true }).locator('..').locator('.content-panel')
+    .filter({ has: page.getByText(title, { exact: true }) })
+  const roleCard = proposalCard('Proposed roles', 'Quality Inspector')
+  const taskCard = proposalCard('Proposed tasks', 'Stitching Inspection')
+  const responsibilityCard = proposalCard('Proposed responsibilities', 'Inspect stitching quality')
+  const knowledgeCard = proposalCard('Knowledge requirements', 'Approved technical stitching specification and accuracy standard')
+  const rubricCard = proposalCard('Proposed rubric criteria', 'Stitching inspection accuracy')
 
   for (const card of [roleCard, taskCard, responsibilityCard, knowledgeCard, rubricCard]) {
     await expect(card).toHaveCount(1)
@@ -105,6 +109,7 @@ test('incremental stitching expansion preserves existing role', async ({ browser
 
   const ground = apiResponse(page, /\/proposal\/[^/]+\/ground$/, 'POST')
   await page.getByRole('button', { name: 'Ground proposal knowledge', exact: true }).click()
+  await page.getByRole('button', { name: 'Confirm & Run', exact: true }).click()
   const grounding = await (await ground).json()
   expect(grounding.status).toBe('current')
 
@@ -149,7 +154,7 @@ test('incremental stitching expansion preserves existing role', async ({ browser
   const employee = await (await registrationPromise).json()
 
   await page.goto(`${frontendUrl}/users`)
-  await expect(page.getByRole('heading', { name: 'Professional roles' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'User professional-role assignments', exact: true })).toBeVisible()
   const employeeRow = page.locator('li').filter({ hasText: employeeEmail })
   await expect(employeeRow).toHaveCount(1)
   await employeeRow.getByRole('checkbox', { name: 'Quality Inspector', exact: true }).check()
@@ -161,9 +166,12 @@ test('incremental stitching expansion preserves existing role', async ({ browser
   const employeePage = await employeeContext.newPage()
   await signIn(employeePage, employeeEmail, employeePassword)
   await employeePage.goto(`${frontendUrl}/submit`)
-  await employeePage.getByLabel('Submission title', { exact: true }).fill('Stitching inspection report')
+  const submissionTitle = employeePage.locator('label').filter({
+    has: employeePage.getByText('Submission title', { exact: true }),
+  }).locator('input')
+  await submissionTitle.fill('Stitching inspection report')
   const submissionForm = employeePage.locator('form').filter({
-    has: employeePage.getByLabel('Submission title', { exact: true }),
+    has: submissionTitle,
   })
   const taskId = String(publication.entity_mappings['task-stitching-inspection'].target_entity_id)
   const roleId = String(publication.entity_mappings['role-quality-inspector'].target_entity_id)

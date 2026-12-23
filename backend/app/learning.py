@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session, load_only
 
 from app.feedback import (
     LearningActor, StrictInput, active_policy, audit, aware, cached_reference, cached_user,
-    clear_session_cache, current_event, departments, is_admin, preload_references,
+    clear_session_cache, current_event, departments, is_admin, preload_reference_access, preload_references,
     preload_source_contexts, preload_users, reference_access, require_admin, session_cache,
 )
 from app.learning_models import (
@@ -178,6 +178,8 @@ def validation_for(db, row):
 def preload_feedback_context(
     db: Session, tenant_id: int, policy, settings: dict, events: list[FeedbackEvent],
     extra_user_ids: set[int] | None = None,
+    *,
+    batch_reference_access: bool = False,
 ) -> None:
     if not events and not extra_user_ids:
         return
@@ -201,6 +203,8 @@ def preload_feedback_context(
         preload_references(db, tenant_id, ref_ids)
     if sub_pairs:
         preload_source_contexts(db, tenant_id, settings, policy.retention_days, sub_pairs)
+    if batch_reference_access and ref_ids:
+        preload_reference_access(db, tenant_id, user_ids, ref_ids)
 
 
 def validate_feedback(db: Session, actor: LearningActor, identifier: str, payload: ValidationInput):
@@ -622,15 +626,17 @@ def version_view(row):
     )}
 
 
-def current_version(db, row, policy, settings):
+def current_version(db, row, policy, settings, *, candidate=None, run=None):
     cache = session_cache(db)
     key = (
         "current_version", row.tenant_id, row.id, row.revision, row.checksum,
         policy.revision, settings.get("policy_revision"),
     )
     if key not in cache:
-        candidate = get_scoped(db, LearningCandidate, row.tenant_id, row.candidate_id)
-        run = get_scoped(db, LearningShadowRun, row.tenant_id, row.run_id)
+        if candidate is None:
+            candidate = get_scoped(db, LearningCandidate, row.tenant_id, row.candidate_id)
+        if run is None:
+            run = get_scoped(db, LearningShadowRun, row.tenant_id, row.run_id)
         sources = source_rows(db, candidate)
         heldout = heldout_rows(db, run)
         policy_kind = candidate.target.get("kind", "retrieval_ranking_policy")
@@ -643,6 +649,7 @@ def current_version(db, row, policy, settings):
         preload_feedback_context(
             db, row.tenant_id, policy, settings, sources + heldout + scope_rows,
             {row.approver_id, candidate.creator_id, run.operator_id},
+            batch_reference_access=True,
         )
         approver = cached_user(db, row.approver_id)
         cache[key] = (
@@ -830,23 +837,38 @@ def active_scoped_policy(
         return None
     ordered_keys = [candidate_scope_key(item, policy_kind) for item in scope_precedence_candidates(scope, actor.user.id)]
     versions = {
-        row.scope_key: row
-        for row in db.query(LearningVersion).filter(
+        version.scope_key: (version, candidate, run)
+        for version, candidate, run in db.query(LearningVersion, LearningCandidate, LearningShadowRun).select_from(
+            LearningVersion,
+        ).outerjoin(
+            LearningCandidate,
+            and_(LearningCandidate.id == LearningVersion.candidate_id,
+                 LearningCandidate.tenant_id == LearningVersion.tenant_id),
+        ).outerjoin(
+            LearningShadowRun,
+            and_(LearningShadowRun.id == LearningVersion.run_id,
+                 LearningShadowRun.tenant_id == LearningVersion.tenant_id),
+        ).filter(
             LearningVersion.tenant_id == actor.tenant_id,
             LearningVersion.scope_key.in_(ordered_keys),
             LearningVersion.state == "active",
-        ).all()
+        ).populate_existing()
     }
+    rollout_bucket = int(evidence_fingerprint([actor.tenant_id, actor.user.id])[:8], 16) % 100
     for key in ordered_keys:
-        version = versions.get(key)
-        if version is None:
+        match = versions.get(key)
+        if match is None:
             continue
-        if int(evidence_fingerprint([version.tenant_id, actor.user.id])[:8], 16) % 100 >= version.rollout_percent:
+        version, candidate, run = match
+        if rollout_bucket >= version.rollout_percent:
             continue
-        candidate = get_scoped(db, LearningCandidate, actor.tenant_id, version.candidate_id)
+        if candidate is None:
+            raise HTTPException(404, "Learning record unavailable")
         if candidate.target.get("kind") != policy_kind:
             continue
-        if not current_version(db, version, policy, settings):
+        if run is None:
+            raise HTTPException(404, "Learning record unavailable")
+        if not current_version(db, version, policy, settings, candidate=candidate, run=run):
             continue
         result = candidate.target, version.checksum, version
         cache[cache_key] = result

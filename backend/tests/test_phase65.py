@@ -86,7 +86,7 @@ class EvidenceProvider:
             } for item in criteria],
         }
 
-    def verify_evidence_batch(self, findings, references):
+    def verify_evidence_batch(self, findings, references, *, text_context=None):
         reference = next(item for item in references if item["chunks"])
         chunk = reference["chunks"][0]
         return {"results": [{

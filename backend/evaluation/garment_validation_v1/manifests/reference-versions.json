@@ -1,0 +1,203 @@
+{
+  "source_designation": "Synthetic validation data.",
+  "references": [
+    {
+      "id": 301,
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "aster-apparel",
+      "brand": "Aster Apparel",
+      "product_id": null,
+      "slug": "aster-apparel-guidelines",
+      "title": "Aster Apparel brand guidelines",
+      "category": "brand_guidelines",
+      "task_type": "product_description",
+      "subrole": "all",
+      "task_ids": [
+        "garment-listing-copy",
+        "garment-listing-image"
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "status": "approved",
+          "file": "brands/aster-guidelines-v1.md",
+          "sha256": "9d67cab1c36d10ba3603115e25fc7b62443e4be7b3e86d3f7ad26a08ab179cf8",
+          "effective_date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "tenant_id": "kalai-validation-lab",
+      "brand_id": "veyra-active",
+      "brand": "Veyra Active",
+      "product_id": null,
+      "slug": "veyra-active-guidelines",
+      "title": "Veyra Active brand guidelines",
+      "category": "brand_guidelines",
+      "task_type": "product_description",
+      "subrole": "all",
+      "task_ids": [
+        "garment-listing-copy",
+        "garment-listing-image"
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "status": "approved",
+          "file": "brands/veyra-guidelines-v1.md",
+          "sha256": "31cb4bd2a1b8f5b2cae0d07b7aa42a6bea3d0dc44bd90a0de16a85d63cb6cd0e",
+          "effective_date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "tenant_id": "kalai-validation-lab",
+      "brand": "Aster Apparel",
+      "brand_id": "aster-apparel",
+      "product_id": 1,
+      "slug": "kai-ts-001",
+      "title": "Classic Crew Neck T-Shirt product specifications",
+      "category": "product_truth",
+      "task_type": "product_description",
+      "subrole": "all",
+      "task_ids": [
+        "garment-listing-copy",
+        "garment-listing-image"
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "status": "superseded",
+          "file": "references/superseded/kai-ts-001-v1.md",
+          "sha256": "8a37acc963d9024227519151ecd47ccdd8a679736d304d01c76a5ef05868a3aa",
+          "effective_date": "2026-09-01"
+        },
+        {
+          "version": 2,
+          "status": "approved",
+          "file": "references/current/kai-ts-001-v2.md",
+          "sha256": "8e13c37bc4fb408bed10100057605f6d9d30684554f741e9e37e50f25fe78952",
+          "effective_date": "2026-12-10"
+        }
+      ],
+      "limited": {
+        "file": "references/variants/kai-ts-001-limited-v2.md",
+        "sha256": "471cf55887f3133cb1b8f76a97dc6fa4b1fc9bfdf8c89bb6c3439cfeb4ab3eff",
+        "omitted": "Fabric"
+      }
+    },
+    {
+      "id": 202,
+      "tenant_id": "kalai-validation-lab",
+      "brand": "Veyra Active",
+      "brand_id": "veyra-active",
+      "product_id": 2,
+      "slug": "kai-lg-002",
+      "title": "High-Rise Active Leggings product specifications",
+      "category": "product_truth",
+      "task_type": "product_description",
+      "subrole": "all",
+      "task_ids": [
+        "garment-listing-copy",
+        "garment-listing-image"
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "status": "superseded",
+          "file": "references/superseded/kai-lg-002-v1.md",
+          "sha256": "796c6bf81f863d3de1c9e40627e6dd665af22cf9ecc0eff7fe9ef0ba9d0e299b",
+          "effective_date": "2026-09-01"
+        },
+        {
+          "version": 2,
+          "status": "approved",
+          "file": "references/current/kai-lg-002-v2.md",
+          "sha256": "9f3b3793be3617ccb65b862a729afc72f67cd93e163a1d0ac93d8986b7fb6234",
+          "effective_date": "2026-12-10"
+        }
+      ],
+      "limited": {
+        "file": "references/variants/kai-lg-002-limited-v2.md",
+        "sha256": "35194f64312a7991c108ac1c019eb6db3d9e8ab26b160c3f7088c9815dbc60d5",
+        "omitted": "Fabric"
+      }
+    },
+    {
+      "id": 203,
+      "tenant_id": "kalai-validation-lab",
+      "brand": "Aster Apparel",
+      "brand_id": "aster-apparel",
+      "product_id": 3,
+      "slug": "kai-sh-003",
+      "title": "Everyday Formal Shirt product specifications",
+      "category": "product_truth",
+      "task_type": "product_description",
+      "subrole": "all",
+      "task_ids": [
+        "garment-listing-copy",
+        "garment-listing-image"
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "status": "superseded",
+          "file": "references/superseded/kai-sh-003-v1.md",
+          "sha256": "c6e676202396ff5cc3d1803e09f9677154c2099575414c893060055f96327ad1",
+          "effective_date": "2026-09-01"
+        },
+        {
+          "version": 2,
+          "status": "approved",
+          "file": "references/current/kai-sh-003-v2.md",
+          "sha256": "2686955b43a654911d5b056fa8e793aa54c61a76302389e9f76b3bfe56d0d84a",
+          "effective_date": "2026-12-10"
+        }
+      ],
+      "limited": {
+        "file": "references/variants/kai-sh-003-limited-v2.md",
+        "sha256": "aada597772e8b1847d7527e3ccc516810ca7d0d343ed4e00810d3b0650af99fd",
+        "omitted": "Fabric"
+      }
+    },
+    {
+      "id": 204,
+      "tenant_id": "kalai-validation-lab",
+      "brand": "Veyra Active",
+      "brand_id": "veyra-active",
+      "product_id": 4,
+      "slug": "kai-br-004",
+      "title": "Everyday High-Rise Brief product specifications",
+      "category": "product_truth",
+      "task_type": "product_description",
+      "subrole": "all",
+      "task_ids": [
+        "garment-listing-copy",
+        "garment-listing-image"
+      ],
+      "versions": [
+        {
+          "version": 1,
+          "status": "superseded",
+          "file": "references/superseded/kai-br-004-v1.md",
+          "sha256": "8d9c3d2d062dc0e2e0fef432a3a3e11b2b799a4df2ebccb92d8e2dc5fdfe91e5",
+          "effective_date": "2026-09-01"
+        },
+        {
+          "version": 2,
+          "status": "approved",
+          "file": "references/current/kai-br-004-v2.md",
+          "sha256": "2d5160491cfa65f56cd2a099199eafb3cf9116895986921080f04a3ceb412ca7",
+          "effective_date": "2026-12-10"
+        }
+      ],
+      "limited": {
+        "file": "references/variants/kai-br-004-limited-v2.md",
+        "sha256": "ad2bdfe1e3405e1066d665a9c074c1040fbcf5ea1b9c6e19af43081071a7205c",
+        "omitted": "Fabric"
+      }
+    }
+  ]
+}

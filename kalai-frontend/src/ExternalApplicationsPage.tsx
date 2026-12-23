@@ -86,8 +86,7 @@ export function ExternalApplicationsPage({ request }: { request: RequestApi }) {
   }
 
   return (
-    <section className="space-y-4">
-      <h1>External applications</h1>
+    <main className="content-panel">
       {error && <p role="alert">{error}</p>}
       <Card>
         <CardHeader><CardTitle>Register an application</CardTitle></CardHeader>
@@ -110,7 +109,7 @@ export function ExternalApplicationsPage({ request }: { request: RequestApi }) {
         </select>
       </label>
       {application && <ApplicationSettings key={application.id} application={application} request={request} onChange={updateApplication} />}
-    </section>
+    </main>
   )
 }
 

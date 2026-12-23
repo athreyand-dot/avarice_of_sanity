@@ -1,0 +1,21 @@
+{
+  "version": "kalai-validation-approval-v1",
+  "action": "observation-release",
+  "adapter": "kalai-executable-observation-v1",
+  "candidate_source_sha256": "dc9d7f68ce11957e7b6b39aca931c7c47b828887c3f1ebb0c21cc2353063d7f5",
+  "candidate_protected_sha256": "6c7bfd174d76b4bfee233fc4f5bd6d388721241cc47647bc28eb3493b5d09c6d",
+  "evaluator_v7_sha256": "f94097b91207fb03e5a8ef03dee9ee6e362007bc45b92a81025bbccf6c749972",
+  "fixture_approval_sha256": "1929c4a435e3383d275c2784ab4024d047f3547d34e957145bc72812eab28e03",
+  "fixture_manifest_sha256": "fa2e448085edac9b530872b0567f154f906cc50c7418413256aa9596f614b296",
+  "transport_sha256": "221c71f8ca6c53a9d34f0cf235e64890295cbd8c134197f1cd2346119d4451f6",
+  "observation_protocol_sha256": {
+    "verifier_ab_v2_live.py": "6967eba5d9970fc134da2142d138a4496ec9a353707a77de356b5010700d5c96",
+    "verifier_ab_v2.py": "2ba83465b2c94ee9bbd053cf0d4a04611a989b2d372e260592f6513537e65e15",
+    "verifier_ab_v2_fixtures.py": "de39ae6d96490766071ce6385df8e956b39bdd012509e8167c6fb0750e07925d",
+    "verifier_ab.py": "62d3a5e99f9c9903391a8d4be71fccc8a5ca4d68a07c44ddd0f921fd4740ba19",
+    "quota.py": "86075e1cb7f8b03f2791422feb155c574d59ecb7f0833b5da6d20d742e4878d4",
+    "verifier_ab_v2_observation.py": "486e7d6b346a310cf6a89f0b5afaf3ecca3c385a6b10b9328558fd6fd35cdf58",
+    "verifier_v2_review_tools.py": "083845ca2e482c4b68c9c7816d7a767a6e8b27def352a7dce45d7204821d7e2f",
+    "verifier_ab_v2_observation_operator.py": "1f5e0e52c21a812e519445514bbe709519ad596782f8f5931a6e14f4a7ea615c"
+  }
+}

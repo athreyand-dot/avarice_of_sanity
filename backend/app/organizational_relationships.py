@@ -156,6 +156,8 @@ def infer_organizational_relationships(
             })
 
     provider_call_count = 0
+    provider_input_tokens: int | None = None
+    provider_output_tokens: int | None = None
     semantic_sources = [
         source for source in inventory["sources"]
         if source["source_type"] in {"onboarding_claim", "extracted_document_claim", "approved_reference"}
@@ -183,6 +185,12 @@ def infer_organizational_relationships(
                     "inventory_fingerprint": inventory["inventory_fingerprint"],
                 })
                 provider_call_count = 1
+                usage_records = getattr(selected_provider, "usage_records", None) or []
+                if usage_records:
+                    in_vals = [int(r["input_tokens"]) for r in usage_records if isinstance(r, dict) and r.get("input_tokens") is not None]
+                    out_vals = [int(r["output_tokens"]) for r in usage_records if isinstance(r, dict) and r.get("output_tokens") is not None]
+                    provider_input_tokens = sum(in_vals) if in_vals else None
+                    provider_output_tokens = sum(out_vals) if out_vals else None
                 if isinstance(result, dict):
                     for item in result.get("candidates", []) or []:
                         if not isinstance(item, dict):
@@ -420,5 +428,11 @@ def infer_organizational_relationships(
         "provider": {
             "available": bool(settings.GROQ_API_KEY),
             "call_count": provider_call_count,
+            "provider_name": "groq",
+            "model_name": settings.GROQ_MODEL,
+            "input_tokens": provider_input_tokens,
+            "output_tokens": provider_output_tokens,
+            "estimated_cost": None,
+            "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
         },
     }

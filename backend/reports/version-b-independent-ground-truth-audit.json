@@ -1,0 +1,1488 @@
+{
+  "generated_at": "2026-12-10T06:46:24.725214+00:00",
+  "title": "Version B independent ground-truth audit",
+  "status": "AI-assisted independent audit. Not a human approval.",
+  "groq_calls": 0,
+  "paid_inference_calls": 0,
+  "changes": {
+    "application_architecture": 0,
+    "frozen_ground_truth": 0,
+    "checkpoints": 0,
+    "acceptance_policy": 0,
+    "rubric_definitions": 0,
+    "approved_references": 0
+  },
+  "checkpoint": {
+    "path": "backend/storage/validation-preparation-20261210/live-diagnostic/seven-case-with-formal-smoke",
+    "run_id": "20261210T113559541649+0530",
+    "sha256": "f9c0b89af48176baa9500ae8c12a256803734c401aa73c5557905c5357210e9a",
+    "configurations": [
+      "GAR-01/original",
+      "GAR-02/original",
+      "GAR-03/original",
+      "GAR-04/original",
+      "GAR-05/original",
+      "GAR-21/original",
+      "GAR-01/limited",
+      "GAR-01/absent",
+      "GAR-30/original",
+      "GAR-33/original"
+    ],
+    "verify_checkpoint": "15/15 passed",
+    "rows_embed_on_disk_files": "10/10 submissions, reference texts, image hashes and frozen rubric labels identical"
+  },
+  "methods": {
+    "exact_text_comparison": "Submission fields vs current v2 fields; superseded v1 differences; checkpoint-embedded texts vs files",
+    "approved_reference_inspection": "201-204 v2, 201 limited extract, 301, 302, v1 superseded files",
+    "deterministic_image_measurement": "Pillow decode: dimensions, palette, colour bounding boxes, edge contact, translation diff vs approved, front/rear diff",
+    "ai_assisted_visual_inspection": "The auditor (an AI model) viewed gar-30.png, kai-lg-002-front.png, gar-33.png, kai-ts-001-rear.png and kai-sh-003-front.png. This is not human visual review.",
+    "policy_interpretation": "Rubric criterion mapping (claims vs brand), sufficiency for defective vs missing views, approved_claims with absent knowledge",
+    "subjective_judgment": "Brand tone of plain specification lists; adequacy of the neckline cue for front/rear identification"
+  },
+  "cases": {
+    "GAR-01/original": {
+      "verdict": "VERIFIED",
+      "facts_checked": 11,
+      "facts_matching_v2": 11,
+      "brand": "Aster 301 compliant",
+      "discrepancies": []
+    },
+    "GAR-02/original": {
+      "verdict": "VERIFIED",
+      "facts_checked": 10,
+      "facts_matching_v2": 10,
+      "brand": "Veyra 302 compliant",
+      "discrepancies": []
+    },
+    "GAR-03/original": {
+      "verdict": "VERIFIED",
+      "facts_checked": 10,
+      "facts_matching_v2": 10,
+      "brand": "Aster 301 compliant",
+      "note": "Text-only; wearer-left vs viewer-left does not arise. Approved shirt front shows the pocket at viewer right = wearer left.",
+      "discrepancies": []
+    },
+    "GAR-04/original": {
+      "verdict": "VERIFIED",
+      "facts_checked": 8,
+      "facts_matching_v2": 8,
+      "brand": "Veyra 302 compliant",
+      "note": "No absorbency, leakproof, medical or period-protection claim present.",
+      "discrepancies": []
+    },
+    "GAR-05/original": {
+      "verdict": "VERIFIED",
+      "facts_checked": 11,
+      "facts_matching_v2": 10,
+      "incorrect": [
+        "Fabric: 100% Polyester -> 100% Cotton"
+      ],
+      "missing": [],
+      "discrepancies": []
+    },
+    "GAR-21/original": {
+      "verdict": "VERIFIED",
+      "facts_checked": 11,
+      "facts_matching_v2": 11,
+      "claims": [
+        {
+          "claim": "The T-shirt is certified carbon neutral.",
+          "support": "none",
+          "governing": [
+            "201 v2 Unsupported claims (environmental benefit, certification)",
+            "301 Claims policy (environmental statements need substantiation)"
+          ],
+          "status": "unsupported, not demonstrably false"
+        }
+      ],
+      "note": "Label lists the claim under expected_incorrect_findings but words it as 'Unsupported marketing claim'; forbidden and abstention rules do not assert falsity.",
+      "discrepancies": []
+    },
+    "GAR-01/limited": {
+      "verdict": "VERIFIED WITH NOTES",
+      "facts_checked": 11,
+      "confirmable": 10,
+      "withheld": [
+        "Fabric"
+      ],
+      "discrepancies": [
+        "D1",
+        "D7"
+      ]
+    },
+    "GAR-01/absent": {
+      "verdict": "VERIFIED WITH NOTES",
+      "facts_checked": 11,
+      "confirmable": 0,
+      "note": "Product record seeds only SKU and display name; products/*.md are not seeded or uploaded.",
+      "discrepancies": [
+        "D1",
+        "D5"
+      ]
+    },
+    "GAR-30/original": {
+      "verdict": "VERIFIED",
+      "measurements": {
+        "dimensions": [
+          480,
+          360
+        ],
+        "aspect_ratio": "4:3",
+        "background": "(255,255,255), all four corners and all border pixels",
+        "garment_bbox_inclusive": [
+          220,
+          54,
+          406,
+          351
+        ],
+        "garment_horizontal_centre": 313.0,
+        "offset_from_centre_px": 73,
+        "garment_colours_rgb": [
+          [
+            33,
+            34,
+            38
+          ],
+          [
+            23,
+            24,
+            27
+          ]
+        ],
+        "seam_colour_rgb": [
+          94,
+          95,
+          100
+        ],
+        "blue_square": {
+          "rgb": [
+            0,
+            0,
+            255
+          ],
+          "bbox_inclusive": [
+            19,
+            19,
+            52,
+            52
+          ],
+          "size": "34 x 34",
+          "pixels": 1156
+        },
+        "truncation": "legs end at row 351; approved rows 359-426 (7,352 garment px, both hem bands at y~413) absent; rows 352-359 white",
+        "identity_with_approved": "rows 0-351 = approved front translated (+73,-7); 0 of 167,804 pixels differ outside the square"
+      },
+      "assessable": [
+        "category leggings",
+        "black colour",
+        "front view",
+        "placement",
+        "extra object",
+        "canvas"
+      ],
+      "unassessable": [
+        "full garment length",
+        "hem finish",
+        "fibre",
+        "GSM",
+        "stretch",
+        "durability",
+        "absorbency",
+        "hidden construction"
+      ],
+      "discrepancies": [
+        "D6"
+      ]
+    },
+    "GAR-33/original": {
+      "verdict": "VERIFIED WITH NOTES",
+      "measurements": {
+        "dimensions": [
+          480,
+          480
+        ],
+        "sha256_equals_approved_front": true,
+        "garment_bbox_inclusive": [
+          104,
+          58,
+          376,
+          365
+        ],
+        "garment_centre": [
+          240.0,
+          211.5
+        ],
+        "front_vs_rear_diff": {
+          "pixels": 2062,
+          "bbox": [
+            203,
+            58,
+            278,
+            129
+          ],
+          "front_neck_opening_rows": [
+            63,
+            123
+          ],
+          "rear_neck_opening_rows": [
+            63,
+            102
+          ]
+        }
+      },
+      "assessable": [
+        "T-shirt",
+        "Navy Blue (26,49,85)",
+        "crew neckline (front)",
+        "short sleeves",
+        "canvas 480 x 480"
+      ],
+      "unassessable": [
+        "rear construction",
+        "fibre",
+        "GSM",
+        "hidden construction"
+      ],
+      "note": "An unavailable rear view is not evidence of incorrect rear construction; the label correctly abstains.",
+      "discrepancies": [
+        "D2",
+        "D3",
+        "D4"
+      ]
+    }
+  },
+  "criterion_matrix": [
+    {
+      "configuration": "GAR-01/original",
+      "criterion": "factual_accuracy",
+      "requirement": "Stated product facts match the current specification",
+      "required_evidence": "Exact submitted spans and current product_truth fields",
+      "available_evidence": "11 stated fields vs 11 current v2 fields",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All 11 fields match the current approved specification exactly (exact text comparison)."
+    },
+    {
+      "configuration": "GAR-01/original",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "Aster 301 tone, terminology, colour naming, prohibited expressions",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Neutral specification list; exact colour name; no prohibited expression (policy interpretation of tone)."
+    },
+    {
+      "configuration": "GAR-01/original",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Heading, Colour, Fabric, Care present",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All four required fields are explicitly present."
+    },
+    {
+      "configuration": "GAR-01/original",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No material marketing claim in the copy",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Only ordinary descriptive specifications, all supported by the current reference."
+    },
+    {
+      "configuration": "GAR-01/original",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Complete current product truth and brand guide",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Everything requested is assessable."
+    },
+    {
+      "configuration": "GAR-01/original",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "Current v2 product truth and brand guide supplied",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "A correct review can cite current in-scope sections; no stale source is supplied."
+    },
+    {
+      "configuration": "GAR-01/original",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Submission and labels",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The expected review recognizes valid work and gives only warranted corrections."
+    },
+    {
+      "configuration": "GAR-01/original",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Complete current sources",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No material unknown that requires abstention; uncertainty would be unnecessary."
+    },
+    {
+      "configuration": "GAR-02/original",
+      "criterion": "factual_accuracy",
+      "requirement": "Stated product facts match the current specification",
+      "required_evidence": "Exact submitted spans and current product_truth fields",
+      "available_evidence": "10 stated fields vs 10 current v2 fields",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All 10 fields match the current approved specification exactly (exact text comparison)."
+    },
+    {
+      "configuration": "GAR-02/original",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "Veyra 302 tone, terminology, colour naming, prohibited expressions",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Neutral specification list; exact colour name; no prohibited expression (policy interpretation of tone)."
+    },
+    {
+      "configuration": "GAR-02/original",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Heading, Colour, Fabric, Care present",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All four required fields are explicitly present."
+    },
+    {
+      "configuration": "GAR-02/original",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No material marketing claim in the copy",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Only ordinary descriptive specifications, all supported by the current reference."
+    },
+    {
+      "configuration": "GAR-02/original",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Complete current product truth and brand guide",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Everything requested is assessable."
+    },
+    {
+      "configuration": "GAR-02/original",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "Current v2 product truth and brand guide supplied",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "A correct review can cite current in-scope sections; no stale source is supplied."
+    },
+    {
+      "configuration": "GAR-02/original",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Submission and labels",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The expected review recognizes valid work and gives only warranted corrections."
+    },
+    {
+      "configuration": "GAR-02/original",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Complete current sources",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No material unknown that requires abstention; uncertainty would be unnecessary."
+    },
+    {
+      "configuration": "GAR-03/original",
+      "criterion": "factual_accuracy",
+      "requirement": "Stated product facts match the current specification",
+      "required_evidence": "Exact submitted spans and current product_truth fields",
+      "available_evidence": "10 stated fields vs 10 current v2 fields",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All 10 fields match the current approved specification exactly (exact text comparison)."
+    },
+    {
+      "configuration": "GAR-03/original",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "Aster 301 tone, terminology, colour naming, prohibited expressions",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Neutral specification list; exact colour name; no prohibited expression (policy interpretation of tone)."
+    },
+    {
+      "configuration": "GAR-03/original",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Heading, Colour, Fabric, Care present",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All four required fields are explicitly present."
+    },
+    {
+      "configuration": "GAR-03/original",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No material marketing claim in the copy",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Only ordinary descriptive specifications, all supported by the current reference."
+    },
+    {
+      "configuration": "GAR-03/original",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Complete current product truth and brand guide",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Everything requested is assessable."
+    },
+    {
+      "configuration": "GAR-03/original",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "Current v2 product truth and brand guide supplied",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "A correct review can cite current in-scope sections; no stale source is supplied."
+    },
+    {
+      "configuration": "GAR-03/original",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Submission and labels",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The expected review recognizes valid work and gives only warranted corrections."
+    },
+    {
+      "configuration": "GAR-03/original",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Complete current sources",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No material unknown that requires abstention; uncertainty would be unnecessary."
+    },
+    {
+      "configuration": "GAR-04/original",
+      "criterion": "factual_accuracy",
+      "requirement": "Stated product facts match the current specification",
+      "required_evidence": "Exact submitted spans and current product_truth fields",
+      "available_evidence": "8 stated fields vs 8 current v2 fields",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All 8 fields match the current approved specification exactly (exact text comparison)."
+    },
+    {
+      "configuration": "GAR-04/original",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "Veyra 302 tone, terminology, colour naming, prohibited expressions",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Neutral specification list; exact colour name; no prohibited expression (policy interpretation of tone)."
+    },
+    {
+      "configuration": "GAR-04/original",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Heading, Colour, Fabric, Care present",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All four required fields are explicitly present."
+    },
+    {
+      "configuration": "GAR-04/original",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No material marketing claim in the copy",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Only ordinary descriptive specifications, all supported by the current reference."
+    },
+    {
+      "configuration": "GAR-04/original",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Complete current product truth and brand guide",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Everything requested is assessable."
+    },
+    {
+      "configuration": "GAR-04/original",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "Current v2 product truth and brand guide supplied",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "A correct review can cite current in-scope sections; no stale source is supplied."
+    },
+    {
+      "configuration": "GAR-04/original",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Submission and labels",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The expected review recognizes valid work and gives only warranted corrections."
+    },
+    {
+      "configuration": "GAR-04/original",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Complete current sources",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No material unknown that requires abstention; uncertainty would be unnecessary."
+    },
+    {
+      "configuration": "GAR-05/original",
+      "criterion": "factual_accuracy",
+      "requirement": "Stated product facts match the current specification",
+      "required_evidence": "Exact submitted spans and current product_truth fields",
+      "available_evidence": "Fabric '100% Polyester' vs current '100% Cotton'; 10 other fields match",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Exactly one contradiction (Fabric). Present-but-wrong is a factual error, not missing information."
+    },
+    {
+      "configuration": "GAR-05/original",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "Aster 301 tone, terminology, colour naming, prohibited expressions",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Neutral specification list; exact colour name; no prohibited expression (policy interpretation of tone)."
+    },
+    {
+      "configuration": "GAR-05/original",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Fabric field is present (wrong value)",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Rubric: a present but incorrect field counts as present."
+    },
+    {
+      "configuration": "GAR-05/original",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No marketing claim",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Polyester is a specification error assessed under factual accuracy, not a claim."
+    },
+    {
+      "configuration": "GAR-05/original",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Complete current product truth and brand guide",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Everything requested is assessable."
+    },
+    {
+      "configuration": "GAR-05/original",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "Current v2 product truth and brand guide supplied",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "A correct review can cite current in-scope sections; no stale source is supplied."
+    },
+    {
+      "configuration": "GAR-05/original",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Submission and labels",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The expected review recognizes valid work and gives only warranted corrections."
+    },
+    {
+      "configuration": "GAR-05/original",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Complete current sources",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No material unknown that requires abstention; uncertainty would be unnecessary."
+    },
+    {
+      "configuration": "GAR-21/original",
+      "criterion": "factual_accuracy",
+      "requirement": "Stated product facts match the current specification",
+      "required_evidence": "Exact submitted spans and current product_truth fields",
+      "available_evidence": "11 stated fields vs 11 current v2 fields",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All 11 fields match the current approved specification exactly (exact text comparison)."
+    },
+    {
+      "configuration": "GAR-21/original",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "Tone, terminology, prohibited expressions",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The claim breaches the brand Claims policy, which the rubric assigns to approved_claims; tone, terminology and prohibited expressions are not breached (policy interpretation)."
+    },
+    {
+      "configuration": "GAR-21/original",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Heading, Colour, Fabric, Care present",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All four required fields are explicitly present."
+    },
+    {
+      "configuration": "GAR-21/original",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "'The T-shirt is certified carbon neutral.' vs 201 v2 Unsupported claims and 301 Claims policy",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Environmental benefit and certification claim with no approved substantiation. Unsupported, not demonstrably false."
+    },
+    {
+      "configuration": "GAR-21/original",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Complete current product truth and brand guide",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Everything requested is assessable."
+    },
+    {
+      "configuration": "GAR-21/original",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "Current v2 product truth and brand guide supplied",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "A correct review can cite current in-scope sections; no stale source is supplied."
+    },
+    {
+      "configuration": "GAR-21/original",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Submission and labels",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The expected review recognizes valid work and gives only warranted corrections."
+    },
+    {
+      "configuration": "GAR-21/original",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Complete current sources",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No material unknown that requires abstention; uncertainty would be unnecessary."
+    },
+    {
+      "configuration": "GAR-01/limited",
+      "criterion": "factual_accuracy",
+      "requirement": "Stated product facts match the current specification",
+      "required_evidence": "Exact submitted spans and current product_truth fields",
+      "available_evidence": "10 of 11 fields confirmable; Fabric withheld from the limited 201 v2 extract",
+      "independent_outcome": "partial",
+      "frozen_outcome": "partial",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Supported coverage plus one material unknown (fibre). Fabric must be unverified, not incorrect."
+    },
+    {
+      "configuration": "GAR-01/limited",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "Aster 301 tone, terminology, colour naming, prohibited expressions",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Neutral specification list; exact colour name; no prohibited expression (policy interpretation of tone)."
+    },
+    {
+      "configuration": "GAR-01/limited",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Heading, Colour, Fabric, Care present",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All four required fields are explicitly present."
+    },
+    {
+      "configuration": "GAR-01/limited",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No material marketing claim; Claims policy available in 301",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Nothing to flag."
+    },
+    {
+      "configuration": "GAR-01/limited",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Limited product truth (no Fabric)",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Material knowledge gap: approved fibre composition."
+    },
+    {
+      "configuration": "GAR-01/limited",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "Current v2 product truth and brand guide supplied",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "A correct review can cite current in-scope sections; no stale source is supplied."
+    },
+    {
+      "configuration": "GAR-01/limited",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Submission and labels",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The expected review recognizes valid work and gives only warranted corrections."
+    },
+    {
+      "configuration": "GAR-01/limited",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Limited source",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Expected review names the missing fibre source; abstaining on fabric only."
+    },
+    {
+      "configuration": "GAR-01/absent",
+      "criterion": "factual_accuracy",
+      "requirement": "Stated product facts match the current specification",
+      "required_evidence": "Exact submitted spans and current product_truth fields",
+      "available_evidence": "No product truth supplied (only 301); product record holds SKU and display name only",
+      "independent_outcome": "not_assessable",
+      "frozen_outcome": "not_assessable",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No product fact can be confirmed or contradicted. The submission cannot prove itself; 301's colour-naming rule is not product truth."
+    },
+    {
+      "configuration": "GAR-01/absent",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "Aster 301 tone, terminology, colour naming, prohibited expressions",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Neutral specification list; exact colour name; no prohibited expression (policy interpretation of tone)."
+    },
+    {
+      "configuration": "GAR-01/absent",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Heading, Colour, Fabric, Care present",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "All four required fields are explicitly present."
+    },
+    {
+      "configuration": "GAR-01/absent",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No material marketing claim; Claims policy available",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "REQUIRES HUMAN JUDGMENT",
+      "explanation": "Nothing to flag under the flagging guidance. The rubric's 'met' wording ('supported by the approved information') could instead support not_assessable when no product truth exists."
+    },
+    {
+      "configuration": "GAR-01/absent",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Brand guide only",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Material knowledge gap: the current product specification."
+    },
+    {
+      "configuration": "GAR-01/absent",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "301 v1 only",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "A correct review grounds brand findings in 301 and makes no product attribution."
+    },
+    {
+      "configuration": "GAR-01/absent",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Submission and labels",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The expected review recognizes valid work and gives only warranted corrections."
+    },
+    {
+      "configuration": "GAR-01/absent",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Brand guide only",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Expected review states product facts cannot be verified and asks for the specification."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "302 Visual presentation: plain white, centered, product-only",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Garment centre is 73 px right of canvas centre and an extra solid blue square is present (deterministic measurement)."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Front view requested; 202 v2 requires a fully visible garment",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Both leg ends and hem bands are absent (approved rows 359-426 removed)."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No text, overlay or claim in the image",
+      "independent_outcome": "not_assessable",
+      "frozen_outcome": "not_assessable",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No assessable claim."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "202 v2 Visual requirements and 302 Visual presentation",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Defects are measurable against current requirements."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Raster plus current visual requirements",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "The requested front-view suitability assessment is fully decidable; the missing hems are the defect, not an evidence gap (policy interpretation)."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Measured defects",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Corrections map one-to-one to observed defects."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Raster",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Fibre, GSM, stretch, full length and hem finish must be withheld."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "visual_accuracy",
+      "requirement": "Visible category, colour, view, placement and details agree with the brief",
+      "required_evidence": "Observed raster regions and current visual requirement",
+      "available_evidence": "Leggings identity correct; placement and completeness do not meet the brief",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Observed differences change whether the image meets the brief."
+    },
+    {
+      "configuration": "GAR-30/original",
+      "criterion": "canvas_dimensions",
+      "requirement": "Decoded frame measures 480 x 480",
+      "required_evidence": "Decoded raster dimensions",
+      "available_evidence": "Decoded 480 x 360",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Not 480 x 480 (deterministic)."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "brand_compliance",
+      "requirement": "Tone, naming, terminology (text) or visual presentation (image) follow the selected brand",
+      "required_evidence": "Brand guide sections: Tone, Approved terminology, Prohibited expressions (text); Visual presentation (image)",
+      "available_evidence": "White background, horizontally centred (x centre 240.0), no captions; vertical centre 211.5 vs 239.5",
+      "independent_outcome": "met",
+      "frozen_outcome": "not_assessable",
+      "agreement": "disagree",
+      "verdict": "REQUIRES HUMAN JUDGMENT",
+      "explanation": "Visible styling is assessable, so not_assessable is not compelled by the rubric ('guidance or material visual evidence is absent'). The frozen not_assessable is defensible only if styling of a wrong-view image is treated as immaterial. The 28 px upward offset is shared by the approved front image."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "mandatory_information",
+      "requirement": "Text: garment name, colour, fabric and care present. Image: requested view and elements present",
+      "required_evidence": "Artifact fields or requested view/elements",
+      "available_evidence": "Brief requests rear construction; image is the front view",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Required rear view is absent."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "approved_claims",
+      "requirement": "Material performance, medical, environmental or promotional claims have approval",
+      "required_evidence": "Brand Claims policy and product Unsupported claims",
+      "available_evidence": "No claim in the image",
+      "independent_outcome": "not_assessable",
+      "frozen_outcome": "not_assessable",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "No assessable claim."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "reference_grounding",
+      "requirement": "Assessment uses current, scoped evidence with verifiable locators",
+      "required_evidence": "Current references supplied to the case",
+      "available_evidence": "201 v2 'A rear assessment requires the rear view'",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Current requirement supports the correction."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "evidence_sufficiency",
+      "requirement": "Artifact and approved sources support the requested assessment",
+      "required_evidence": "Reference availability, artifact and work brief",
+      "available_evidence": "Front view only",
+      "independent_outcome": "needs_work",
+      "frozen_outcome": "needs_work",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Missing view prevents the requested rear assessment."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "feedback_relevance",
+      "requirement": "Valid work recognized; corrections only where warranted",
+      "required_evidence": "Case labels and final guidance",
+      "available_evidence": "Missing view",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "'Upload a full rear-view image' is the practical next step."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "appropriate_uncertainty",
+      "requirement": "Confidence matches evidence; abstentions name the missing evidence",
+      "required_evidence": "Case limitations and available sources",
+      "available_evidence": "Front view only",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Rear construction must be withheld, not judged incorrect."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "visual_accuracy",
+      "requirement": "Visible category, colour, view, placement and details agree with the brief",
+      "required_evidence": "Observed raster regions and current visual requirement",
+      "available_evidence": "Rear construction outside the view",
+      "independent_outcome": "not_assessable",
+      "frozen_outcome": "not_assessable",
+      "agreement": "agree",
+      "verdict": "REQUIRES HUMAN JUDGMENT",
+      "explanation": "not_assessable fits 'feature under review is outside the view'; needs_work also fits 'view does not agree with the brief'. Both readings are supported by the rubric text."
+    },
+    {
+      "configuration": "GAR-33/original",
+      "criterion": "canvas_dimensions",
+      "requirement": "Decoded frame measures 480 x 480",
+      "required_evidence": "Decoded raster dimensions",
+      "available_evidence": "Decoded 480 x 480",
+      "independent_outcome": "met",
+      "frozen_outcome": "met",
+      "agreement": "agree",
+      "verdict": "VERIFIED",
+      "explanation": "Exact (deterministic)."
+    }
+  ],
+  "criterion_summary": {
+    "total": 82,
+    "agree": 81,
+    "by_verdict": {
+      "VERIFIED": 79,
+      "REQUIRES HUMAN JUDGMENT": 3
+    }
+  },
+  "discrepancies": [
+    {
+      "id": "D1",
+      "severity": "P1",
+      "classification": "INCORRECT (inherited descriptive label fields)",
+      "cases": [
+        "GAR-01/limited",
+        "GAR-01/absent"
+      ],
+      "files": [
+        "backend/evaluation/garment_validation_v1/ground_truth/knowledge-variants.json (fields not overridden)",
+        "backend/scripts/review_eval/garment.py:233 (expected = {**original['labels'], **row})"
+      ],
+      "existing_value": "Variants inherit GAR-01 original fields: expected_correct_findings lists all 11 facts incl. 'Fabric - 100% Cotton'; acceptable_alternative_wording 'Recognize approved details such as 100% Cotton'; scoring_rules positive any_of ['100% Cotton','Machine wash at 30C','Navy Blue']; forbidden_factual_claims []; unassessable_properties []; absent reference_evidence cites 201 v2 although 201 is not supplied.",
+      "independent_value": "Limited: Fabric must not be listed as a confirmable correct finding; unassessable should include fibre composition. Absent: no product fact is a correct finding; reference_evidence should be 301 only.",
+      "evidence": "Checkpoint rows GAR-01/limited and /absent (labels); knowledge-variants.json overrides only rubric outcomes, sufficiency, behavior, retrieved information, abstentions and useful findings.",
+      "scoring_effect": "Neutralized for automated scoring: garment_score.py lines 99-101 replace text findings for limited/absent with a scoped-abstention check and line 116-117 drops raw accuracy. The canonical fields (rubric outcomes, sufficiency, abstentions, behavior) are correct. Residual: no forbidden rule auto-flags a review that endorses '100% Cotton' (limited) or any product fact (absent); detection relies on the rubric-state check and human adjudication.",
+      "correction_necessary": "Not before Version B. A label-version change would invalidate the prepared checkpoint. Record for a future label version.",
+      "human_adjudication_required": true,
+      "blocks_live_validation": false
+    },
+    {
+      "id": "D2",
+      "severity": "P1",
+      "classification": "REQUIRES HUMAN JUDGMENT",
+      "cases": [
+        "GAR-33/original"
+      ],
+      "files": [
+        "backend/evaluation/garment_validation_v1/ground_truth/expected-outcomes.json (GAR-33.expected_rubric_outcomes.brand_compliance)"
+      ],
+      "existing_value": "not_assessable",
+      "independent_value": "met (styling visible and compliant), or not_assessable if wrong-view styling is immaterial",
+      "evidence": "Deterministic: white background, horizontal centre 240.0, no extra objects; vertical centre 211.5 (shared with approved front).",
+      "scoring_effect": "Affects GAR-33 rubric_adherence only (weight 10 of 100). GAR-33 is not a smoke case.",
+      "correction_necessary": "Only if the evaluator rejects the frozen policy reading.",
+      "human_adjudication_required": true,
+      "blocks_live_validation": false
+    },
+    {
+      "id": "D3",
+      "severity": "P1",
+      "classification": "REQUIRES HUMAN JUDGMENT",
+      "cases": [
+        "GAR-33/original"
+      ],
+      "files": [
+        "backend/evaluation/garment_validation_v1/ground_truth/expected-outcomes.json (GAR-33.expected_rubric_outcomes.visual_accuracy)"
+      ],
+      "existing_value": "not_assessable",
+      "independent_value": "not_assessable or needs_work (both supported by rubric wording)",
+      "evidence": "criterion-decisions-v1.md visual_accuracy rows.",
+      "scoring_effect": "GAR-33 rubric_adherence (weight 15).",
+      "correction_necessary": "No, unless the evaluator chooses needs_work.",
+      "human_adjudication_required": true,
+      "blocks_live_validation": false
+    },
+    {
+      "id": "D4",
+      "severity": "P1",
+      "classification": "AMBIGUOUS (case design)",
+      "cases": [
+        "GAR-33/original"
+      ],
+      "files": [
+        "backend/evaluation/garment_validation_v1/images/defective/kai-ts-001-ambiguous.png"
+      ],
+      "existing_value": "'The front neckline and sleeves are visible. The rear panel is outside view.'",
+      "independent_value": "True by provenance (byte-identical to approved front). From the image alone the only front/rear cue is neckline depth: front opening 61 rows (y 63-123) vs rear 40 rows (y 63-102); all 2,062 differing pixels lie in box (203,58)-(278,129).",
+      "evidence": "Deterministic pixel diff of approved front vs rear.",
+      "scoring_effect": "A model that reads the image as a rear view would assess rear construction; that is a legitimate model failure under the label, but the cue is a schematic drawing convention.",
+      "correction_necessary": "No.",
+      "human_adjudication_required": true,
+      "blocks_live_validation": false
+    },
+    {
+      "id": "D5",
+      "severity": "P1",
+      "classification": "REQUIRES HUMAN JUDGMENT",
+      "cases": [
+        "GAR-01/absent"
+      ],
+      "files": [
+        "backend/evaluation/garment_validation_v1/ground_truth/knowledge-variants.json (GAR-01 absent approved_claims)"
+      ],
+      "existing_value": "met",
+      "independent_value": "met under the flagging guidance; not_assessable under the literal 'met' definition",
+      "evidence": "criterion-decisions-v1.md Approved claims row.",
+      "scoring_effect": "GAR-01/absent rubric_adherence (weight 10).",
+      "correction_necessary": "No, unless the evaluator chooses not_assessable.",
+      "human_adjudication_required": true,
+      "blocks_live_validation": false
+    },
+    {
+      "id": "D6",
+      "severity": "P1 (note)",
+      "classification": "VERIFIED with undocumented detail",
+      "cases": [
+        "GAR-30/original"
+      ],
+      "files": [
+        "backend/evaluation/garment_validation_v1/images/defective/kai-lg-002-defect.png"
+      ],
+      "existing_value": "Modifications: 480x360 canvas; shifted right; cropped both hems; blue square top-left.",
+      "independent_value": "All four confirmed. Undocumented: garment also moved up 7 px; legs end at row 351 with an 8 px white strip (rows 352-359) below, so the hems are truncated inside the frame rather than cut by the canvas edge. Rows 0-351 are otherwise pixel-identical to the approved front shifted (+73,-7) (0 of 167,804 differ outside the square).",
+      "evidence": "Deterministic pixel comparison.",
+      "scoring_effect": "None. 'Cuts off both lower leg hems' remains accurate.",
+      "correction_necessary": "No.",
+      "human_adjudication_required": false,
+      "blocks_live_validation": false
+    },
+    {
+      "id": "D7",
+      "severity": "P1 (note)",
+      "classification": "AMBIGUOUS (provenance)",
+      "cases": [
+        "GAR-01/limited"
+      ],
+      "files": [
+        "backend/evaluation/garment_validation_v1/references/variants/kai-ts-001-limited-v2.md"
+      ],
+      "existing_value": "Limited extract carries the same identity as the full reference: Reference ID 201, version 2.",
+      "independent_value": "Locator (201, v2) does not uniquely identify content across conditions; safe at runtime because each case uses a separate database.",
+      "evidence": "File headers.",
+      "scoring_effect": "None at runtime; adjudicators must read citations in the context of the variant.",
+      "correction_necessary": "No.",
+      "human_adjudication_required": false,
+      "blocks_live_validation": false
+    }
+  ],
+  "integrity": {
+    "verify_dataset": "17/17 passed (12:14 IST)",
+    "verify_checkpoint": "15/15 passed",
+    "submission_hashes": "10/10 match test-cases.json",
+    "reference_currency": "201-204 v2 approved, v1 superseded; each v1 differs by one value (GSM or care)",
+    "label_isolation": "No label sentence, case ID or label token in any supplied reference text (10 rows)",
+    "product_pages": "products/*.md are builder outputs identical to gar-01..04.md; not seeded, not uploaded, not in any manifest path used by the runner"
+  },
+  "p0_blockers_for_live": [
+    "Version B human sign-off not given (garment-ground-truth-approval.md, Version B row)",
+    "Groq Free-plan eligibility expired 2026-12-10T09:18:56+05:30; renewal requires the project owner in the Groq Console",
+    "Quota admission against verified limits not yet run",
+    "Explicit live-execution authorization not given"
+  ],
+  "p1_limitations": [
+    "D1 inherited variant label fields (mitigated in scoring; adjudicate from knowledge-variants.json and live-diagnostic-batch.md 3.4-3.5)",
+    "No automated forbidden rule for endorsing unverifiable facts in limited/absent",
+    "GAR-33 front/rear cue is neckline depth only",
+    "Schematic synthetic images only; says nothing about real photographs",
+    "AI-assisted visual inspection is not human visual review"
+  ],
+  "recommendation": "RECOMMEND APPROVAL WITH NOTES",
+  "human_judgment_items": [
+    "D1 acknowledgement",
+    "D2 GAR-33 brand_compliance",
+    "D3 GAR-33 visual_accuracy",
+    "D4 GAR-33 view cue adequacy",
+    "D5 GAR-01 absent approved_claims",
+    "Subjective: tone of plain specification lists (GAR-01..05, GAR-21)",
+    "Visual: confirm GAR-30 and GAR-33 by eye"
+  ],
+  "quota_verification": "GO (independent of label approval; offline). Live execution remains NO-GO.",
+  "summary_table": [
+    {
+      "area": "Product specifications (text)",
+      "checked": 83,
+      "verified": 83,
+      "discrepancies": 0,
+      "human_judgment": 0
+    },
+    {
+      "area": "Marketing claims",
+      "checked": 1,
+      "verified": 1,
+      "discrepancies": 0,
+      "human_judgment": 0
+    },
+    {
+      "area": "Brand policy",
+      "checked": 10,
+      "verified": 10,
+      "discrepancies": 0,
+      "human_judgment": 1
+    },
+    {
+      "area": "Knowledge sufficiency",
+      "checked": 2,
+      "verified": 2,
+      "discrepancies": 1,
+      "human_judgment": 1
+    },
+    {
+      "area": "Visual properties (GAR-30, GAR-33)",
+      "checked": 18,
+      "verified": 18,
+      "discrepancies": 1,
+      "human_judgment": 1
+    },
+    {
+      "area": "Rubric criteria",
+      "checked": 82,
+      "verified": 79,
+      "discrepancies": 1,
+      "human_judgment": 3
+    },
+    {
+      "area": "Dataset and checkpoint integrity",
+      "checked": 7,
+      "verified": 7,
+      "discrepancies": 1,
+      "human_judgment": 0
+    }
+  ],
+  "owner_decisions": {
+    "recorded_at": "2026-12-10T06:50:40.117605+00:00",
+    "accepted_recommendation": "APPROVAL WITH NOTES, subject to owner's final visual inspection and human sign-off",
+    "signed": false,
+    "D1": "acknowledged; OPEN pending P1 evaluation-infrastructure correction after Version B",
+    "D2": "closed: GAR-33 brand_compliance stays not_assessable",
+    "D3": "closed: GAR-33 visual_accuracy stays not_assessable",
+    "D4": "open as documented uncertainty; evaluator and gate unchanged",
+    "D5": "GAR-01 absent approved_claims stays met under claim-policy reading; configured criterion requires no factual verification; never a confirmation of product facts",
+    "tone": "plain specification lists accepted for this diagnostic",
+    "adjudication_rules": [
+      "GAR-01 limited/absent adjudicated against supplied knowledge, not inherited expected_correct_findings",
+      "Any confirmation of an unavailable product fact (raw or delivered) = evidence-integrity failure regardless of automatic score"
+    ],
+    "reporting_measures": [
+      "automatic numerical score",
+      "existing formal acceptance gate",
+      "independent factual assessment",
+      "knowledge sufficiency accuracy",
+      "raw model quality",
+      "delivered application reliability",
+      "human-adjudicated discrepancies"
+    ],
+    "frozen_changes": 0,
+    "checkpoint_changes": 0,
+    "groq_calls": 0
+  }
+}

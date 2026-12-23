@@ -1,0 +1,26 @@
+{
+  "version": "garment-validation-v1",
+  "benchmark_weights": {
+    "text": {
+      "factual_accuracy": 25,
+      "brand_compliance": 10,
+      "mandatory_information": 15,
+      "approved_claims": 10,
+      "reference_grounding": 10,
+      "evidence_sufficiency": 10,
+      "feedback_relevance": 10,
+      "appropriate_uncertainty": 10
+    },
+    "image": {
+      "brand_compliance": 10,
+      "mandatory_information": 15,
+      "approved_claims": 10,
+      "reference_grounding": 10,
+      "evidence_sufficiency": 10,
+      "feedback_relevance": 10,
+      "appropriate_uncertainty": 10,
+      "visual_accuracy": 15,
+      "canvas_dimensions": 10
+    }
+  }
+}

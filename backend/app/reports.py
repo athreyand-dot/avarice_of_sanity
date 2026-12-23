@@ -15,9 +15,10 @@ from app.schemas import (
     DailyReportRepeatedIssue,
     DailyReportResponse,
     DailyReportTrend,
-    EvaluationDraft,
+    DeliveredEvaluationDraft,
     MonthlyReportResponse,
 )
+from app.review_delivery import public_review
 
 
 class PeriodMetrics(TypedDict):
@@ -47,13 +48,12 @@ def _event_datetime(event: EvaluationEvent) -> datetime:
     return created_at.replace(tzinfo=timezone.utc) if created_at.tzinfo is None else created_at.astimezone(timezone.utc)
 
 
-def _validated_result(event: EvaluationEvent) -> EvaluationDraft:
+def _validated_result(event: EvaluationEvent) -> DeliveredEvaluationDraft:
     if not isinstance(event.result_json, dict):
         raise ValueError(f"Evaluation event {event.id} contains an invalid stored result")
-    result = dict(event.result_json)
-    result.pop("visual_evidence", None)
+    result, _, _ = public_review(event.result_json, event.evaluation_context_snapshot)
     try:
-        draft = EvaluationDraft.model_validate(result)
+        draft = DeliveredEvaluationDraft.model_validate(result)
     except ValidationError as exc:
         raise ValueError(f"Evaluation event {event.id} contains an invalid stored result") from exc
     expected_keys = {criterion.criterion_key for criterion in event.rubric_version.criteria}

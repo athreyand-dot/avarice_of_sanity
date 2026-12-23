@@ -1,0 +1,257 @@
+{
+  "version": "kalai-single-owner-development-v1",
+  "classification": "automated_development_assessment",
+  "parent": {
+    "candidate_source_sha256": "dc9d7f68ce11957e7b6b39aca931c7c47b828887c3f1ebb0c21cc2353063d7f5",
+    "candidate_protected_sha256": "6c7bfd174d76b4bfee233fc4f5bd6d388721241cc47647bc28eb3493b5d09c6d",
+    "evaluator_v7_sha256": "f94097b91207fb03e5a8ef03dee9ee6e362007bc45b92a81025bbccf6c749972"
+  },
+  "source_files": {
+    "authority.py": "d344ea32d42b240d990edfb1135df288e47ac6153ca9470cf473fa1e2d80fe9c",
+    "execute.py": "fceace5c22b08a4d3cc1a7b9106c0890e47846a0a79dacb0e0d2c4538559afc3",
+    "kalai-development.py": "40fd24ef7c386b3e98da47a3603c0dc0464f6393b2c2b0577f778187d80af07d",
+    "open-development.ps1": "0e725caaed67eba72983139c24088d718e53162f82603e9f9ed76db4f37f1dbf",
+    "test_development.py": "293f6c305d2d4b6ac2926bfa9a099cfab1eefad9337f38de62c34bb0b4ebb086"
+  },
+  "development_source_sha256": "fbd9b465dac1c18b1950dc25bdf482fe89a06bb7374fc6290afa475a2db5aba4",
+  "policy_sha256": "fe42cb2291886856eaeb8b72c37ec58e044b75ae7d957b55b3664ce57770a12b",
+  "policy": {
+    "model": "openai/gpt-oss-120b",
+    "plan": "Free",
+    "verifier_requests": 12,
+    "verifier_tokens": 53072,
+    "verifier_completion_cap": 1800,
+    "verifier_completion_target": 1440,
+    "integrated_requests": 10,
+    "integrated_tokens": 58850,
+    "primary_caps": {
+      "GAR-01": 2800,
+      "GAR-02": 1600,
+      "GAR-03": 1600,
+      "GAR-04": 1600,
+      "GAR-05": 1600
+    },
+    "semantic_input_ceiling": 4000,
+    "semantic_completion_cap": 1800,
+    "max_requests": 22,
+    "max_reserved_tokens": 111922,
+    "retries": 0,
+    "fallbacks": 0,
+    "extra_probes": 0,
+    "smoke_target": 85,
+    "max_authority_minutes": 120,
+    "continuation": "stop on integrity, semantic ambiguity, incorrect verdict, contract, fingerprint, usage, or admission failure",
+    "truncation": "stop on low or uninspectable truncation; at most one inspectable and integrity-safe default truncation",
+    "integrated_condition": "completed verifier sequence, qualified arm, same fingerprint and renewed ledger and headroom admission"
+  },
+  "fixture_approval_sha256": "1929c4a435e3383d275c2784ab4024d047f3547d34e957145bc72812eab28e03",
+  "fixture_manifest_sha256": "fa2e448085edac9b530872b0567f154f906cc50c7418413256aa9596f614b296",
+  "transport_sha256": "221c71f8ca6c53a9d34f0cf235e64890295cbd8c134197f1cd2346119d4451f6",
+  "integrated_candidate_sha256": "c687d322af315de7845856c6b31d5b5465a5e4ff0cd40d0010edb850b68129c6",
+  "verifier_slots": [
+    {
+      "slot": 1,
+      "case": "GAR-05-original-seeded",
+      "arm": "D",
+      "request_path": "GAR-05-original-seeded/D-request.json",
+      "request_sha256": "7d28a1217e596932fc078a324ea4a833120bad9f62a971da1fd978146bf7e76c",
+      "findings": 6,
+      "reasoning": "low",
+      "reference_presentation": "tuples",
+      "reservation": {
+        "input": 2653,
+        "completion": 1800,
+        "total": 4453,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 2,
+      "case": "GAR-05-original-seeded",
+      "arm": "A",
+      "request_path": "GAR-05-original-seeded/A-request.json",
+      "request_sha256": "52cddd4e2d7895dfb67bb1eef402e607eec62c98b838275736e5d153af4e8f66",
+      "findings": 6,
+      "reasoning": "default",
+      "reference_presentation": "shared",
+      "reservation": {
+        "input": 2517,
+        "completion": 1800,
+        "total": 4317,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 3,
+      "case": "GAR-05-original-seeded",
+      "arm": "B",
+      "request_path": "GAR-05-original-seeded/B-request.json",
+      "request_sha256": "43c1c5e86fb6cd26e6a54ae830b4d26b270c1165e79b2702b2b068caca0fc0e0",
+      "findings": 6,
+      "reasoning": "low",
+      "reference_presentation": "shared",
+      "reservation": {
+        "input": 2517,
+        "completion": 1800,
+        "total": 4317,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 4,
+      "case": "GAR-05-original-seeded",
+      "arm": "C",
+      "request_path": "GAR-05-original-seeded/C-request.json",
+      "request_sha256": "7748877bd060acb359044967bcea77d4c5a1c2e22e75e58e048b51de804a402e",
+      "findings": 6,
+      "reasoning": "default",
+      "reference_presentation": "tuples",
+      "reservation": {
+        "input": 2653,
+        "completion": 1800,
+        "total": 4453,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 5,
+      "case": "GAR-21-original-seeded",
+      "arm": "A",
+      "request_path": "GAR-21-original-seeded/A-request.json",
+      "request_sha256": "f8784a6ccb94421201df9942df029303910c5e70f932a4f4b05d1692e76e84cb",
+      "findings": 6,
+      "reasoning": "default",
+      "reference_presentation": "shared",
+      "reservation": {
+        "input": 2497,
+        "completion": 1800,
+        "total": 4297,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 6,
+      "case": "GAR-21-original-seeded",
+      "arm": "C",
+      "request_path": "GAR-21-original-seeded/C-request.json",
+      "request_sha256": "4fc9fab5ece8553955d1a140790a479ee9fd6e440459a4bba875c030edf58df0",
+      "findings": 6,
+      "reasoning": "default",
+      "reference_presentation": "tuples",
+      "reservation": {
+        "input": 2633,
+        "completion": 1800,
+        "total": 4433,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 7,
+      "case": "GAR-21-original-seeded",
+      "arm": "B",
+      "request_path": "GAR-21-original-seeded/B-request.json",
+      "request_sha256": "72d3ac8a71ef62b60fd35285904931e57bbbcdd033eb27935716d2e5b4994e7f",
+      "findings": 6,
+      "reasoning": "low",
+      "reference_presentation": "shared",
+      "reservation": {
+        "input": 2497,
+        "completion": 1800,
+        "total": 4297,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 8,
+      "case": "GAR-21-original-seeded",
+      "arm": "D",
+      "request_path": "GAR-21-original-seeded/D-request.json",
+      "request_sha256": "2254954ae406ec58f9cba3c99e0334941913c3199480bd48ba1564f627914bb5",
+      "findings": 6,
+      "reasoning": "low",
+      "reference_presentation": "tuples",
+      "reservation": {
+        "input": 2633,
+        "completion": 1800,
+        "total": 4433,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 9,
+      "case": "GAR-03-original",
+      "arm": "B",
+      "request_path": "GAR-03-original/B-request.json",
+      "request_sha256": "e3116034cabe174388923b2fc0b71656df3a4641b469ddfc3a7c73d3b4c76375",
+      "findings": 7,
+      "reasoning": "low",
+      "reference_presentation": "shared",
+      "reservation": {
+        "input": 2640,
+        "completion": 1800,
+        "total": 4440,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 10,
+      "case": "GAR-03-original",
+      "arm": "C",
+      "request_path": "GAR-03-original/C-request.json",
+      "request_sha256": "16aa64b4f0ad3e4ecd6a74c1a4afef3e2aa04fab291c69c10bc84248c9326a79",
+      "findings": 7,
+      "reasoning": "default",
+      "reference_presentation": "tuples",
+      "reservation": {
+        "input": 2796,
+        "completion": 1800,
+        "total": 4596,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 11,
+      "case": "GAR-03-original",
+      "arm": "D",
+      "request_path": "GAR-03-original/D-request.json",
+      "request_sha256": "f5d321a02a51c997b42b1da88c0fd5498103921699f03cd262a25da2f295f732",
+      "findings": 7,
+      "reasoning": "low",
+      "reference_presentation": "tuples",
+      "reservation": {
+        "input": 2796,
+        "completion": 1800,
+        "total": 4596,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    },
+    {
+      "slot": 12,
+      "case": "GAR-03-original",
+      "arm": "A",
+      "request_path": "GAR-03-original/A-request.json",
+      "request_sha256": "662833fda6fd40b71275fffff15d4539dea7b157fd67731acc3418a3bcd72797",
+      "findings": 7,
+      "reasoning": "default",
+      "reference_presentation": "shared",
+      "reservation": {
+        "input": 2640,
+        "completion": 1800,
+        "total": 4440,
+        "method": "model_tokenizer_with_framing_allowance",
+        "framing_allowance": 128
+      }
+    }
+  ]
+}

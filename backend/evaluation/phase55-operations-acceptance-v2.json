@@ -1,0 +1,25 @@
+{
+  "version": "phase55-operations-acceptance-v2",
+  "scope": "Synthetic Phase 5.5 operations review publication fixture",
+  "approved_excerpt": "Escalate unresolved discrepancies to the operations manager.",
+  "interpretation": "The approved task assigns a routing responsibility and names the destination role. The employee submission requires the operations review report.",
+  "required_input_keys": ["operations_review_report"],
+  "unverified_owner_claim_state": "ambiguous",
+  "unverified_owner_claim_finding_type": "unresolved",
+  "preserved_controls": {
+    "missing_mandatory_employee_information": "missing_submission_information",
+    "missing_authoritative_knowledge": "missing_authoritative_knowledge",
+    "omitted_optional_information": "no missing-field issue",
+    "unsupported_model_assumption": "ambiguous with unresolved guidance",
+    "ambiguous_requirement": "ambiguous pending authoritative clarification"
+  },
+  "historical_assertion": {
+    "expected_state": "missing_submission_information",
+    "expected_browser_text": ["missing submission information", "Escalation owner for the unresolved discrepancy"],
+    "expected_snapshot_issue_reason_fragment": "Escalation owner",
+    "observed_state": "ambiguous",
+    "run": "final-20261221",
+    "backend_junit_sha256": "db00ff9aa9fd64bd16c934f687051846846bc4442f677e6cc2ff10511bb12e52",
+    "browser_report_sha256": "c7b3fd0f2c03a08a4e8ffa9c07b05413bf47f50b105a5bced97d3b00edab0d0d"
+  }
+}

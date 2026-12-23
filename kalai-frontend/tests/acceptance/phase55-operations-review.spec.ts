@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from '@playwright/test'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const frontendUrl = requiredEnv('PHASE55_FRONTEND_URL')
@@ -54,7 +54,7 @@ async function signIn(page: Page, email: string, password: string) {
   const loginResponse = await loginPromise
   expect(loginResponse.status(), `Login failed for ${email}`).toBe(200)
   await page.goto(`${frontendUrl}/dashboard`, { waitUntil: 'domcontentloaded' })
-  await expect(page.getByRole('heading', { name: 'Foundation ready' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Recent work', exact: true })).toBeVisible()
 }
 
 function observeBrowserErrors(
@@ -133,7 +133,7 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
     checkResults.push('Admin independently authenticated in a new browser context.')
 
     await adminPage.goto(`${frontendUrl}/references`, { waitUntil: 'domcontentloaded' })
-    await expect(adminPage.getByRole('heading', { name: /Reference library/ })).toBeVisible()
+    await expect(adminPage.getByRole('heading', { name: 'Add Markdown reference', exact: true })).toBeVisible()
     await adminPage.getByLabel('Slug', { exact: true }).fill('approved-operation-standard')
     await adminPage.getByLabel('Title', { exact: true }).fill('Approved Operations Record Standard')
     await adminPage.locator('.reference-form select').first().selectOption('all')
@@ -162,7 +162,7 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
     checkResults.push('Admin created and approved the synthetic Markdown reference through the reference UI.')
 
     await adminPage.goto(`${frontendUrl}/onboarding`, { waitUntil: 'domcontentloaded' })
-    await expect(adminPage.getByRole('heading', { name: 'Company onboarding' })).toBeVisible()
+    await expect(adminPage.getByRole('heading', { name: 'Onboarding context', exact: true })).toBeVisible()
     await adminPage.getByRole('button', { name: 'New draft', exact: true }).click()
     await expect(adminPage.getByLabel('Company identity', { exact: true })).toBeVisible()
     await adminPage.getByLabel('Company identity', { exact: true }).fill('Phase 5.5 Operations Acceptance')
@@ -191,6 +191,7 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
       'POST',
     )
     await adminPage.getByRole('button', { name: 'Generate DRAFT proposal', exact: true }).click()
+    await adminPage.getByRole('button', { name: 'Confirm & Run', exact: true }).click()
     const proposalResponse = await proposalPromise
     const proposal = await proposalResponse.json()
     expect(proposal.status).toBe('draft')
@@ -201,21 +202,14 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
     ]))
     checkResults.push('Admin opened the grounded DRAFT and reviewed the required role, responsibility, rubric, task, and knowledge entities.')
 
-    const roleCard = adminPage.locator('.content-panel').filter({
-      has: adminPage.getByText('Operations Reviewer', { exact: true }),
-    })
-    const responsibilityCard = adminPage.locator('.content-panel').filter({
-      has: adminPage.getByText('Reconcile operations records', { exact: true }),
-    })
-    const taskCard = adminPage.locator('.content-panel').filter({
-      has: adminPage.getByText('Operations Review', { exact: true }),
-    })
-    const knowledgeCard = adminPage.locator('.content-panel').filter({
-      has: adminPage.getByText(referenceText, { exact: true }),
-    })
-    const rubricCard = adminPage.locator('.content-panel').filter({
-      has: adminPage.getByText('Accuracy and traceability', { exact: true }),
-    })
+    const proposalCard = (section: string, title: string) => adminPage
+      .getByRole('heading', { name: section, exact: true }).locator('..').locator('.content-panel')
+      .filter({ has: adminPage.getByText(title, { exact: true }) })
+    const roleCard = proposalCard('Proposed roles', 'Operations Reviewer')
+    const responsibilityCard = proposalCard('Proposed responsibilities', 'Reconcile operations records')
+    const taskCard = proposalCard('Proposed tasks', 'Operations Review')
+    const knowledgeCard = proposalCard('Knowledge requirements', referenceText)
+    const rubricCard = proposalCard('Proposed rubric criteria', 'Accuracy and traceability')
 
     const reviewCards = [
       { card: roleCard, type: 'role', id: proposal.entities.roles[0].entity_id },
@@ -251,6 +245,7 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
       30_000,
     )
     await adminPage.getByRole('button', { name: 'Ground proposal knowledge', exact: true }).click()
+    await adminPage.getByRole('button', { name: 'Confirm & Run', exact: true }).click()
     const groundingResponse = await groundPromise
     const grounding = await groundingResponse.json()
     expect(grounding.status).toBe('current')
@@ -351,7 +346,7 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
     checkResults.push('Exactly one synthetic employee registered through the Admin invitation in a separate browser context.')
 
     await adminPage.goto(`${frontendUrl}/users`, { waitUntil: 'domcontentloaded' })
-    await expect(adminPage.getByRole('heading', { name: 'Professional roles' })).toBeVisible()
+    await expect(adminPage.getByRole('heading', { name: 'User professional-role assignments', exact: true })).toBeVisible()
     const employeeRow = adminPage.locator('li').filter({ hasText: employeeEmail })
     await expect(employeeRow).toHaveCount(1)
     await employeeRow.getByRole('checkbox', { name: 'Operations Reviewer', exact: true }).check()
@@ -374,9 +369,12 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
     observeBrowserErrors(employeePage, pageErrors, checkResults, apiRequests)
     await signIn(employeePage, employeeEmail, employeePassword)
     await employeePage.goto(`${frontendUrl}/submit`, { waitUntil: 'domcontentloaded' })
-    await employeePage.getByLabel('Submission title', { exact: true }).fill('Operations review acceptance report')
+    const submissionTitle = employeePage.locator('label').filter({
+      has: employeePage.getByText('Submission title', { exact: true }),
+    }).locator('input')
+    await submissionTitle.fill('Operations review acceptance report')
     const submissionForm = employeePage.locator('form').filter({
-      has: employeePage.getByLabel('Submission title', { exact: true }),
+      has: submissionTitle,
     })
     const taskId = String(publicationMappings['task-operations-review'].target_entity_id)
     const roleId = String(publicationMappings['role-operations-reviewer'].target_entity_id)
@@ -408,10 +406,12 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
     const evaluationId = Number(evaluationFromApi.id)
     await expect(employeePage).toHaveURL(new RegExp(`/submissions/${submissionId}$`))
     await expect(employeePage.getByRole('heading', { name: /AI review · Operations Reviewer/ })).toBeVisible()
-    await expect(employeePage.getByRole('region', { name: 'Professional responsibility assessment' }))
-      .toContainText('missing submission information')
-    await expect(employeePage.getByRole('region', { name: 'Professional responsibility assessment' }))
-      .toContainText('Escalation owner for the unresolved discrepancy')
+    const contract = JSON.parse(await readFile(new URL(
+      '../../../backend/evaluation/phase55-operations-acceptance-v2.json', import.meta.url,
+    ), 'utf8'))
+    const responsibilityAssessment = employeePage.getByRole('region', { name: 'Professional responsibility assessment' })
+    await expect(responsibilityAssessment).toContainText(contract.unverified_owner_claim_state)
+    await expect(responsibilityAssessment).toContainText(contract.unverified_owner_claim_finding_type)
 
     const snapshotResponse = await employeePage.request.get(`${apiUrl}/__acceptance__/snapshot`, {
       headers: { 'X-Phase55-Test-Token': auditToken },
@@ -433,7 +433,11 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
     expect(persisted.submission.task_inputs).toEqual({ operations_review_report: reportText })
     expect(persisted.evaluation.id).toBe(evaluationId)
     expect(persisted.evaluation.task_input_snapshot).toEqual({ operations_review_report: reportText })
-    expect(persisted.evaluation.sufficiency_snapshot.state).toBe('missing_submission_information')
+    expect(referenceText).toContain(contract.approved_excerpt)
+    expect(persisted.task.input_schema.filter(
+      (field: { required: boolean }) => field.required,
+    ).map((field: { key: string }) => field.key)).toEqual(contract.required_input_keys)
+    expect(persisted.evaluation.sufficiency_snapshot.state).toBe(contract.unverified_owner_claim_state)
 
     const needsById = new Map(
       persisted.evaluation.evaluation_context_snapshot.evidence_needs.map(
@@ -450,15 +454,22 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
       submission_information_provided: boolean
       coverage_status: string
     }) => item.submission_information_provided && item.coverage_status !== 'missing_submission_information')).toBe(true)
-    expect(persisted.evaluation.result.sufficiency.state).toBe('missing_submission_information')
+    expect(persisted.evaluation.result.sufficiency.state).toBe(contract.unverified_owner_claim_state)
     expect(persisted.evaluation.result.sufficiency.issues.some(
-      (issue: { reason: string }) => issue.reason.includes('Escalation owner'),
+      (issue: { state: string, responsibility_ids: string[] }) =>
+        issue.state === contract.unverified_owner_claim_state && issue.responsibility_ids.length > 0,
     )).toBe(true)
+    const unresolvedResponsibility = persisted.evaluation.result.guidance.find(
+      (item: { semantic_support_state: string, responsibility_ids: string[] }) =>
+        item.responsibility_ids.length > 0 && item.semantic_support_state === 'not_verified',
+    )
+    expect(unresolvedResponsibility).toBeTruthy()
+    expect(unresolvedResponsibility.finding_type).toBe(contract.unverified_owner_claim_finding_type)
     const inconclusiveGuidance = persisted.evaluation.result.guidance.find(
       (item: { semantic_support_state: string }) => item.semantic_support_state === 'inconclusive',
     )
     expect(inconclusiveGuidance).toBeTruthy()
-    expect(inconclusiveGuidance.finding_type).toBe('unresolved')
+    expect(inconclusiveGuidance.finding_type).toBe(contract.unverified_owner_claim_finding_type)
     expect(persisted.references).toEqual(expect.arrayContaining([
       expect.objectContaining({ reference_id: reference.id, version: 1 }),
     ]))
@@ -469,12 +480,12 @@ test('post-fix Operations Review browser publication and evaluation', async ({ b
     expect(actualProviderInput.submission_text).toBe(reportText)
     expect(actualProviderInput.context).toEqual(expect.any(Array))
     expect(JSON.stringify(actualProviderInput.context)).toContain('operations_review_report')
-    checkResults.push('Browser, API, provider input, and immutable database evaluation snapshots agree; two task requirements are present while the genuine escalation gap remains.')
+    checkResults.push('Browser, API, provider input, and database snapshots agree. The required report is present and the model’s separate owner claim remains unresolved.')
 
     await employeePage.reload({ waitUntil: 'domcontentloaded' })
     await expect(employeePage.getByRole('heading', { name: /AI review · Operations Reviewer/ })).toBeVisible()
-    await expect(employeePage.getByRole('region', { name: 'Professional responsibility assessment' }))
-      .toContainText('Escalation owner for the unresolved discrepancy')
+    await expect(responsibilityAssessment).toContainText(contract.unverified_owner_claim_state)
+    await expect(responsibilityAssessment).toContainText(contract.unverified_owner_claim_finding_type)
     await employeePage.goto(`${frontendUrl}/history`, { waitUntil: 'domcontentloaded' })
     await expect(employeePage.getByRole('link', { name: 'Operations review acceptance report' })).toBeVisible()
     await employeePage.reload({ waitUntil: 'domcontentloaded' })

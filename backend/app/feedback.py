@@ -7,11 +7,11 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import update
+from sqlalchemy import and_, select, update
 from sqlalchemy.orm import Session, load_only
 
 from app.audit import create_audit_log
-from app.department_authorization import authorize_reference_document
+from app.department_authorization import authorize_reference_document, load_reference_permissions
 from app.learning_models import FeedbackEvent, LearningPolicy
 from app.models import (
     Department, DepartmentMembership, EvaluationEvent, EvaluationManagerReview, Membership, Product,
@@ -326,47 +326,28 @@ def preload_source_contexts(
         db, tenant_id, WORK, list(employees),
         utc_now() - timedelta(days=min(days, settings.get("retention_days") or 0)),
     )
-    sources = {row.id: row for row in query.filter(Submission.id.in_(sub_ids)).all()}
-    task_keys = {
-        (row.task_definition_id, row.task_version_id, row.performing_role_id)
-        for row in sources.values()
-        if row.task_allowed and row.role_allowed and row.task_definition_id and row.task_version_id and row.performing_role_id
-    }
-    tasks_by_key: dict[tuple[str, int, str], tuple[str, list | None]] = {}
-    if task_keys:
-        task_ids = {k[0] for k in task_keys}
-        ver_ids = {k[1] for k in task_keys}
-        role_ids = {k[2] for k in task_keys}
-        for row in db.query(
-            TaskDefinition.id.label("task_id"),
-            TaskDefinition.key.label("task_key"),
-            TaskDefinitionVersion.id.label("version_id"),
-            TaskDefinitionVersion.input_schema_json,
-            TaskVersionRole.professional_role_id.label("role_id"),
-        ).join(
-            TaskDefinitionVersion, TaskDefinitionVersion.task_definition_id == TaskDefinition.id,
-        ).join(
-            TaskVersionRole, TaskVersionRole.task_version_id == TaskDefinitionVersion.id,
-        ).filter(
-            TaskDefinition.id.in_(task_ids), TaskDefinition.tenant_id == tenant_id,
-            TaskDefinition.is_active.is_(True), TaskDefinitionVersion.id.in_(ver_ids),
+    work = query.add_columns(
+        Submission.user_id, Submission.task_inputs_json, Submission.metadata_json,
+    ).filter(Submission.id.in_(sub_ids)).subquery()
+    statement = select(work, TaskDefinition.key.label("task_key"), TaskDefinitionVersion.input_schema_json).join_from(
+        work, TaskDefinition, and_(
+            TaskDefinition.id == work.c.task_definition_id,
+            TaskDefinition.tenant_id == tenant_id, TaskDefinition.is_active.is_(True),
+        ),
+    ).join_from(
+        TaskDefinition, TaskDefinitionVersion, and_(
+            TaskDefinitionVersion.id == work.c.task_version_id,
+            TaskDefinitionVersion.task_definition_id == TaskDefinition.id,
             TaskDefinitionVersion.is_current.is_(True), TaskDefinitionVersion.is_published.is_(True),
-            TaskVersionRole.professional_role_id.in_(role_ids),
-        ).all():
-            tasks_by_key[(row.task_id, row.version_id, row.role_id)] = (row.task_key, row.input_schema_json)
-    valid_sub_ids = {
-        row.id for row in sources.values()
-        if (row.task_definition_id, row.task_version_id, row.performing_role_id) in tasks_by_key
-    }
-    sub_details = {}
-    if valid_sub_ids:
-        sub_details = {
-            row.id: row
-            for row in db.query(
-                Submission.id, Submission.user_id, Submission.task_inputs_json, Submission.metadata_json,
-            ).filter(Submission.tenant_id == tenant_id, Submission.id.in_(valid_sub_ids)).all()
-        }
-        preload_users(db, tenant_id, {row.user_id for row in sub_details.values()})
+        ),
+    ).join_from(
+        TaskDefinitionVersion, TaskVersionRole, and_(
+            TaskVersionRole.task_version_id == TaskDefinitionVersion.id,
+            TaskVersionRole.professional_role_id == work.c.performing_role_id,
+        ),
+    )
+    sources = {row.id: row for row in db.execute(statement)}
+    preload_users(db, tenant_id, {row.user_id for row in sources.values()})
     raw_products: set[int] = set()
     extracted: dict[int, tuple[int, object, object, str, dict]] = {}
     for sub_id, rev_id in missing:
@@ -375,26 +356,20 @@ def preload_source_contexts(
         if source is None or source.revision_id != rev_id or not source.task_allowed or not source.role_allowed:
             cache[cache_key] = None
             continue
-        task_info = tasks_by_key.get((source.task_definition_id, source.task_version_id, source.performing_role_id))
-        detail = sub_details.get(sub_id)
-        if task_info is None or detail is None:
-            cache[cache_key] = None
-            continue
-        task_key, input_schema = task_info
-        owner = member(db, tenant_id, detail.user_id)
+        owner = member(db, tenant_id, source.user_id)
         if owner is None or source.performing_role_id not in (owner.subroles or []):
             cache[cache_key] = None
             continue
-        owner_departments = departments(db, tenant_id, detail.user_id)
+        owner_departments = departments(db, tenant_id, source.user_id)
         if len(owner_departments) > 1:
             cache[cache_key] = None
             continue
         fields = {
-            item["type"]: item["key"] for item in input_schema or []
+            item["type"]: item["key"] for item in source.input_schema_json or []
             if isinstance(item, dict) and item.get("type") in {"brand", "product"} and isinstance(item.get("key"), str)
         }
-        inputs_json = detail.task_inputs_json or {}
-        meta_json = detail.metadata_json or {}
+        inputs_json = source.task_inputs_json or {}
+        meta_json = source.metadata_json or {}
         brand_val = inputs_json.get(fields["brand"]) if "brand" in fields else meta_json.get("brand")
         prod_val = inputs_json.get(fields["product"]) if "product" in fields else meta_json.get("product_id")
         if isinstance(prod_val, str) and prod_val.isascii() and prod_val.isdecimal() and len(prod_val) <= 10:
@@ -406,7 +381,7 @@ def preload_source_contexts(
             "role_id": source.performing_role_id, "modality": source.modality,
             "department_id": owner_departments[0] if owner_departments else None, "brand": None, "product_id": None,
         }
-        extracted[sub_id] = (detail.user_id, brand_val, prod_val, task_key, scope)
+        extracted[sub_id] = (source.user_id, brand_val, prod_val, source.task_key, scope)
     missing_prod_cache = {pid for pid in raw_products if ("product_brand", tenant_id, pid) not in cache}
     if missing_prod_cache:
         prod_rows = {
@@ -468,6 +443,16 @@ def bind_product(db, tenant_id, scope, brand, product):
     return True
 
 
+def preload_reference_access(db: Session, tenant_id: int, user_ids: set[int], reference_ids: set[int]) -> None:
+    snapshots = load_reference_permissions(
+        db, tenant_id, [user for uid in user_ids if (user := cached_user(db, uid)) is not None],
+        frozenset(reference_ids),
+    )
+    cache = session_cache(db)
+    for uid, snapshot in snapshots.items():
+        cache[("reference_permissions", tenant_id, uid)] = snapshot
+
+
 def reference_access(db: Session, tenant_id: int, user: User, reference: ReferenceDocument, role: str) -> bool:
     cache = session_cache(db)
     key = (
@@ -477,6 +462,7 @@ def reference_access(db: Session, tenant_id: int, user: User, reference: Referen
     if key not in cache:
         cache[key] = reference.subrole in {"all", role} and authorize_reference_document(
             db, user=user, tenant_id=tenant_id, document=reference, requested_subrole=role, operation="retrieve",
+            snapshot=cache.get(("reference_permissions", tenant_id, user.id)),
         ).allowed
     return cache[key]
 

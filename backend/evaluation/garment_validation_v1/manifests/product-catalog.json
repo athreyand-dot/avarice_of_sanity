@@ -1,0 +1,136 @@
+{
+  "source_designation": "Synthetic validation data.",
+  "products": [
+    {
+      "id": 1,
+      "tenant_id": "kalai-validation-lab",
+      "kind": "ts",
+      "sku": "KAI-TS-001",
+      "name": "Classic Crew Neck T-Shirt",
+      "brand_id": "aster-apparel",
+      "brand": "Aster Apparel",
+      "specifications": {
+        "Category": "T-Shirt",
+        "Colour": "Navy Blue",
+        "Fabric": "100% Cotton",
+        "Fabric weight": "180 GSM",
+        "Neckline": "Crew Neck",
+        "Sleeve type": "Short Sleeve",
+        "Fit": "Regular Fit",
+        "Closure": "None",
+        "Pocket": "None",
+        "Care": "Machine wash at 30°C",
+        "Country of origin": "India"
+      },
+      "superseded_difference": {
+        "field": "Fabric weight",
+        "old_value": "160 GSM"
+      },
+      "catalog_create_payload": {
+        "name": "KAI-TS-001",
+        "brand": "Aster Apparel",
+        "attributes": {
+          "sku": "KAI-TS-001",
+          "display_name": "Classic Crew Neck T-Shirt"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "tenant_id": "kalai-validation-lab",
+      "kind": "lg",
+      "sku": "KAI-LG-002",
+      "name": "High-Rise Active Leggings",
+      "brand_id": "veyra-active",
+      "brand": "Veyra Active",
+      "specifications": {
+        "Category": "Leggings",
+        "Colour": "Black",
+        "Fabric": "80% Nylon, 20% Elastane",
+        "Fabric weight": "240 GSM",
+        "Waistband": "High Rise",
+        "Length": "Full Length",
+        "Fit": "Close Fit",
+        "Pocket": "None",
+        "Closure": "Elastic Waistband",
+        "Care": "Machine wash cold"
+      },
+      "superseded_difference": {
+        "field": "Fabric weight",
+        "old_value": "220 GSM"
+      },
+      "catalog_create_payload": {
+        "name": "KAI-LG-002",
+        "brand": "Veyra Active",
+        "attributes": {
+          "sku": "KAI-LG-002",
+          "display_name": "High-Rise Active Leggings"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "tenant_id": "kalai-validation-lab",
+      "kind": "sh",
+      "sku": "KAI-SH-003",
+      "name": "Everyday Formal Shirt",
+      "brand_id": "aster-apparel",
+      "brand": "Aster Apparel",
+      "specifications": {
+        "Category": "Formal Shirt",
+        "Colour": "Beige",
+        "Fabric": "100% Cotton",
+        "Fabric weight": "140 GSM",
+        "Collar": "Spread Collar",
+        "Sleeve type": "Long Sleeve",
+        "Closure": "Front Buttons",
+        "Pocket": "One Left Chest Pocket",
+        "Fit": "Regular Fit",
+        "Care": "Machine wash at 30°C"
+      },
+      "superseded_difference": {
+        "field": "Fabric weight",
+        "old_value": "150 GSM"
+      },
+      "catalog_create_payload": {
+        "name": "KAI-SH-003",
+        "brand": "Aster Apparel",
+        "attributes": {
+          "sku": "KAI-SH-003",
+          "display_name": "Everyday Formal Shirt"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "tenant_id": "kalai-validation-lab",
+      "kind": "br",
+      "sku": "KAI-BR-004",
+      "name": "Everyday High-Rise Brief",
+      "brand_id": "veyra-active",
+      "brand": "Veyra Active",
+      "specifications": {
+        "Category": "Women's Brief",
+        "Colour": "Maroon",
+        "Fabric": "95% Cotton, 5% Elastane",
+        "Waistband": "High Rise",
+        "Coverage": "Full Coverage",
+        "Closure": "None",
+        "Pocket": "None",
+        "Care": "Machine wash cold"
+      },
+      "superseded_difference": {
+        "field": "Care",
+        "old_value": "Machine wash at 40°C"
+      },
+      "catalog_create_payload": {
+        "name": "KAI-BR-004",
+        "brand": "Veyra Active",
+        "attributes": {
+          "sku": "KAI-BR-004",
+          "display_name": "Everyday High-Rise Brief"
+        }
+      }
+    }
+  ]
+}

@@ -93,9 +93,13 @@ test('employee and administrator complete the governed learning lifecycle in the
     })
     await signIn(employeePage, employee.email, employee.password)
     await employeePage.goto('/submit')
-    await employeePage.getByLabel('Submission title', { exact: true }).fill(`Phase 8 work ${submissions.length + 1}`)
+    await expect(employeePage).toHaveURL(/\/submit$/)
+    const submissionTitle = employeePage.locator('label').filter({
+      has: employeePage.getByText('Submission title', { exact: true }),
+    }).locator('input')
+    await submissionTitle.fill(`Phase 8 work ${submissions.length + 1}`)
     const form = employeePage.locator('form').filter({
-      has: employeePage.getByLabel('Submission title', { exact: true }),
+      has: submissionTitle,
     })
     await form.locator('select').nth(0).selectOption(task.id)
     await form.locator('select').nth(1).selectOption(admin.subroles[0])
@@ -329,6 +333,6 @@ test('unauthorized and foreign-tenant learning access is denied', async ({ page,
 
   await signIn(page, foreignEmail, foreignPassword)
   await page.goto('/learning')
-  await expect(page.getByRole('heading', { name: 'Feedback and learning' })).toBeVisible()
-  await expect(page.getByText('Feedback and learning', { exact: true }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Feedback and learning', exact: true })).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('heading', { name: 'Tenant policy', exact: true })).toBeVisible()
 })

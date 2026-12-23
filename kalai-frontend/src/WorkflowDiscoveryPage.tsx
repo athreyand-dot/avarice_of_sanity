@@ -84,15 +84,14 @@ export function WorkflowNoticePage({ request }: { request: RequestApi }) {
     })
     return () => { active = false }
   }, [request])
-  return <section className="stack-panel">
-    <h1>Workflow discovery notice</h1>
+  return <main className="content-panel">
     {error && <p role="alert">{error}</p>}
     {notice && <>
       <p>{notice.notice}</p>
       <p>{notice.enrolled ? `Your work metadata is enrolled under notice ${notice.notice_version}. Retention is ${notice.retention_days} days from submission creation.` : 'Your work metadata is outside the current discovery enrollment.'}</p>
     </>}
     {!notice && !error && <p>Loading notice…</p>}
-  </section>
+  </main>
 }
 
 export function WorkflowDiscoveryPage({ request }: { request: RequestApi }) {
@@ -146,7 +145,7 @@ export function WorkflowDiscoveryPage({ request }: { request: RequestApi }) {
     }
   }
 
-  if (!policy) return <section><h1>Workflow evidence</h1><p role={error ? 'alert' : 'status'}>{error || 'Loading policy…'}</p></section>
+  if (!policy) return <main className="content-panel"><p role={error ? 'alert' : 'status'}>{error || 'Loading policy…'}</p></main>
   const current = policy
   const clarification = workContext?.verification.clarification
   const contextUrl = contextObservation ? `${path}/context/${encodeURIComponent(contextObservation)}` : undefined
@@ -216,9 +215,7 @@ export function WorkflowDiscoveryPage({ request }: { request: RequestApi }) {
     })
   }
 
-  return <section className="stack-panel">
-    <h1>Workflow evidence</h1>
-    <p>Discovery records authorized source facts. Recurring work patterns are available for administrative review.</p>
+  return <main className="content-panel">
     <form onSubmit={(event) => { event.preventDefault(); savePolicy() }}>
       <fieldset disabled={busy}>
         <legend>Discovery policy · version {current.version}</legend>
@@ -388,5 +385,5 @@ export function WorkflowDiscoveryPage({ request }: { request: RequestApi }) {
       </>}
     </article>}
     {patternNext && <Button disabled={busy} onClick={() => readPatterns(patternNext)}>Next work patterns</Button>}
-  </section>
+  </main>
 }

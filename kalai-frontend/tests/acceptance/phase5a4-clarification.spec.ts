@@ -61,16 +61,23 @@ async function createContextSession(page: Page, intendedUse: string, approvalTex
       if (!response.ok) throw new Error(`Evidence context update failed: ${response.status}`)
     })
   }, { apiUrl, sessionId, intendedUse })
-  await page.getByRole('button', { name: 'Analyze gaps', exact: true }).click()
-  await page.waitForResponse((response) =>
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  const draftSelector = page.locator('select').filter({ has: page.locator(`option[value="${sessionId}"]`) })
+  await draftSelector.selectOption(sessionId)
+  const analysisResponse = page.waitForResponse((response) =>
     response.url().startsWith(apiUrl)
     && /clarification\/analyze$/.test(new URL(response.url()).pathname)
   )
-  await page.getByRole('button', { name: 'Generate clarification round', exact: true }).click()
-  await page.waitForResponse((response) =>
+  await page.getByRole('button', { name: 'Analyze gaps', exact: true }).click()
+  await page.getByRole('button', { name: 'Confirm & Run', exact: true }).click()
+  await analysisResponse
+  const generationResponse = page.waitForResponse((response) =>
     response.url().startsWith(apiUrl)
     && /clarification\/generate$/.test(new URL(response.url()).pathname)
   )
+  await page.getByRole('button', { name: 'Generate clarification round', exact: true }).click()
+  await page.getByRole('button', { name: 'Confirm & Run', exact: true }).click()
+  await generationResponse
   await page.waitForTimeout(500)
   return { sessionId, approvalText }
 }

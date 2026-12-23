@@ -1,0 +1,333 @@
+{
+  "as_of_ist": "2026-12-15",
+  "archive_run_id": "20261210T174516573548+0530",
+  "prepared_run_id": "20261211T152506734676+0530",
+  "baseline": "../storage/validation-preparation-20261210/completion-budget-v1/defect-register.json",
+  "groq_calls": 0,
+  "paid_calls": 0,
+  "formal_smoke_passed": false,
+  "decision": "GO for the exact verifier v2 fixture freeze and offline evaluator v7 milestone. NO-GO for live inference, integrated testing, formal evaluator activation, formal smoke or release. Fixture approval is recorded. Trusted provider identity, fresh eligibility, a bound reviewer and separate live approval remain outstanding. Both executable release pins remain unset.",
+  "verifier_v2_fixture_release_review": {
+    "report": "verifier-v2-fixture-release-readiness.md",
+    "fixture_approval_record": "../storage/validation-preparation-20261210/verifier-ab-v2/fixture-release-review/fixture-approval.json",
+    "fixture_approval_sha256": "1929c4a435e3383d275c2784ab4024d047f3547d34e957145bc72812eab28e03",
+    "fixture_manifest_sha256": "fa2e448085edac9b530872b0567f154f906cc50c7418413256aa9596f614b296",
+    "fixture_status": "approved_frozen_exact_bytes",
+    "conditional_adjudications_verified": true,
+    "ordered_request_hashes_verified": 12,
+    "reservation_tokens": 53072,
+    "local_transport_snapshot_sha256": "221c71f8ca6c53a9d34f0cf235e64890295cbd8c134197f1cd2346119d4451f6",
+    "trusted_provider_system_fingerprint": null,
+    "live_authorization_sha256": null,
+    "live_release_pins_set": false,
+    "live_inference_executed": false,
+    "groq_calls": 0,
+    "mock_regression_tests_passed": 100,
+    "evaluator_v7_accepted_offline": true,
+    "formal_evaluator_activated": false
+  },
+  "verifier_v2_final_review": {
+    "report": "verifier-v2-final-fixture-and-evaluator-readiness.md",
+    "fixture_approval_package": "verifier-v2-fixture-approval-package.md",
+    "fixture_status": "approved_in_subsequent_fixture_release_review",
+    "fixture_version": "verifier-ab-v2-proposal-1",
+    "fixture_manifest_sha256": "fa2e448085edac9b530872b0567f154f906cc50c7418413256aa9596f614b296",
+    "live_adapter_version": "verifier-ab-v2-live-adapter-1",
+    "live_release_pins_set": false,
+    "live_inference_executed": false,
+    "groq_calls": 0,
+    "offline_evaluator_revision": "kalai-review-evaluator-v7",
+    "formal_evaluator_activated": false,
+    "retrospective_rows": 1292,
+    "distinct_saved_executions": 641,
+    "historical_score_changes": 0,
+    "historical_classification_changes": 0,
+    "focused_regression_tests_passed": 309,
+    "phase_5_5_inherited_failure_reproduced": true
+  },
+  "verifier_v2_offline": {
+    "report": "verifier-v2-fixture-adjudication-and-offline-harness.md",
+    "status": "proposed_fixtures_and_mock_only_harness",
+    "fixture_manifest_sha256": "fa2e448085edac9b530872b0567f154f906cc50c7418413256aa9596f614b296",
+    "fixture_approval": "recorded_in_subsequent_fixture_release_review",
+    "live_authorized": false,
+    "findings_adjudicated": 19,
+    "propositions_revised": 14,
+    "proposed_requests": 12,
+    "estimated_input_tokens": 31472,
+    "completion_cap_per_request": 1800,
+    "completion_target_per_request": 1440,
+    "total_proposed_reservation": 53072,
+    "successful_mock_sends": 12,
+    "mock_retries": 0,
+    "groq_calls": 0,
+    "focused_regression_tests_passed": 236,
+    "full_proposition_human_review_required": true,
+    "protected_files_verified": 119,
+    "frozen_v1_artifacts_verified": 38,
+    "pinned_v1_checkpoints_verified": 7
+  },
+  "integrated_correctness": {
+    "report": "integrated-correctness-remediation.md",
+    "protocol": "verifier-capacity-scope-v2.md",
+    "prepared_checkpoint": "../storage/validation-preparation-20261210/integrated-correctness-v1/prepared-version-b-integrated/checkpoint.json",
+    "retrospective": "../storage/validation-preparation-20261210/integrated-correctness-v1/v5-v6-retrospective-final.json",
+    "regression_comparison": "../storage/validation-preparation-20261210/integrated-correctness-v1/regression-comparison.json",
+    "evaluator_under_offline_review": "kalai-review-evaluator-v6",
+    "additional_groq_calls": 0
+  },
+  "verifier_ab_integrity_stop": {
+    "run": "../storage/validation-preparation-20261210/verifier-ab-v1/runs/run-20261214134832",
+    "report": "verifier-ab-integrity-stop-investigation.md",
+    "outcome": "STOPPED",
+    "inference_requests_in_stopped_run": 1,
+    "retries_in_stopped_run": 0,
+    "candidate_requests_in_stopped_run": 0,
+    "additional_groq_calls_for_investigation": 0
+  },
+  "defects": [
+    {
+      "id": "P0.1",
+      "title": "Employee penalized for Kalai's internal citations",
+      "owner": "Primary text prompt and text review delivery",
+      "status": "Not recurring in one live sample (no employee citation penalty). Delivery guard unchanged.",
+      "evidence": "Both archived citation rubric penalties and the prose citation correction were rejected for lack of task authority. An explicit citation task accepted the applicable correction with valid evidence."
+    },
+    {
+      "id": "P0.2",
+      "title": "Semantic endorsement of an inapplicable requirement",
+      "owner": "Text semantic candidate builder and local validation",
+      "status": "6/6 correct verifier judgments in one historical live sample. General full-claim support remains dependent on the verifier. The integrated application contains NC-17 deterministically despite the raw false endorsement.",
+      "evidence": "An exact quote for fabric weight could not authorize a penalty for missing citations. The old brand-tone endorsement still survives replay with only identity evidence."
+    },
+    {
+      "id": "P1-citation-guard-precision",
+      "title": "Citation guard rejected correct findings and missed explicit mandates",
+      "owner": "Text grounding citation patterns",
+      "status": "Fixed offline. Archived replay, corrected fixture and six controls are unchanged.",
+      "evidence": "Before the fix, a supported finding whose verifier said 'no citations are needed', and a factual correction worded 'does not reference the approved specifications', were both delivered as not_assessable. 'Every claim must reference the approved specification', footnote requirements and clauses containing 'may be disputed' were not recognized as mandates. 'Reference' now counts as a citation absence only for sources or references. Citation-specific no-need statements are exempt from absence checks, and broad claims such as 'No unnecessary uncertainty' are still verified. Eight regression tests were added.",
+      "report": "intelligence-quality-remediation.md#citation-guard-precision-follow-up"
+    },
+    {
+      "id": "P0.3-delivery",
+      "title": "Broad factual wording obscures exact field confirmations",
+      "owner": "Criterion coverage and delivered text review",
+      "status": "Mitigated offline for complete configured exact comparisons.",
+      "evidence": "Four field matches were independently checked and published as specific feedback with exact submitted spans. Original evidence was preserved in the private audit."
+    },
+    {
+      "id": "P0.3-scoring",
+      "title": "Aggregate grounding blocks valid per-finding fallback credit",
+      "owner": "Garment factual scoring and v4 fallback",
+      "status": "Corrected in kalai-review-evaluator-v5. Archived v4 scores, responses and checkpoints unchanged.",
+      "evidence": "v4 required aggregate grounding of 100% before crediting a fact. v5 judges each fact on its own met criterion, supported verifier result, exact submitted span and independently valid product-truth citation. In retrospective rescoring, GAR-01 factual accuracy moves from 0/1 to 1/1 (Navy Blue only), and 100% Cotton and Machine wash at 30°C stay unsupported. Of 318 unique archived executions, only that one changed and none changed without explanation. Fifteen offline controls pass, and two in-memory mutations confirm the controls detect the defect.",
+      "report": "factual-scorer-v5-remediation.md"
+    },
+    {
+      "id": "P0.4",
+      "title": "Exact citation validity conflated with semantic support",
+      "owner": "Semantic validation and evaluation diagnostics",
+      "status": "Re-attributed. Low live citation validity was caused by P0-ABS stripping valid citations; 11/11 verifier quotes were exact.",
+      "evidence": "The original five locators were exact and authorized. The original public grounding score measured two retained supporting citations across seven findings. The mixed chunk control rejects the finding even when its first citation is valid."
+    },
+    {
+      "id": "P0-strict-primary",
+      "title": "Intermittent strict primary json_validate_failed",
+      "owner": "Provider primary structured completion",
+      "status": "Open residual provider reliability risk. Replay matched saved failures and successes, then separately qualify the strict primary path with fail-closed and zero-retry evidence.",
+      "evidence": "Historical identical request metadata yielded HTTP 200 and 400. The later completed live run stopped within 2,800 tokens. One successful request cannot establish reliability."
+    },
+    {
+      "id": "P0-evidence-format",
+      "title": "Redundant primary criterion quote wrappers",
+      "owner": "Primary evidence normalization",
+      "status": "Existing recovery retained.",
+      "evidence": "The previous offline validation recovered 16 exact authorized spans. The latest archived live responses contained no formatting-based citation rejection."
+    },
+    {
+      "id": "P1-usefulness",
+      "title": "Over-abstention and knowledge sufficiency",
+      "owner": "Text delivery and sufficiency assembly",
+      "status": "Largely mitigated offline by P0-ABS, P1-STR and P1-FACT.",
+      "evidence": "The residual negative-claim abstentions recorded earlier are resolved in replay. Closure, Pocket and Sleeve type remain unassessed; dash-formatted None is still not proven absence."
+    },
+    {
+      "id": "P1-completion-headroom",
+      "title": "Long verifier response headroom",
+      "owner": "Semantic provider request budget",
+      "status": "Superseded by P0-VERIFIER-CAPACITY.",
+      "evidence": "Live verifier output 1,545 (v4) and 1,745 (v5) of 1,800 for 6 findings; 69-74% is hidden reasoning; locator keys are 40% of the visible JSON. Seven-finding configurations, including formal smoke GAR-03, project to 1,802-2,036 tokens. Compaction options need separate authorization. Escalated 2026-12-14 after the 72.5 live run."
+    },
+    {
+      "id": "P1-phase-5.5",
+      "title": "Phase 5.5 sufficiency assertion",
+      "owner": "Phase 5.5 publication and employee task workflow",
+      "status": "Open and independently reproduced in the final review. Release requires a verified workflow fix or an explicit accepted exception.",
+      "evidence": "The published operations-review task returned ambiguous where the fixture expects missing_submission_information for an absent escalation owner. Separate owner-present, owner-absent and ambiguous-owner controls are proposed.",
+      "report": "verifier-v2-final-fixture-and-evaluator-readiness.md"
+    },
+    {
+      "id": "P1-addendum-a",
+      "title": "Addendum A variant labels, absent claims policy, and GAR-33 guidance limits",
+      "owner": "Dataset adjudication and category-specific delivery",
+      "status": "Open by prior adjudication. Use binding case-local human review for unavailable fact endorsements and the policy-only approved_claims reading. Retain GAR-33's frozen brand and visual abstentions.",
+      "evidence": "The absent and limited label inheritance and GAR-33 visual-guidance limitations require signed raw and delivered review. No formal label was changed.",
+      "report": "version-b-independent-ground-truth-audit.md#addendum-a--project-owner-decisions-on-the-audit-10-december-2026-recorded-as-notes-only"
+    },
+    {
+      "id": "P0-ABS",
+      "title": "Absence check reads negative quality statements as missing product fields",
+      "owner": "text_grounding.absence_verdicts and ground_text_review",
+      "status": "Fixed offline. Partially observed live: the 72.5 run classified quality absences as not_contradicted, but verifier truncation prevented end-to-end confirmation.",
+      "evidence": "Live v5 GAR-01: 4 of 8 criteria withheld although the verifier returned supported with valid locators for 3 of them. Replay of the two saved responses through the fix: 8/8 criteria delivered, grounding 100, sufficiency sufficient, score 100.0 (offline replay, not live). 64 frozen offline configurations unchanged."
+    },
+    {
+      "id": "P0-SUFF",
+      "title": "Complete knowledge classified ambiguous",
+      "owner": "Sufficiency assembly (derived)",
+      "status": "Fixed offline through P0-ABS.",
+      "evidence": "Replay sufficiency ambiguous -> sufficient with knowledge coverage complete."
+    },
+    {
+      "id": "P1-STR",
+      "title": "Correct strengths dropped",
+      "owner": "text_grounding.preserve_verified_strengths",
+      "status": "Fixed offline with conservative proposition-level support.",
+      "evidence": "Replay restores 2 of 3 strengths. The product-name correctness strength stays withheld as partially supported (presence only). Contradicted, negated, partial and duplicate controls stay withheld."
+    },
+    {
+      "id": "P1-FACT",
+      "title": "Configured factual feedback discarded verified model facts",
+      "owner": "criterion_coverage.verified_model_facts and deliver_criterion_coverage",
+      "status": "Fixed offline.",
+      "evidence": "Fabric weight 180 GSM and Neckline Crew Neck delivered with exact spans and 201 v2 chunk 1 provenance. Conflicting, unverified, broad and duplicate controls are not merged. No merge in any knowledge variant."
+    },
+    {
+      "id": "P0-VERIFIER-CAPACITY",
+      "title": "Semantic verifier exhausts its 1,800-token completion budget",
+      "owner": "app.ai_provider._request_semantic_verification (cap 1,800, provider-default reasoning)",
+      "status": "Open for live qualification. Mocked v2 exercises the 1,800 hard cap, 1,440 target and both cutoff branches. Candidate capacity and accuracy remain unmeasured in real inference.",
+      "evidence": "GAR-01 verifier, six findings: v4 used 1,545 completion tokens and v5 used 1,745. The delivery run hit the 1,800 cap with 3/6 results. The byte-identical A/B control also hit 1,800 with 5/6 results, 1,281 provider-reported reasoning tokens and zero headroom. Both incomplete batches failed production's coverage check. See P1-LENGTH-GATE for complete batches marked length.",
+      "report": "verifier-ab-integrity-stop-investigation.md"
+    },
+    {
+      "id": "P0-VERIFIER-SCOPE",
+      "title": "Semantic verifier cited an approved source outside the finding's authorization",
+      "owner": "Semantic verifier reliability and criterion evidence scope",
+      "status": "Open for live qualification. The 19 proposed propositions are adjudicated and the scope-preserving tuple alternative passed offline guards. Approval of the proposed ground truth and a separate live authorization remain pending.",
+      "evidence": "Slot 1 cited the exact catalog listing policy at 301 v1 chunk 3 for criterion:evidence_sufficiency, whose only authorized reference was 201 v2 chunks 1 and 2. The A/B assessor and production locator validator reproduced authorization_failed. Production rejected the exact batch earlier for missing reference_grounding. The production candidate builder reproduced the frozen input. No quote fabrication or validator false positive was found.",
+      "report": "verifier-ab-integrity-stop-investigation.md"
+    },
+    {
+      "id": "P0-FABRIC-VETO",
+      "title": "Wrong fabric endorsed by the primary review is delivered if the verifier also supports it",
+      "owner": "app.criterion_coverage (field comparison) and task evidence configuration",
+      "status": "Fixed offline in deterministic text delivery. The raw model reliability issue remains visible to the evaluator.",
+      "evidence": "NC-17 reproduced before the fix. With the same wrong primary and supporting verifier fixture, the remediated application does not deliver factual_accuracy as met and withholds the false strength. Product-field controls distinguish verified match, mismatch, missing submission, missing approved knowledge and ambiguous or conflicting values.",
+      "report": "integrated-correctness-remediation.md"
+    },
+    {
+      "id": "P0-EVAL-POLARITY",
+      "title": "Evaluator v5 counts correct corrective statements as endorsements",
+      "owner": "scripts/review_eval/scoring_v3._forbidden (used by v5)",
+      "status": "Targeted residual polarity remediation implemented in separate offline evaluator v7. Formal execution remains on v5. A separately approved versioned transition and binding ambiguous-case review remain open.",
+      "evidence": "V7 identifies isolated and mixed NC-17 affirmations as material errors and preserves correct rejections, corrections, quoted values and ambiguous wording. Both mutations were caught. V6 versus v7 rescoring of 1,292 rows and 641 distinct saved executions produced zero historical score or classification changes.",
+      "report": "verifier-v2-final-fixture-and-evaluator-readiness.md"
+    },
+    {
+      "id": "P1-LENGTH-GATE",
+      "title": "Semantic path does not read finish_reason",
+      "owner": "app.ai_provider._request_semantic_verification",
+      "status": "Fixed offline at the shared text and vision semantic response boundary.",
+      "evidence": "NC-24 rejects complete strict JSON marked length and maps it to semantic_verification_contract_error. Tests cover both providers, successful stop responses, usage retention and malformed length responses. Deterministic fallbacks and the 1,800-token cap are unchanged.",
+      "report": "integrated-correctness-remediation.md"
+    },
+    {
+      "id": "P1-ACTION-WITHHELD",
+      "title": "Mistakes and improvements are withheld because they are never verifier candidates",
+      "owner": "app.evaluations._semantic_verification_candidates and text_grounding delivery",
+      "status": "Fixed offline for deterministically established product replacements and scoped environmental claim-removal actions.",
+      "evidence": "PC-02 delivers the verified replacement and PC-03 delivers conditional removal of the exact submitted claim. Unverified or fabricated proposals are withheld. The 64 frozen runtime comparisons retain all wire signatures with no extra verifier candidates.",
+      "report": "integrated-correctness-remediation.md"
+    },
+    {
+      "id": "P1-RUNNER-RETRY",
+      "title": "Runner transport retries transport errors (max_retries=2)",
+      "owner": "evaluation/garment_validation_v1/manifests/runner-config.json, scripts/review_eval/quota.py",
+      "status": "Open for the general runner. Isolated v2 live adapter was prepared and tested only with mocks. Its live pins remain unset, and integrated zero-retry policy still needs separate approval.",
+      "evidence": "NC-08: a verifier transport failure produced two verifier requests at the general runner transport. The stopped A/B shows one guarded attempt, zero retries and one matching ledger row."
+    },
+    {
+      "id": "P1-VERIFIER-AB-REPORTING",
+      "title": "Stopped A/B summary shows candidate passes with zero observations",
+      "owner": "Verifier A/B summary reporting",
+      "status": "Mitigated for v2 mock reporting. Historical v1 summary defect retained.",
+      "evidence": "V1 marked empty candidate counters as passing. V2 marks unsent cells and incomplete pairs unevaluated, separates structural completion from human semantic adjudication, and treats retained default cutoffs as diagnostic failures for completion.",
+      "report": "verifier-ab-integrity-stop-investigation.md"
+    },
+    {
+      "id": "P1-GAR30-RASTER-CUSTODY",
+      "title": "Original historical GAR-30 raster unavailable for matched replay",
+      "owner": "Visual validation archive and evidence custody",
+      "status": "Open visual evidence limitation. Restore exact archived bytes by hash or approve custody exception and independent current-raster validation before release.",
+      "evidence": "The stored GAR-30 outcome remains in retrospective scoring. The original raster hash differs from the current frozen raster, which passed the prior matched offline validation. The missing input blocks a claim of exact historical end-to-end replay.",
+      "report": "verifier-v2-final-fixture-and-evaluator-readiness.md"
+    }
+  ],
+  "regression": {
+    "baseline": {
+      "passed": 660,
+      "failed": 1,
+      "skipped": 3
+    },
+    "prior_remediation_sequential": {
+      "passed": 667,
+      "failed": 1,
+      "skipped": 3,
+      "evidence": "../storage/validation-preparation-20261210/intelligence-quality-v1/full-sequential-prefix.xml"
+    },
+    "citation_guard_fix_sequential": {
+      "passed": 675,
+      "failed": 1,
+      "skipped": 3,
+      "evidence": "../storage/validation-preparation-20261210/intelligence-quality-v1/full-sequential-guardfix.xml"
+    },
+    "only_failure": "tests.test_phase55::test_successful_publication_creates_active_records_and_employee_task_submission (retained P1-phase-5.5)",
+    "existing_status_changes": 0,
+    "note": "The earlier full-shard XML files report 19 failures. None reproduced in a single sequential run, so they are attributed to the sharded execution environment.",
+    "evaluator_v5_sequential": {
+      "passed": 691,
+      "failed": 1,
+      "skipped": 3,
+      "evidence": "../storage/validation-preparation-20261210/factual-scorer-v5/full-sequential-v5.xml",
+      "note": "675 earlier tests unchanged; 16 new v5 controls pass."
+    },
+    "delivery_remediation_sequential": {
+      "passed": 739,
+      "failed": 1,
+      "skipped": 3,
+      "evidence": "../storage/validation-preparation-20261210/delivery-remediation-v1/full-sequential-delivery.xml",
+      "note": "695 earlier tests unchanged in status; 48 new delivery controls pass; one existing test intentionally updated (test_only_citation_no_need_statements_skip_absence_checks) because it asserted the defect."
+    },
+    "integrated_correctness_sequential": {
+      "passed": 828,
+      "failed": 1,
+      "skipped": 3,
+      "verifier_ab_harness_passed_in_sequential_run": 49,
+      "application_and_evaluator_passed_in_sequential_run": 779,
+      "current_snapshot_focused_passed": 125,
+      "baseline_status_changes": 0,
+      "evidence": "../storage/validation-preparation-20261210/integrated-correctness-v1/full-regression-final.xml",
+      "note": "The Phase 5.5 sufficiency assertion is the only failure. The focused run includes five additional controls added after full-suite collection."
+    }
+  },
+  "evaluator_version": "kalai-review-evaluator-v5",
+  "live_run_id": "20261211T152506734676+0530 (run-version-b-delivery-20261211201034, 72.5 FAIL: semantic verifier finish_reason=length). Previous: run-version-b-v5-20261211144000862, 78.1666 PARTIAL PASS",
+  "prepared_checkpoint_sha256": "a796f68845d663be76b0b3724237f4e922eb4b3d38bf0ca3ffd5c592126d6e41",
+  "offline_phase": {
+    "report": "reports/verifier-capacity-offline-phase.md",
+    "artifacts": "storage/validation-preparation-20261210/verifier-capacity-v1/",
+    "negative_controls": "27 PASS, 2 GAP CONFIRMED (NC-17, NC-24), 0 FAIL",
+    "groq_calls": 0
+  }
+}

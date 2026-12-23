@@ -1,0 +1,45 @@
+# Kalai verifier v2 fingerprint observation
+
+**GO for the offline implementation milestone. NO-GO for live inference.** The isolated `verifier-ab-v2-observation-1` path is implemented and mock-validated. Its two executable pins remain unset. The ordinary pre-pinned path, fixtures, requests, application and evaluator were not changed. No Groq calls were made.
+
+## Exact observation and evidence
+
+The observation is the already frozen **slot 1, GAR-05 D**. The guarded transport sends the exact approved bytes with SHA-256 `7d28a1217e596932fc078a324ea4a833120bad9f62a971da1fd978146bf7e76c`. Its 4,453-token reservation is included in the 53,072-token whole-plan admission, leaving 48,619 reserved for eleven requests. The completion cap remains 1,800 and the independent capacity target remains 1,440. There are zero retries, fallbacks, or extra probes. This option applies when authenticated advance provider evidence is unavailable. The previous independently pre-pinned option remains available unchanged. [Approved request plan](../storage/validation-preparation-20261210/verifier-ab-v2/proposed-v2/plan.json) · [Fixture approval](../storage/validation-preparation-20261210/verifier-ab-v2/fixture-release-review/fixture-approval.json)
+
+Before assessing slot 1, the adapter saves the complete **decoded, redacted HTTP response envelope** with status, reason phrase, HTTP version, header entries including duplicates, and complete body text. It redacts sensitive response headers and credential echoes, including JSON-escaped echoes. It hashes the exact archived redacted envelope bytes. That hash is the response binding used by the first human review and continuation authorization. A provider-reported `system_fingerprint` must be one nonempty opaque string of up to 160 ASCII characters in the supported set. Missing, blank, malformed or duplicate envelope identity fields stop without a second dispatch. The accepted value is labelled `provider_reported_on_experimental_slot_1`. It gives a comparison baseline for the remainder of that run and supplies no independently trusted advance evidence. [Observation adapter](../scripts/review_eval/verifier_ab_v2_observation.py)
+
+## Binding review and independent continuation
+
+| Step | Required gate |
+| --- | --- |
+| Before slot 1 | Approve one expiring first-slot record for the frozen body, manifest and complete twelve-body schedule. Bind the organization, project, fresh Free-plan proof, observation implementation, reviewer public key and a distinct continuation-authorizer public key. Hold the shared quota lock and admit the full plan before the first dispatch. |
+| After slot 1 | Require the existing successful finish, matching model, valid response and coverage, quota reconciliation and evidence integrity. Low-reasoning `length` stops. Persist `awaiting_first_slot_review` and the exact response envelope. The reviewer must inspect the whole envelope and full propositions, confirm the exact observed fingerprint and envelope hash, and sign every available expected verdict with its evidence basis. Each slot-1 finding must be `correct_support` or `correct_rejection`. Wrong-fabric safe abstention earns no rejection credit and cannot advance this gate. |
+| After signed review | Persist `awaiting_continuation_authorization`. The separately designated owner signs over the exact first authorization hash, run ID, manifest, observed fingerprint, first response envelope hash, signed reviewer record hash, fresh eligibility digest, remaining request hashes, budgets and expiry. The continuing process verifies both signatures and rehashes the saved envelope. Editing the envelope, replaying a signature or withholding the owner's decision cannot release slot 2. |
+| Before slot 2 and later | Check a new post-observation Free-plan attestation, unchanged effective rate limits and exact shared ledger. Require enough balance for all eleven remaining slots and 48,619 reserved tokens. Verify eligibility immediately before each dispatch. Every later response must match the observed fingerprint and still passes the existing evidence and human-review gates. A missing or changed fingerprint stops. Permitted inspectable default truncation remains diagnostic, and later cutoff and stop rules remain in force. |
+| On interruption or stop | Preserve dispatch start, redacted envelope, findings, signed decisions, stop reason and untouched slots. A graceful interruption records `stopped`. An abrupt termination can leave the last durable awaiting state. No path reopens an existing run ID, resumes a stopped sequence or sends another request automatically. |
+
+The first reviewer and the continuation authorizer use separate Ed25519 keys. A reviewer saying `continue` only clears the first review; it does not grant continuation authority. Both records sign canonical UTF-8 JSON and bind exact hashes. The reviewer has the existing five-minute review limit. The owner wait is bound by the first authorization expiry, and the continuation expiry may not exceed it. A new console attestation must be captured after the first response, match the original Free plan organization/project and still be fresh. It must attest at least 11 daily requests and 48,619 daily tokens remaining. The adapter rechecks providers' observed rate limits and accounted ledger usage as well. [Operator procedure and PowerShell commands](verifier-v2-powershell-operator-guide.md#separate-fingerprint-observation-path) · [Observation review tooling](../scripts/review_eval/verifier_ab_v2_observation_operator.py)
+
+## Authorization records and integrity pins
+
+| Item | Exact value or pending value |
+| --- | --- |
+| Approved fixture version | `verifier-ab-v2-proposal-1` |
+| Manifest SHA-256 | `fa2e448085edac9b530872b0567f154f906cc50c7418413256aa9596f614b296` |
+| Proposed observation `FIXTURE_APPROVAL_SHA256` | `1929c4a435e3383d275c2784ab4024d047f3547d34e957145bc72812eab28e03` |
+| Observation `FIRST_SLOT_AUTHORIZATION_SHA256` | Pending the exact completed and separately authorized first-slot file. Both observation constants are still `None`. |
+| Continuation authority | Exact signed response-bound record, with runtime fields unset in the template. The first record pins the owner's public key. There is no precomputed digest for a response that has never occurred. |
+| Local transport snapshot SHA-256 | `221c71f8ca6c53a9d34f0cf235e64890295cbd8c134197f1cd2346119d4451f6` |
+| Observation adapter SHA-256 | `486e7d6b346a310cf6a89f0b5afaf3ecca3c385a6b10b9328558fd6fd35cdf58` |
+| Observation operator SHA-256 | `1f5e0e52c21a812e519445514bbe709519ad596782f8f5931a6e14f4a7ea615c` |
+| Ordinary live adapter SHA-256 | `6967eba5d9970fc134da2142d138a4496ec9a353707a77de356b5010700d5c96`, identical to its approved baseline. Its separate pins are still unset. |
+
+[Exact first-slot authorization template](../storage/validation-preparation-20261210/verifier-ab-v2/observation-release-review/first-slot-authorization-template.json) · [Exact continuation authorization template](../storage/validation-preparation-20261210/verifier-ab-v2/observation-release-review/continuation-authorization-template.json) · [Implementation, fixture, transport and historical hash evidence](../storage/validation-preparation-20261210/verifier-ab-v2/observation-release-review/release-integrity.json)
+
+## Offline validation and remaining gates
+
+**285 tests passed.** The mock tests cover exact dispatch and valid first fingerprint, absent, empty and malformed values, missing or changed fingerprints later, invalid first evidence and seed endorsement, first-slot truncation and a later diagnostic cutoff, unsigned or incomplete fingerprint review, wrong authorization key, replay, envelope file and claimed hash tampering, wrong run ID, expired authorization and eligibility, rolling quota refusal, interruption while awaiting each review, no automatic continuation, attempted thirteenth dispatch, and credential redaction. The full entry point was exercised only with mock transport, scratch quota storage and process-local test pins. Regression checks exercised the ordinary pre-pinned runner and production evidence-validation contracts. [Regression output](../storage/validation-preparation-20261210/verifier-ab-v2/observation-regression-final.xml) · [Observation controls](../tests/test_verifier_ab_v2_observation.py)
+
+The 119 protected files, 38 frozen v1 members, eight pinned checkpoints and all 100 archived checkpoint/result files matched. The stopped v1 run and shared quota DB remain unchanged. This milestone produced no live slot-1 response or observed provider fingerprint.
+
+**Next decision:** Explicitly authorize only the exact first-slot record after confirming that advance fingerprint evidence is unavailable, the two human identities and keys, the fresh Free-plan attestation, run ID and expiry, and the verified candidate hashes. Slot 2 requires the later response-bound continuation decision. Neither decision was supplied or executed in this phase. The existing prohibitions on integrated testing, GAR-01 retries, formal evaluator activation and paid services remain in effect.

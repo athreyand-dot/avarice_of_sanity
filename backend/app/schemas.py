@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints, field_validator, model_validator
 
 
 class TokenData(BaseModel):
@@ -283,6 +283,20 @@ class OnboardingDocumentAssociation(BaseModel):
 class KnowledgeGroundRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     context_version: int | None = Field(default=None, gt=0)
+
+
+class OnboardingAiCostPreviewRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    operation: Literal[
+        "clarification_analyze",
+        "clarification_generate",
+        "org_inferences",
+        "org_relationships",
+        "proposal_generate",
+        "proposal_ground",
+    ]
+    context_version: int | None = Field(default=None, gt=0)
+    proposal_id: str | None = Field(default=None, min_length=1, max_length=36)
 
 
 class ProposalEntityReviewRequest(BaseModel):
@@ -667,10 +681,39 @@ class MekanicReviewRequest(StrictInput):
     subrole: str = Field(min_length=1, max_length=40)
 
 
+class CriterionEvidenceRequirement(StrictInput):
+    source: Literal["reference_field", "reference_section", "artifact", "visual", "qualitative", "hidden"]
+    label: str = Field(min_length=1, max_length=100, pattern=r"^[^\r\n]+$")
+    category: str | None = Field(default=None, min_length=1, max_length=40)
+    submission_label: str | None = Field(default=None, min_length=1, max_length=100, pattern=r"^[^\r\n]+$")
+    submission_format: Literal["heading"] | None = None
+    section: str | None = Field(default=None, min_length=1, max_length=100, pattern=r"^[^\r\n]+$")
+    comparison: Literal["exact"] | None = None
+
+    @model_validator(mode="after")
+    def validate_source(self) -> "CriterionEvidenceRequirement":
+        if self.source.startswith("reference_") != bool(self.category):
+            raise ValueError("A reference requirement needs a reference category.")
+        if self.submission_label and self.source not in {"reference_field", "artifact"}:
+            raise ValueError("A submitted field applies only to a reference field or artifact requirement.")
+        if self.section and self.source != "reference_field":
+            raise ValueError("Only reference fields may specify a containing section.")
+        if self.comparison and (self.source != "reference_field" or not self.submission_label):
+            raise ValueError("An exact comparison needs a reference field and submitted field.")
+        if self.submission_format and (self.source != "artifact" or self.submission_label):
+            raise ValueError("A submitted heading is an artifact requirement.")
+        return self
+
+
+def criterion_evidence_anchors(requirements: list[CriterionEvidenceRequirement]) -> dict:
+    return {"evidence_requirements": [item.model_dump(exclude_none=True) for item in requirements]} if requirements else {}
+
+
 class RubricCriterionInput(StrictInput):
     key: str = Field(min_length=2, max_length=64, pattern=r"^[a-z0-9][a-z0-9_-]+$")
     name: str = Field(min_length=1, max_length=100)
     guidance: str = Field(min_length=1, max_length=500)
+    evidence_requirements: list[CriterionEvidenceRequirement] = Field(default_factory=list, max_length=24)
 
 
 class RubricVersionCreate(StrictInput):
@@ -684,6 +727,7 @@ class RubricCriterionResponse(BaseModel):
     key: str
     name: str
     guidance: str
+    evidence_requirements: list[CriterionEvidenceRequirement] = Field(default_factory=list, max_length=24)
 
 
 class RubricVersionResponse(BaseModel):
@@ -1119,7 +1163,7 @@ class EvaluationCriterionFeedback(StrictInput):
     criterion_key: str = Field(min_length=2, max_length=64)
     assessment: Literal["met", "partial", "needs_work", "not_assessable"]
     feedback: str = Field(min_length=1, max_length=500)
-    evidence: list[str] = Field(max_length=12)
+    evidence: list[Annotated[str, StringConstraints(strip_whitespace=False)]] = Field(max_length=12)
 
 
 class RetrievedReferenceMetadata(BaseModel):
@@ -1130,10 +1174,20 @@ class RetrievedReferenceMetadata(BaseModel):
     search_type: Literal["vector", "keyword"]
 
 
+def _validate_review_improvements(mistakes: list, improvements: list, criteria: list, responsibilities: list) -> None:
+    if improvements:
+        return
+    if mistakes or any(item.assessment in {"partial", "needs_work"} for item in criteria):
+        raise ValueError("Reviews with deficiencies require at least one corrective improvement")
+    if any(item.state in {"partially_satisfied", "not_satisfied"}
+           and not any(action.strip() for action in item.actionable_guidance) for item in responsibilities):
+        raise ValueError("Responsibility deficiencies require corrective guidance")
+
+
 class EvaluationDraft(StrictInput):
     strengths: list[str] = Field(min_length=1, max_length=5)
     mistakes: list[str] = Field(max_length=5)
-    improvements: list[str] = Field(min_length=1, max_length=5)
+    improvements: list[Annotated[str, Field(min_length=1)]] = Field(max_length=5)
     criteria: list[EvaluationCriterionFeedback] = Field(min_length=1, max_length=12)
     reference_ids: list[int] = Field(max_length=10)
     retrieved_references: list[RetrievedReferenceMetadata] = Field(default_factory=list, max_length=20)
@@ -1145,6 +1199,11 @@ class EvaluationDraft(StrictInput):
     context_contract_version: str | None = None
     sufficiency: dict[str, Any] = Field(default_factory=dict)
     instrumentation: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def require_actions_for_deficiencies(self) -> "EvaluationDraft":
+        _validate_review_improvements(self.mistakes, self.improvements, self.criteria, self.responsibility_assessments)
+        return self
 
 
 class VisualEvidence(StrictInput):
@@ -1164,9 +1223,36 @@ class VisualEvidence(StrictInput):
     detail: str = Field(min_length=1, max_length=240)
 
 
+class DeliveredEvaluationDraft(EvaluationDraft):
+    """The application may withhold unsafe provider findings."""
+
+    strengths: list[str] = Field(max_length=5)
+    visual_grounding_containment: bool = Field(default=False, exclude=True)
+    text_grounding_containment: bool = Field(default=False, exclude=True)
+
+    @model_validator(mode="after")
+    def require_actions_for_deficiencies(self) -> "DeliveredEvaluationDraft":
+        if not (self.visual_grounding_containment or self.text_grounding_containment):
+            if not self.strengths:
+                raise ValueError("Reviews require a strength")
+            super().require_actions_for_deficiencies()
+        return self
+
+
+class DeliveredVisualEvidence(VisualEvidence):
+    validation_status: Literal["supported", "indeterminate", "qualitative"] | None = None
+
+
+class ImageClaimEvidence(VisualEvidence):
+    # Decode optional extensions independently so one malformed claim can be
+    # withheld without rejecting otherwise valid observations in the response.
+    claims: Any = None
+
+
 class ImageFeedback(StrictInput):
     text: str = Field(min_length=1, max_length=500)
     evidence_ids: list[str] = Field(min_length=1, max_length=12)
+    claim_ids: Any = None
 
 
 class ImageCriterionFeedback(StrictInput):
@@ -1174,16 +1260,22 @@ class ImageCriterionFeedback(StrictInput):
     assessment: Literal["met", "partial", "needs_work", "not_assessable"]
     feedback: str = Field(min_length=1, max_length=500)
     evidence_ids: list[str] = Field(max_length=12)
+    claim_ids: Any = None
 
 
 class ImageEvaluationDraft(StrictInput):
-    visible_details: list[VisualEvidence] = Field(min_length=1, max_length=12)
+    visible_details: list[ImageClaimEvidence] = Field(min_length=1, max_length=12)
     strengths: list[ImageFeedback] = Field(min_length=1, max_length=5)
     mistakes: list[ImageFeedback] = Field(max_length=5)
-    improvements: list[ImageFeedback] = Field(min_length=1, max_length=5)
+    improvements: list[ImageFeedback] = Field(max_length=5)
     criteria: list[ImageCriterionFeedback] = Field(min_length=1, max_length=12)
     reference_ids: list[int] = Field(default_factory=list, max_length=10)
     responsibility_assessments: list[ResponsibilityAssessment] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def require_actions_for_deficiencies(self) -> "ImageEvaluationDraft":
+        _validate_review_improvements(self.mistakes, self.improvements, self.criteria, self.responsibility_assessments)
+        return self
 
 
 class RevisionCreate(StrictInput):
@@ -1225,8 +1317,8 @@ class EvaluationEventResponse(BaseModel):
     rubric_version: str
     provider: str
     model: str
-    result: EvaluationDraft
-    visual_evidence: list[VisualEvidence] = Field(default_factory=list)
+    result: DeliveredEvaluationDraft
+    visual_evidence: list[DeliveredVisualEvidence] = Field(default_factory=list)
     patterns: list[str]
     created_at: datetime
 

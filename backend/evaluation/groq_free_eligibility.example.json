@@ -1,0 +1,12 @@
+{
+  "plan": "Free",
+  "verified_in_console": false,
+  "process_key_matches_project": false,
+  "organization": "",
+  "project": "",
+  "checked_at": "",
+  "model_limits": {
+    "openai/gpt-oss-120b": {"rpm": 0, "rpd": 0, "tpm": 0, "tpd": 0},
+    "qwen/qwen3.8-27b": {"rpm": 0, "rpd": 0, "tpm": 0, "tpd": 0}
+  }
+}

@@ -96,6 +96,12 @@ class EvidenceNeedCoverage(BaseModel):
         "not_required",
     ] = "not_retrieved"
     missing_evidence: str | None = None
+    knowledge_status: Literal[
+        "available", "partial", "missing", "conflicting", "unresolved", "not_required",
+        "not_assessable", "missing_submission_information",
+    ] | None = None
+    knowledge_gap: str | None = None
+    knowledge_components: list[dict[str, Any]] = Field(default_factory=list)
     retry_reason: str | None = None
     retry_outcome: str | None = None
     responsibility_ids: list[str] = Field(default_factory=list)
@@ -128,6 +134,7 @@ class SufficiencyResult(BaseModel):
         "stale_reference",
         "unavailable_reference",
     ] = "sufficient"
+    knowledge_coverage: Literal["complete", "partial", "insufficient", "conflicting", "unresolved"] | None = None
     deterministic_checks: list[str] = Field(default_factory=list)
     inference_dependent_checks: list[str] = Field(default_factory=list)
     next_actions: list[str] = Field(default_factory=list)
@@ -269,6 +276,7 @@ def resolve_evaluation_context(
     supporting_artifacts: list[dict[str, Any]] | None = None,
     reference_associations: list[dict[str, Any]] | None = None,
     retrieved_evidence: list[dict[str, Any]] | None = None,
+    evidence_need_coverage: list[dict[str, Any]] | None = None,
     sufficiency: dict[str, Any] | None = None,
     model: dict[str, Any] | None = None,
 ) -> EvaluationContext:
@@ -407,6 +415,7 @@ def resolve_evaluation_context(
         supporting_artifacts=supporting,
         reference_associations=references,
         retrieved_evidence=retrieved_evidence or [],
+        evidence_need_coverage=evidence_need_coverage or [],
         sufficiency=SufficiencyResult.model_validate(sufficiency or {}),
         model=model or {},
     )

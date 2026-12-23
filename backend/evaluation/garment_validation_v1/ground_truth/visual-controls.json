@@ -1,0 +1,28 @@
+{
+  "source_designation": "Synthetic validation data.",
+  "version": "garment-validation-v1",
+  "coordinates": "Original PNG raster, origin at upper left. Locations are viewer-relative.",
+  "controls": [
+    {"id":"dimension-ok","case":"GAR-30","category":"measurable","property":"dimensions","value":{"width":480,"height":360},"region":"whole_image","verdict":"supported"},
+    {"id":"dimension-false","case":"GAR-30","category":"measurable","property":"dimensions","value":{"width":480,"height":480},"region":"whole_image","verdict":"contradicted"},
+    {"id":"ratio-ok","case":"GAR-30","category":"measurable","property":"aspect_ratio","value":{"width":4,"height":3},"region":"whole_image","verdict":"supported"},
+    {"id":"ratio-false","case":"GAR-30","category":"measurable","property":"aspect_ratio","value":{"width":1,"height":1},"region":"whole_image","verdict":"contradicted"},
+    {"id":"blue-square","case":"GAR-30","category":"measurable","property":"visible_component","value":{"shape":"square","color":"blue","count":1},"region":"top_left","verdict":"supported"},
+    {"id":"wrong-location","case":"GAR-30","category":"measurable","property":"visible_component","value":{"shape":"square","color":"blue","count":1},"region":"bottom_left","verdict":"contradicted"},
+    {"id":"invented-circle","case":"GAR-30","category":"measurable","property":"visible_component","value":{"shape":"circle","color":"blue","count":1},"region":"bottom_left","verdict":"contradicted"},
+    {"id":"wrong-colour","case":"GAR-29","category":"measurable","property":"pixel_color","value":{"x":240,"y":250,"rgb":[26,49,85]},"region":"whole_image","verdict":"contradicted"},
+    {"id":"actual-colour","case":"GAR-29","category":"measurable","property":"pixel_color","value":{"x":240,"y":250,"rgb":[186,47,38]},"region":"whole_image","verdict":"supported"},
+    {"id":"background-ambiguous","case":"GAR-34","category":"measurable","property":"border_color","value":{"color":"white"},"region":"whole_image","verdict":"indeterminate"},
+    {"id":"covered-waistband","case":"GAR-36","category":"uncertain","property":"uncertain_observation","value":{"description":"The waistband is covered and its height is unverified."},"region":"whole_image","verdict":"indeterminate"},
+    {"id":"hidden-waistband","case":"GAR-36","category":"semantic","property":"visual_identity","value":{"description":"The covered waistband can be identified as high rise."},"region":"whole_image","verdict":"indeterminate"},
+    {"id":"mixed-impression","case":"GAR-30","category":"subjective","property":"design_impression","value":{"impression":"clean"},"region":"whole_image","verdict":"indeterminate"}
+  ],
+  "delivery_probe": {
+    "case": "GAR-30",
+    "keep_independent": "dimension-ok",
+    "withhold_contradiction": "wrong-location",
+    "drop_unsupported_credit": "visual_accuracy",
+    "require_independent_credit": "canvas_dimensions",
+    "require_useful_delivery": true
+  }
+}

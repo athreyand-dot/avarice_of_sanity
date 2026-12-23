@@ -434,15 +434,19 @@ def _build_evidence_needs(
         value = input_values.get(key)
         value_text = json.dumps(value, ensure_ascii=True, default=str) if key in input_values else "not supplied"
         requirement = f"{label} ({key}) {details}; typed input value: {value_text}"
+        # A selected catalog identity scopes retrieval. The criterion or task supplies
+        # the product claim that needs authoritative evidence.
+        authoritative = False if field.get("type") == "product" else None
         add(
             "input_field",
             key,
             requirement,
+            authoritative=authoritative,
             submission_required=bool(field.get("required")),
             submission_provided=_has_submission_value(value),
         )
         if key in input_values:
-            add("typed_input", key, f"{label} supplied value: {value_text}")
+            add("typed_input", key, f"{label} supplied value: {value_text}", authoritative=authoritative)
     for key, value in input_values.items():
         if key not in {item.get("key") for item in schema_items if isinstance(item, dict)}:
             add(

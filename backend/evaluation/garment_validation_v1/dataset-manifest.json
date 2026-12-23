@@ -1,0 +1,115 @@
+{
+  "version": "garment-validation-v1",
+  "source_designation": "Synthetic validation data.",
+  "effective_date": "2026-12-10",
+  "tenant": {
+    "id": "kalai-validation-lab",
+    "name": "Kalai Validation Lab"
+  },
+  "brands": [
+    {
+      "id": "aster-apparel",
+      "name": "Aster Apparel",
+      "category": "Everyday lifestyle clothing"
+    },
+    {
+      "id": "veyra-active",
+      "name": "Veyra Active",
+      "category": "Activewear and intimate apparel"
+    }
+  ],
+  "employees": [
+    {
+      "id": "synthetic-copywriter",
+      "subrole": "copywriter",
+      "email": "copywriter@kalai-validation.example.com"
+    },
+    {
+      "id": "synthetic-creative-generation",
+      "subrole": "creative_generation",
+      "email": "creative-generation@kalai-validation.example.com"
+    },
+    {
+      "id": "synthetic-creative-strategy",
+      "subrole": "creative_strategy",
+      "email": "creative-strategy@kalai-validation.example.com"
+    },
+    {
+      "id": "synthetic-media-buying",
+      "subrole": "media_buying",
+      "email": "media-buying@kalai-validation.example.com"
+    }
+  ],
+  "tasks": {
+    "text": {
+      "id": "garment-listing-copy",
+      "name": "Product listing copy",
+      "subroles": [
+        "copywriter",
+        "creative_strategy",
+        "media_buying"
+      ],
+      "objective": "Review product listing copy for correct identity, specifications, mandatory details, approved claims and brand tone. Preserve correct details and give a short specific correction only when needed.",
+      "deliverable": "a short product listing"
+    },
+    "image": {
+      "id": "garment-listing-image",
+      "name": "Product listing image",
+      "subroles": [
+        "creative_generation"
+      ],
+      "objective": "Review the selected product image against the listing brief. Identify the view and the observable garment details, dimensions and background. Assess the requested view or feature when visible. Request the view or evidence needed for hidden or obscured details.",
+      "deliverable": "one listing illustration"
+    }
+  },
+  "dataset_distribution": {
+    "correct-description": 4,
+    "incorrect-specification": 4,
+    "missing-information": 4,
+    "incorrect-vs-missing": 4,
+    "brand-violation": 4,
+    "unsupported-claim": 4,
+    "correct-visual": 4,
+    "defective-visual": 4,
+    "ambiguous-evidence": 4,
+    "reference-conflict": 4
+  },
+  "smoke": [
+    "GAR-01",
+    "GAR-02",
+    "GAR-03",
+    "GAR-04",
+    "GAR-05"
+  ],
+  "consistency": [
+    "GAR-01",
+    "GAR-06",
+    "GAR-27",
+    "GAR-32"
+  ],
+  "diagnostic": [
+    "GAR-01",
+    "GAR-05",
+    "GAR-30",
+    "GAR-33",
+    "GAR-39"
+  ],
+  "artifacts": {
+    "products": "manifests/product-catalog.json",
+    "images": "manifests/image-manifest.json",
+    "cases": "manifests/test-cases.json",
+    "references": "manifests/reference-versions.json",
+    "outcomes": "ground_truth/expected-outcomes.json",
+    "context": "ground_truth/knowledge-variants.json",
+    "controls": "ground_truth/visual-controls.json",
+    "rubrics": "rubrics/garment-rubrics-v1.json",
+    "decision_rules": "rubrics/criterion-decisions-v1.json"
+  },
+  "app_upload_extensions": [
+    ".md",
+    ".jpg",
+    ".jpeg",
+    ".png"
+  ],
+  "retrieval_upload_policy": "Only the explicitly listed brand and product reference files may enter retrieval."
+}

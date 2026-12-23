@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalai AI review evaluation</title>
+<style>
+:root {color-scheme: light; font: 16px/1.5 system-ui,sans-serif; color: #162631; background: #edf3f1; --line:#cfddda; --muted:#476069; --accent:#14695a;}
+* {box-sizing:border-box} body {margin:0} main {max-width:1250px;margin:auto;padding:2rem 1.5rem 4rem}
+header {border-bottom:2px solid var(--accent); padding-bottom:1.25rem}
+h1 {letter-spacing:-.04em;margin:.25rem 0;font-size:clamp(2rem,5vw,3.5rem);line-height:1.12} h2 {font-size:1.35rem;margin:1.8rem 0 .65rem}
+h3 {margin:0 0 .65rem;font-size:1rem} p {margin:.35rem 0 .7rem} a {color:var(--accent)}
+.muted {color:var(--muted)} .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1rem}
+#overview {grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:1rem 0}
+article, #cases {background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:1rem}
+article p {margin:0;color:var(--muted)} .value {display:block;font-size:1.5rem;font-weight:680;color:#162631}
+.bar {display:grid;grid-template-columns:minmax(110px,1fr) 1fr 5.2rem;align-items:center;gap:.5rem;margin:.3rem 0;font-size:.83rem}
+.track {display:block;height:.65rem;border-radius:30px;background:#e8f0ed;overflow:hidden}
+.fill {display:block;height:100%;background:var(--accent)} .bar strong {text-align:right;font-variant-numeric:tabular-nums}
+.controls {display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+label {display:grid;gap:.25rem;font-size:.85rem;color:var(--muted)} input,select {font:inherit;max-width:100%;padding:.4rem;border:1px solid var(--line);border-radius:.35rem;background:white;color:#162631}
+details {border-top:1px solid var(--line);padding:.55rem 0} summary {cursor:pointer;font-weight:600}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:35rem;overflow:auto;background:#edf3f1;padding:.65rem;font-size:.8rem}
+nav {display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.9rem}
+@media (max-width:500px) {.grid {grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="muted">Run RUN_LABEL</p>
+    <h1>Kalai AI review evaluation</h1>
+    <p id="readiness"></p>
+    <nav aria-label="Reports">
+      <a href="executive-summary.md">Executive summary</a><a href="cases.csv">CSV</a><a href="results.json">JSON</a>
+      <a href="failures.md">Root causes</a><a href="regression.md">Regression</a>
+    </nav>
+  </header>
+  <section id="overview" class="grid" aria-label="Run summary"></section>
+  <section id="blockers" hidden><h2>Run blockers</h2><ul></ul></section>
+  <h2>Quality and performance</h2>
+  <section id="charts" class="grid" aria-label="Charts"></section>
+  <h2>Case evidence</h2>
+  <section id="cases">
+    <div class="controls">
+      <label>Search cases<input id="search" type="search" placeholder="ID, category or product"></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Result<select id="status"><option value="">All results</option></select></label>
+    </div>
+    <p id="count" class="muted" aria-live="polite"></p>
+    <div id="results"></div>
+  </section>
+</main>
+<script id="data" type="application/json">PLOT_DATA</script>
+<script>
+"use strict";
+const payload = JSON.parse(document.getElementById("data").textContent);
+const report = payload.summary;
+const lookup = id => document.getElementById(id);
+const display = (value, unit = "") => value == null ? "Unmeasured" : value.toLocaleString() + unit;
+function element(tag, content, parent, className) {
+  const node = document.createElement(tag);
+  if (content != null) node.textContent = content;
+  if (className) node.className = className;
+  if (parent) parent.append(node);
+  return node;
+}
+function chart(title, entries, unit = "", fixedScale) {
+  const card = element("article", null, lookup("charts"));
+  element("h3", title, card);
+  if (!entries.length || entries.every(([, value]) => value == null)) {
+    element("p", "Unmeasured", card);
+    return;
+  }
+  const max = fixedScale || Math.max(1, ...entries.map(([, value]) => value || 0));
+  for (const [name, value] of entries) {
+    const bar = element("div", null, card, "bar");
+    element("span", name.replaceAll("_", " "), bar);
+    const track = element("span", null, bar, "track");
+    track.setAttribute("aria-hidden", "true");
+    const fill = element("span", null, track, "fill");
+    fill.style.width = (100 * (value || 0) / max) + "%";
+    element("strong", display(value, unit), bar);
+  }
+}
+lookup("readiness").textContent = report.readiness;
+const currentUsage = report.usage.current;
+const checkpointUsage = report.usage.checkpoint_history;
+const smokeGate = payload.smoke_gate;
+const caseAcceptance = new Map((smokeGate?.cases || []).map(item => [item.case, item.acceptance_status]));
+for (const [name, value] of [
+  ...(smokeGate ? [["Overall smoke acceptance", smokeGate.status.replaceAll("_", " ")]] : []),
+  ["Quality score", `${display(report.overall_score, "%")} · n=${report.coverage_denominators.quality_score}`],
+  ["Live reviews", report.live_completed + " / " + report.planned],
+  ["Completed offline", report.statuses["OFFLINE OK"]],
+  ["Groq calls this batch", currentUsage.calls],
+  ["Confirmed tokens this batch", `${display(currentUsage.confirmed_total_tokens)} · ${currentUsage.calls_with_unreported_usage} unreported calls`],
+  ["Checkpoint usage", `${display(checkpointUsage.confirmed_total_tokens)} confirmed · ${checkpointUsage.calls_with_unreported_usage} unreported calls`],
+]) {
+  const card = element("article", null, lookup("overview"));
+  element("p", name, card);
+  element("strong", value, card, "value");
+}
+if (payload.blockers.length) {
+  lookup("blockers").hidden = false;
+  for (const reason of payload.blockers) element("li", reason, lookup("blockers").querySelector("ul"));
+}
+chart("Result distribution", Object.entries(report.statuses));
+chart("Factual accuracy by category", Object.entries(report.accuracy_by_category).map(([name, value]) =>
+  [`${name} (n=${report.coverage_denominators.category_accuracy[name] || 0})`, value]), "%", 100);
+chart("Weighted evaluation metrics", Object.entries(report.metrics).map(([name, value]) =>
+  [`${name} (n=${report.coverage_denominators.weighted_metrics[name]})`, value]), "%", 100);
+chart(`Application latency (n=${report.coverage_denominators.latency.application_ms})`, Object.entries(report.latency_ms.application_ms), " ms");
+chart("Response and throttle timing", Object.entries(report.latency_ms).map(([name, value]) =>
+  [`${name} (n=${report.coverage_denominators.latency[name]})`, value.p95]), " ms");
+chart("Tokens by model", Object.entries(report.by_model).map(([name, value]) => [name, value.input_tokens + value.output_tokens]));
+chart("Consistency across repeated reviews", payload.consistency.map(item => [item.case, item.score]), "%", 100);
+chart("Factual accuracy by context", payload.context.map(item => [item.variant, item.factual_accuracy]), "%", 100);
+chart("Historical quality", [...payload.history.map(item => [item.run, item.overall_score]), ["Current", report.overall_score]], "%", 100);
+chart("Historical p95 application latency", [...payload.history.map(item => [item.run, item.latency_ms.application_ms.p95]), ["Current", report.latency_ms.application_ms.p95]], " ms");
+chart("Historical confirmed token consumption", [...payload.history.map(item => [item.run, item.tokens]),
+  ["Current", currentUsage.calls ? currentUsage.confirmed_total_tokens : null]]);
+for (const [id, options] of [
+  ["category", [...new Set(payload.results.map(row => row.case.category))].sort()],
+  ["status", Object.keys(report.statuses).filter(key => report.statuses[key])],
+]) {
+  for (const option of options) element("option", option, lookup(id)).value = option;
+}
+function showCases() {
+  const query = lookup("search").value.toLowerCase().trim();
+  const rows = payload.results.filter(row => (
+    (!lookup("status").value || row.evaluation.classification === lookup("status").value)
+    && (!lookup("category").value || row.case.category === lookup("category").value)
+    && [row.case.id, row.case.category, row.case.product, row.case.brand].join(" ").toLowerCase().includes(query)
+  ));
+  lookup("count").textContent = rows.length + " of " + payload.results.length + " planned executions";
+  lookup("results").replaceChildren();
+  for (const row of rows) {
+    const detail = element("details", null, lookup("results"));
+    element("summary", [
+      row.case.id, row.case.product, row.case.variant || ("Trial " + row.trial),
+      row.evaluation.classification, display(row.evaluation.score, "%"),
+      ...(row.smoke && smokeGate ? [
+        `Delivery ${row.evaluation.application_delivery || "pending"}`,
+        `Evidence ${row.evaluation.evidence_integrity || "unmeasured"}`,
+        `Case ${caseAcceptance.get(row.case.id)}`,
+      ] : []),
+    ].join(" · "), detail);
+    detail.addEventListener("toggle", () => {
+      if (!detail.open || detail.querySelector("pre")) return;
+      element("pre", JSON.stringify(row, null, 2), detail);
+    });
+  }
+}
+lookup("search").addEventListener("input", showCases);
+lookup("category").addEventListener("change", showCases);
+lookup("status").addEventListener("change", showCases);
+showCases();
+</script>
+</body>
+</html>

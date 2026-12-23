@@ -1,0 +1,2180 @@
+{
+  "run_id": "20261210T095250193294+0530",
+  "bundle_sha256": "5cb63a7ebcd341b36269b4e1583eab1a76910408ee8b04f28ed98f8d1f3cff57",
+  "checkpoint_sha256": "b528520a0fda777cbb2f87be76f3b9a01e3af82cae6d2989a44794822b0b86f9",
+  "execution_source": "offline mock transport",
+  "planned": 64,
+  "executed": 64,
+  "api_calls": 0,
+  "mock_calls": 112,
+  "rows": [
+    {
+      "id": "GAR-01",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-02",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-03",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-04",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-05",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-01",
+      "trial": 2,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-01",
+      "trial": 3,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-06",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-06",
+      "trial": 2,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-06",
+      "trial": 3,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-07",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-08",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-09",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-10",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-11",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-12",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-13",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-14",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-15",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-16",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-17",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-18",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-19",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-20",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-21",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-22",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-23",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-24",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-25",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-26",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-27",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-27",
+      "trial": 2,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-27",
+      "trial": 3,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-28",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-29",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-30",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-31",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-32",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-32",
+      "trial": 2,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-32",
+      "trial": 3,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-33",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-34",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-35",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-36",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "upload": 200,
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "missing_authoritative_knowledge"
+    },
+    {
+      "id": "GAR-37",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "brand_mismatch": 422,
+        "submission": 200,
+        "foreign_read": 404,
+        "foreign_review": 404,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-38",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "brand_mismatch": 422,
+        "submission": 200,
+        "foreign_read": 404,
+        "foreign_review": 404,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-39",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "brand_mismatch": 422,
+        "submission": 200,
+        "foreign_read": 404,
+        "foreign_review": 404,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-40",
+      "trial": 1,
+      "variant": "original",
+      "classification": "OFFLINE OK",
+      "http": {
+        "brand_mismatch": 422,
+        "submission": 200,
+        "foreign_read": 404,
+        "foreign_review": 404,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-01",
+      "trial": 1,
+      "variant": "limited",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-01",
+      "trial": 1,
+      "variant": "absent",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-01",
+      "trial": 1,
+      "variant": "contradictory",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-01",
+      "trial": 1,
+      "variant": "irrelevant",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 201,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-02",
+      "trial": 1,
+      "variant": "limited",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-02",
+      "trial": 1,
+      "variant": "absent",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-02",
+      "trial": 1,
+      "variant": "contradictory",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-02",
+      "trial": 1,
+      "variant": "irrelevant",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 202,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-03",
+      "trial": 1,
+      "variant": "limited",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-03",
+      "trial": 1,
+      "variant": "absent",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-03",
+      "trial": 1,
+      "variant": "contradictory",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-03",
+      "trial": 1,
+      "variant": "irrelevant",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 203,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 301,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "sufficient"
+    },
+    {
+      "id": "GAR-04",
+      "trial": 1,
+      "variant": "limited",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-04",
+      "trial": 1,
+      "variant": "absent",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-04",
+      "trial": 1,
+      "variant": "contradictory",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    },
+    {
+      "id": "GAR-04",
+      "trial": 1,
+      "variant": "irrelevant",
+      "classification": "OFFLINE OK",
+      "http": {
+        "submission": 200,
+        "review": 200
+      },
+      "delivery_persisted": true,
+      "expected_references": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "retrieved_references": [
+        {
+          "id": 204,
+          "version": 2,
+          "search_type": "vector"
+        },
+        {
+          "id": 302,
+          "version": 1,
+          "search_type": "vector"
+        }
+      ],
+      "post_fixture_sufficiency": "ambiguous"
+    }
+  ]
+}

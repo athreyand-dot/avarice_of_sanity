@@ -46,6 +46,18 @@ def client():
     Base.metadata.drop_all(bind=engine)
 
 
+@pytest.mark.parametrize(("method", "path"), [
+    ("GET", "/api/audit-logs"),
+    ("PUT", "/api/copywriting/pilot-config"),
+    ("POST", "/api/copywriting/evaluations/{evaluation_id}/manager-review"),
+])
+def test_selected_tenant_admin_routes_use_tenant_role_policy(method, path):
+    from app.deps import require_tenant_admin
+
+    route, = [route for route in app.routes if route.path == path and method in route.methods]
+    assert require_tenant_admin in {dependency.call for dependency in route.dependant.dependencies}
+
+
 def register_and_login(
     client: TestClient,
     username: str | None = None,
@@ -1880,7 +1892,7 @@ class StructuredReviewProvider(FakeReviewProvider):
             "responsibility_assessments": assessments,
         })
 
-    def verify_evidence_batch(self, findings, references):
+    def verify_evidence_batch(self, findings, references, *, text_context=None):
         if self.delay_seconds:
             time.sleep(self.delay_seconds)
         if getattr(self, "report_usage", False):
@@ -1912,6 +1924,7 @@ def _create_responsibility(
     role_id,
     *,
     title,
+    description=None,
     requirement_level="mandatory",
     reference=None,
     conditions=None,
@@ -1921,7 +1934,7 @@ def _create_responsibility(
         headers=headers,
         json={
             "title": title,
-            "description": f"Assess the configured requirement: {title}.",
+            "description": description or f"Assess the configured requirement: {title}.",
             "classification": "quality_control",
             "priority": 90,
             "requirement_level": requirement_level,
@@ -3145,11 +3158,14 @@ class FakeImageReviewProvider:
 
     def review_image(self, image_contents, content_type, criteria, references, history_patterns):
         self.image_formats.append(content_type)
-        detail = "Cotton fabric is visible." if self.unsupported_claim else "A solid blue square fills the image."
+        with Image.open(io.BytesIO(image_contents)) as image:
+            detail = f"The image is {image.width} x {image.height} pixels."
+        if self.unsupported_claim:
+            detail = "Cotton fabric is visible."
         evidence_ids = ["D9"] if self.invalid_evidence else ["D1"]
         return ImageEvaluationDraft(
             visible_details=[{"id": "D1", "region": "center", "detail": detail}],
-            strengths=[{"text": "The blue area is easy to notice.", "evidence_ids": ["D1"]}],
+            strengths=[{"text": detail, "evidence_ids": ["D1"]}],
             mistakes=[],
             improvements=[{"text": "Add a clear focal point.", "evidence_ids": ["D1"]}],
             criteria=[
@@ -3183,7 +3199,7 @@ class StructuredImageReviewProvider(FakeImageReviewProvider):
                 "responsibility_id": item["responsibility_id"],
                 "responsibility_version": item["responsibility_version"],
                 "state": "satisfied",
-                "reasoning_summary": "The visible detail supports the requirement.",
+                "reasoning_summary": draft.visible_details[0].detail,
                 "evidence": [{
                     "source_type": "visible_detail",
                     "visual_detail_id": (
@@ -3197,7 +3213,7 @@ class StructuredImageReviewProvider(FakeImageReviewProvider):
             for item in role_context["structured_responsibilities"]
         ]
         return ImageEvaluationDraft.model_validate({
-            **draft.model_dump(),
+            **draft.model_dump(exclude_unset=True),
             "responsibility_assessments": assessments,
         })
 
@@ -3224,7 +3240,8 @@ def test_image_responsibility_assessments_use_only_supplied_visual_evidence(clie
         client,
         auth(token),
         "media_buying",
-        title="Assess the visible composition",
+        title="Assess the image dimensions",
+        description="The image is 96 x 64 pixels.",
     )
     assert responsibility.status_code == 201, responsibility.text
     provider = StructuredImageReviewProvider()
@@ -4400,10 +4417,10 @@ def test_dynamic_copywriter_task_uses_generic_evaluator(client, monkeypatch):
     provider.report_usage = True
     verification_calls = []
 
-    def verify_evidence_batch(findings, references):
+    def verify_evidence_batch(findings, references, *, text_context=None):
         time.sleep(provider.delay_seconds)
         provider.usage_records.append({"input_tokens": 17, "output_tokens": 8})
-        verification_calls.append({"findings": findings, "references": references})
+        verification_calls.append({"findings": findings, "references": references, "text_context": text_context})
         reference = references[0]
         chunk = reference["chunks"][0]
         return {
@@ -4493,6 +4510,10 @@ def test_dynamic_copywriter_task_uses_generic_evaluator(client, monkeypatch):
     assert reviewed.status_code == 200, reviewed.text
     assert len(provider.review_calls) == 1
     assert len(verification_calls) == 1
+    semantic_context = verification_calls[0]["text_context"]
+    assert semantic_context["submission_text"] == "The product is waterproof."
+    assert semantic_context["employee_citation_requirement"] is None
+    assert semantic_context["deliverables"] and semantic_context["completion_expectations"]
     assert verification_calls[0]["findings"][0]["finding"] and "waterproof" in (
         verification_calls[0]["findings"][0]["finding"].lower()
     )
@@ -4672,7 +4693,10 @@ def test_dynamic_copywriter_task_uses_generic_evaluator(client, monkeypatch):
     assert snapshot["retrieved_evidence"][0]["excerpts"] == [
         supplied_reference["markdown_excerpt"]
     ]
-    assert snapshot["semantic_verification_snapshot"]["input"] == verification_calls[0]
+    assert snapshot["semantic_verification_snapshot"]["input"] == {"findings": [
+        {key: item[key] for key in ("finding_id", "reference_ids", "allowed_chunks", "source_evidence_valid") if key in item}
+        for item in verification_calls[0]["findings"]
+    ]}
     assert snapshot["semantic_verification_snapshot"]["results"]["criterion:product_claim"][
         "semantic_support_state"
     ] == "unsupported"

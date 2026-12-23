@@ -16,6 +16,7 @@ from app.evaluations import (
     _semantic_verification_candidates,
 )
 from app.schemas import EvaluationDraft
+from app.text_grounding import INAPPLICABLE_CITATIONS, absence_verdicts, employee_citation_requirement, ground_text_review
 
 
 REFERENCE_TEXT = "The product is made from breathable cotton."
@@ -76,14 +77,15 @@ class MockVerifier:
         self.error = error
         self.calls = []
 
-    def verify_evidence_batch(self, findings, references):
+    def verify_evidence_batch(self, findings, references, *, text_context=None):
         self.calls.append((findings, references))
+        self.text_context = text_context
         if self.error is not None:
             raise self.error
         return self.result
 
 
-def apply_verification(provider, *, enabled=True, draft=None, candidates=None, references=None):
+def apply_verification(provider, *, enabled=True, draft=None, candidates=None, references=None, text_context=None):
     return _apply_semantic_verification(
         draft or evaluation_draft(),
         candidates=candidates or [{
@@ -100,7 +102,107 @@ def apply_verification(provider, *, enabled=True, draft=None, candidates=None, r
         submission_id=11,
         revision_id=3,
         content_sha256=hashlib.sha256(PRIMARY_TEXT.encode()).hexdigest(),
+        text_context=text_context,
     )
+
+
+@pytest.mark.parametrize(("requirement", "reported_assessment", "invalid_citation"), [
+    ("Write a short catalog description.", "not_assessable", False),
+    ("Citations are optional.", "not_assessable", False),
+    ("Cite approved sources in the feedback.", "not_assessable", False),
+    ("Include citations to approved sources.", "needs_work", False),
+    ("Include citations to approved sources.", "not_assessable", True),
+])
+def test_citation_penalty_requires_explicit_task_authority_and_valid_locators(
+    requirement, reported_assessment, invalid_citation,
+):
+    feedback = "The catalog is missing citations to approved sources."
+    primary = evaluation_draft(assessment="needs_work")
+    primary.criteria[0].feedback = feedback
+    primary.mistakes = [feedback]
+    primary.improvements = ["Add citations to approved sources."]
+    citation_rule = "Each description must include citations to approved sources."
+    refs = [{**REFERENCES[0], "chunks": [{"chunk_id": 31, "text": f"{REFERENCE_TEXT}\n{citation_rule}"}]}]
+    context = {"deliverables": [requirement], "submission_text": PRIMARY_TEXT,
+               "employee_citation_requirement": employee_citation_requirement([requirement])}
+    payload = verification_result("supported", quote=citation_rule if context["employee_citation_requirement"] else REFERENCE_TEXT)
+    if invalid_citation:
+        payload["results"][0]["citations"].append({"reference_id": 7, "version": 2, "chunk_id": 99, "quote": citation_rule})
+    provider = MockVerifier(payload)
+    draft, results, calls = apply_verification(provider, draft=primary, references=refs, text_context=context, candidates=[{
+        "finding_id": "criterion:product_claim", "finding": feedback, "requirement": "Evaluate the submitted catalog.",
+        "assessment": "needs_work", "submission_evidence": [PRIMARY_TEXT], "reference_ids": [7],
+        "source_evidence_valid": True,
+    }])
+    delivery, verification, _ = ground_text_review(primary.model_dump(), draft.model_dump(), results,
+        source=PRIMARY_TEXT, citation_requirement=context["employee_citation_requirement"])
+    assert (calls, provider.text_context) == (1, context)
+    assert delivery["criteria"][0]["assessment"] == reported_assessment
+    result = verification["criterion:product_claim"]
+    if not context["employee_citation_requirement"]:
+        assert result["reason"] == INAPPLICABLE_CITATIONS
+        assert result["locator_validation_state"] == "valid"
+        assert not result["supporting_reference_locators"]
+        assert delivery["mistakes"] == delivery["improvements"] == []
+    elif invalid_citation:
+        assert result["locator_validation_state"] == "chunk_mismatch"
+        assert not result["supporting_reference_locators"]
+    else:
+        assert result["claim_support"] == "supported"
+        assert delivery["mistakes"] == [feedback]
+        assert delivery["improvements"] == ["Add the citations required by the task."]
+
+
+def test_verifier_cannot_add_an_unrequired_citation_premise():
+    payload = verification_result("supported", quote=SUPPORTED_REFERENCE_TEXT)
+    payload["results"][0]["explanation"] = "The copy is missing supporting citations."
+    draft, results, calls = apply_verification(MockVerifier(payload), references=SUPPORTING_REFERENCES,
+        text_context={"employee_citation_requirement": None})
+    assert calls == 1 and draft.criteria[0].assessment == "not_assessable"
+    assert results["criterion:product_claim"]["reason"] == INAPPLICABLE_CITATIONS
+
+
+@pytest.mark.parametrize(("finding", "explanation"), [
+    ("The waterproof claim is accurate.",
+     "The claim matches the approved fact; no citations are needed in the copy."),
+    ("The copy does not reference the approved specifications for this property; it says waterproof.",
+     "Compared the finding with the supplied reference."),
+])
+def test_citation_guard_keeps_supported_findings_that_only_mention_citations(finding, explanation):
+    payload = verification_result("supported", quote=SUPPORTED_REFERENCE_TEXT)
+    payload["results"][0]["explanation"] = explanation
+    primary = evaluation_draft()
+    primary.criteria[0].feedback = finding
+    draft, results, _ = apply_verification(MockVerifier(payload), draft=primary, references=SUPPORTING_REFERENCES,
+        text_context={"employee_citation_requirement": None, "submission_text": PRIMARY_TEXT}, candidates=[{
+            "finding_id": "criterion:product_claim", "finding": finding, "submission_evidence": [PRIMARY_TEXT],
+            "reference_ids": [7], "source_evidence_valid": True,
+        }])
+    delivery, verification, _ = ground_text_review(primary.model_dump(), draft.model_dump(), results,
+        source=PRIMARY_TEXT, citation_requirement=None)
+    assert "reason" not in results["criterion:product_claim"]
+    assert verification["criterion:product_claim"]["claim_support"] == "supported"
+    assert delivery["criteria"][0]["assessment"] == "met"
+
+
+@pytest.mark.parametrize(("requirement", "mandated"), [
+    ("Every claim must reference the approved specification.", True),
+    ("Add footnotes linking each statistic to its source.", True),
+    ("Cite the approved source for any claim that may be disputed.", True),
+    ("You may include citations.", False),
+    ("No citations are required.", False),
+])
+def test_explicit_citation_mandates_are_recognized(requirement, mandated):
+    assert bool(employee_citation_requirement([requirement])) is mandated
+
+
+def test_only_citation_no_need_statements_skip_absence_checks():
+    assert absence_verdicts("No citations are needed in the copy.", PRIMARY_TEXT) == []
+    # A quality statement is still checked, but as a quality statement and never as a missing product field.
+    broad = absence_verdicts("No unnecessary uncertainty is added.", PRIMARY_TEXT)
+    assert [(item["kind"], item["support"]) for item in broad] == [("quality:uncertainty", "not_contradicted")]
+    hedged = absence_verdicts("No unnecessary uncertainty is added.", "The product is possibly waterproof.")
+    assert [item["support"] for item in hedged] == ["indeterminate"]
 
 
 def test_semantically_supported_finding_requires_a_valid_locator():

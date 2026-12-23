@@ -16,8 +16,21 @@ from app.adaptive_retrieval import (
     retrieve_adaptively,
     tenant_has_products,
 )
-from app.ai_provider import ProviderError, create_image_provider, create_provider
+from app.ai_provider import (
+    _FORMAL_TEXT_MODEL,
+    GroqProvider, ProviderError, ProviderOutputError, SemanticContextLimit, create_image_provider, create_provider,
+)
 from app.config import settings
+from app.criterion_coverage import (
+    assess_criterion_coverage,
+    blocked_criteria,
+    deliver_criterion_coverage,
+    locally_assessed_criteria,
+    matched_reference_criteria,
+    product_field_issues,
+    rubric_criterion_snapshot,
+    verified_model_facts,
+)
 from app.department_authorization import authorize_reference_document
 from app.models import (
     BehavioralMemory,
@@ -34,16 +47,20 @@ from app.responsibility_evaluation import (
     validate_responsibility_assessments,
 )
 from app.schemas import (
+    DeliveredEvaluationDraft,
     EvaluationCriterionFeedback,
     EvaluationDraft,
     ImageEvaluationDraft,
     RetrievedReferenceMetadata,
 )
+from app.visual_grounding import AUDIT_KEY, WITHHELD_NOTICE, RasterGrounding, ground_review
+from app import text_grounding
 from app.evidence_validation import (
     SemanticVerificationBatch,
     build_guidance_items,
     is_mandatory_compliance_requirement,
     is_support_sensitive,
+    reference_support,
     validate_primary_artifact,
     validate_semantic_citation,
 )
@@ -196,6 +213,7 @@ def _select_references_with_diagnostics(
     responsibilities: list[dict[str, Any]] | None = None,
     primary_submission_text: str | None = None,
     requesting_user_id: int | None = None,
+    criteria: list[RubricCriterion] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     retrieval_context = dict(context or {})
     retrieval_context.update({"brand": brand or "", "task_type": task_type or ""})
@@ -279,6 +297,11 @@ def _select_references_with_diagnostics(
         (time.perf_counter() - retrieval_started) * 1000.0,
         3,
     )
+    if criteria:
+        assess_criterion_coverage(
+            adaptive_result.diagnostics, criteria, adaptive_result.matches,
+            submission=primary_submission_text or "", work_type=plan.work_type,
+        )
     grouped: dict[int, dict[str, Any]] = {}
     for match in adaptive_result.matches:
         document = match["document"]
@@ -400,6 +423,34 @@ def resolve_context_sufficiency(
     ]
     for coverage in coverage_rows:
         status = coverage.get("coverage_status")
+        knowledge = coverage.get("knowledge_status")
+        if knowledge and status not in {"conflicting_requirements", "stale_reference", "unavailable_reference"}:
+            criterion_ids = coverage.get("rubric_criterion_ids", [])
+            legacy_verified = (
+                not coverage.get("knowledge_components") and draft is not None
+                and any(
+                    finding.criterion_key in criterion_ids and finding.assessment != "not_assessable"
+                    and (verification_results or {}).get(f"criterion:{finding.criterion_key}", {}).get(
+                        "semantic_support_state"
+                    ) == "supported"
+                    and (verification_results or {}).get(f"criterion:{finding.criterion_key}", {}).get(
+                        "locator_validation_state"
+                    ) == "valid"
+                    for finding in draft.criteria
+                )
+            )
+            state = {
+                "missing": "missing_authoritative_knowledge", "partial": "missing_authoritative_knowledge",
+                "conflicting": "conflicting_requirements", "unresolved": "ambiguous",
+                "not_assessable": "ambiguous", "missing_submission_information": "missing_submission_information",
+            }.get(knowledge)
+            if state and not legacy_verified:
+                add_issue(
+                    state, coverage.get("knowledge_gap") or "This check still needs supporting evidence.",
+                    "See the review for the information needed to check this item.",
+                    need_id=coverage.get("need_id"), rubric_criterion_ids=criterion_ids,
+                )
+            continue
         if status in {"not_attempted_budget", "not_supplied_context_budget"}:
             state = (
                 "missing_authoritative_knowledge"
@@ -563,7 +614,7 @@ def resolve_context_sufficiency(
             add_issue(
                 "ambiguous",
                 str(result.get("explanation") or "Semantic support was not established."),
-                "Provide relevant authoritative evidence or keep the conclusion unresolved.",
+                "Review the finding against the submission and the available approved evidence.",
                 responsibility_ids=responsibility_ids,
                 rubric_criterion_ids=criterion_ids,
             )
@@ -587,8 +638,21 @@ def resolve_context_sufficiency(
         }
         for state in state_priority if state in issues
     ]
+    knowledge_states = {row.get("knowledge_status") for row in coverage_rows} - {None}
+    issue_states = {item["state"] for item in serialized_issues}
+    knowledge_coverage = None
+    if knowledge_states:
+        if "conflicting_requirements" in issue_states:
+            knowledge_coverage = "conflicting"
+        elif issue_states & {"missing_authoritative_knowledge", "stale_reference", "unavailable_reference"}:
+            knowledge_coverage = "partial" if knowledge_states & {"available", "partial"} else "insufficient"
+        elif knowledge_states & {"unresolved", "not_assessable", "missing_submission_information"} and issue_states:
+            knowledge_coverage = "unresolved"
+        else:
+            knowledge_coverage = "complete"
     return SufficiencyResult(
         state=serialized_issues[0]["state"] if serialized_issues else "sufficient",
+        knowledge_coverage=knowledge_coverage,
         deterministic_checks=list(diagnostics.get("missing_context", [])),
         inference_dependent_checks=(
             ["provider_claim_support"] if draft is not None and draft.criteria else []
@@ -632,6 +696,10 @@ def _apply_context_coverage_downgrades(
     }
     for need_id, coverage in coverage_by_need.items():
         need = needs_by_id.get(need_id, {})
+        if coverage.get("knowledge_components") and coverage.get("coverage_status") not in {
+            "conflicting_requirements", "stale_reference", "unavailable_reference",
+        }:
+            continue
         submission_information_missing = (
             coverage.get("coverage_status") == "missing_submission_information"
             or (
@@ -681,9 +749,9 @@ def _apply_context_coverage_downgrades(
             finding = finding.model_copy(update={
                 "assessment": "not_assessable",
                 "feedback": (
-                    f"Cannot determine this requirement because evidence is insufficient. "
-                    f"Next: {explanation}"
-                )[:500],
+                    "Cannot assess this requirement because evidence is insufficient. "
+                    "See the evidence requirements for what to provide."
+                ),
             })
         updated_criteria.append(finding)
 
@@ -836,9 +904,16 @@ def _attach_retrieval_metadata(
         )
         for source in diagnostics["sources"]
     ]
+    rows = diagnostics.get("evidence_need_coverage", [])
+    missing = diagnostics["missing_evidence"]
+    if any(row.get("knowledge_components") for row in rows):
+        missing = list(dict.fromkeys(
+            row["knowledge_gap"] for row in rows
+            if row.get("knowledge_gap") and row.get("knowledge_status") != "missing_submission_information"
+        ))
     return draft.model_copy(update={
         "retrieved_references": sources,
-        "missing_evidence": diagnostics["missing_evidence"],
+        "missing_evidence": missing,
         "responsibility_missing_evidence": diagnostics.get("responsibility_missing_evidence", []),
         "retrieval_diagnostics": diagnostics,
     })
@@ -864,6 +939,7 @@ def _phase4_outputs(
     provider_ms: float = 0.0,
     metrics: dict[str, object] | None = None,
     semantic_verification_snapshot: dict[str, Any] | None = None,
+    visual_adjudication: set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, object]]:
     sufficiency_model = resolve_context_sufficiency(
         diagnostics,
@@ -908,7 +984,7 @@ def _phase4_outputs(
                 "rubric_version_id": rubric.id,
                 "version": rubric.version,
                 "criteria": [
-                    {"key": item.criterion_key, "name": item.name, "guidance": item.guidance}
+                    rubric_criterion_snapshot(item)
                     for item in rubric.criteria
                 ],
             },
@@ -923,6 +999,7 @@ def _phase4_outputs(
             primary_artifact=primary_artifact,
             supporting_artifacts=supporting,
             retrieved_evidence=[item.model_dump() for item in retrieved],
+            evidence_need_coverage=diagnostics.get("evidence_need_coverage", []),
             sufficiency=sufficiency,
             model={"provider": provider.name, "model": provider.model},
         )
@@ -950,6 +1027,14 @@ def _phase4_outputs(
         verification_results=verification_results,
         evidence_need_coverage=diagnostics.get("evidence_need_coverage", []),
     )
+    if visual_adjudication:
+        for item in guidance:
+            finding_ids = {
+                *(f"criterion:{key}" for key in item["rubric_criterion_ids"]),
+                *(f"responsibility:{key}" for key in item["responsibility_ids"]),
+            }
+            if finding_ids & visual_adjudication and not item["submission_evidence"]:
+                item.update(finding_type="unresolved", uncertainty="Human review is required for this image finding.")
     context = context.model_copy(update={
         "evidence_validation_results": {
             "findings": [
@@ -959,6 +1044,7 @@ def _phase4_outputs(
                 "evidence_validation_state": item.get("evidence_validation_state"),
                 "locator_validation_state": item.get("locator_validation_state"),
                 "semantic_support_state": item.get("semantic_support_state"),
+                "claim_support": item.get("claim_support"),
             }
             for item in guidance
             if isinstance(item, dict)
@@ -999,6 +1085,13 @@ def _pattern_context(memory: BehavioralMemory | None) -> list[dict[str, object]]
     ]
 
 
+def _primary_provider_references(references: list[dict[str, Any]], *, formal: bool) -> list[dict[str, Any]]:
+    fields = ("id", "title", "markdown_excerpt")
+    if formal:
+        fields += ("version", "category", "chunks")
+    return [{key: reference[key] for key in fields} for reference in references]
+
+
 def _provider_context(
     memory: BehavioralMemory | None,
     *,
@@ -1007,6 +1100,7 @@ def _provider_context(
     structured_responsibilities: list[dict[str, Any]] | None = None,
     task_context: dict[str, Any] | None = None,
     evaluation_context: EvaluationContext | None = None,
+    coverage_rows: list[dict] | None = None,
 ) -> list[dict[str, object]]:
     context = _pattern_context(memory)
     if evaluation_context is not None:
@@ -1016,7 +1110,8 @@ def _provider_context(
             },
         })
         return context
-    if role_name or role_responsibilities:
+    blocked = blocked_criteria(coverage_rows or [])
+    if role_name or role_responsibilities or blocked:
         role_context: dict[str, object] = {
             "name": role_name or "",
             "responsibilities": role_responsibilities,
@@ -1039,8 +1134,27 @@ def _provider_context(
             }
         if task_context and task_context.get("dynamic_task_context") is not None:
             role_context["task_context"] = task_context["dynamic_task_context"]
+        if blocked:
+            role_context.setdefault("evaluation_context", {})["evidence_need_coverage"] = [
+                {"rubric_criterion_ids": [key], "knowledge_status": row["knowledge_status"],
+                 "knowledge_gap": row["knowledge_gap"]}
+                for key, row in blocked.items()
+            ]
         context.append({"professional_role_context": role_context})
     return context
+
+
+def _unique_wrapped_submission_span(quote: str, source_text: str) -> tuple[str, int] | None:
+    if len(quote) < 3 or quote[0] != '"' or quote[-1] != '"':
+        return None
+    span = quote[1:-1]
+    # Keep internal quotes verbatim and decline ambiguous or nested wrappers.
+    if not span.strip() or span.startswith('"') or span.endswith('"'):
+        return None
+    start = source_text.find(span)
+    if start < 0 or source_text.find(span, start + 1) >= 0:
+        return None
+    return span, start
 
 
 def _validate_draft(
@@ -1050,7 +1164,8 @@ def _validate_draft(
     criteria: list[RubricCriterion],
     reference_ids: set[int],
     responsibilities: list[dict[str, Any]],
-) -> None:
+    normalize_wrapped_evidence: bool = False,
+) -> tuple[EvaluationDraft, list[dict[str, str | int]]]:
     expected_keys = {criterion.criterion_key for criterion in criteria}
     actual_keys = [item.criterion_key for item in draft.criteria]
     if len(actual_keys) != len(set(actual_keys)) or set(actual_keys) != expected_keys:
@@ -1072,13 +1187,28 @@ def _validate_draft(
         for sentence in re.split(r"(?<=[.!?])\s+", feedback.strip())
     ):
         raise EvaluationFailure("invalid_provider_output")
+    validated_criteria = []
+    normalizations: list[dict[str, str | int]] = []
     for finding in draft.criteria:
-        if (
-            (not finding.evidence and finding.assessment != "not_assessable")
-            or len(finding.evidence) > 5
-            or any(not quote.strip() or quote not in source_text for quote in finding.evidence)
-        ):
+        if (not finding.evidence and finding.assessment != "not_assessable") or len(finding.evidence) > 5:
             raise EvaluationFailure("invalid_provider_evidence")
+        evidence = list(finding.evidence)
+        for index, quote in enumerate(finding.evidence):
+            if quote.strip() and quote in source_text:
+                continue
+            span = _unique_wrapped_submission_span(quote, source_text) if normalize_wrapped_evidence else None
+            if span is None:
+                raise EvaluationFailure("invalid_provider_evidence")
+            value, start = span
+            evidence[index] = value
+            normalizations.append({
+                "operation": "remove_single_outer_ascii_double_quote_pair",
+                "criterion_key": finding.criterion_key,
+                "evidence_index": index,
+                "submission_start": start,
+                "submission_end": start + len(value),
+            })
+        validated_criteria.append(finding if evidence == finding.evidence else finding.model_copy(update={"evidence": evidence}))
     try:
         validate_responsibility_assessments(
             draft.responsibility_assessments,
@@ -1088,6 +1218,7 @@ def _validate_draft(
         )
     except ValueError as exc:
         raise EvaluationFailure("invalid_provider_evidence") from exc
+    return (draft.model_copy(update={"criteria": validated_criteria}) if normalizations else draft), normalizations
 
 
 def _validate_image_draft(
@@ -1149,7 +1280,7 @@ def _validate_image_draft(
     except ValueError as exc:
         raise EvaluationFailure("invalid_provider_evidence") from exc
 
-    visible_evidence = [item.model_dump() for item in draft.visible_details]
+    visible_evidence = [item.model_dump(exclude={"claims"}) for item in draft.visible_details]
 
     def feedback_with_evidence(items) -> list[str]:
         return [
@@ -1186,12 +1317,18 @@ def _semantic_verification_candidates(
     visible_evidence: list[dict[str, Any]] | None = None,
     evidence_need_coverage: list[dict[str, Any]] | None = None,
     task_reference_ids: set[int] | None = None,
+    omitted_findings: list[str] | None = None,
+    separate_text_requirements: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    reference_ids = {int(reference["id"]) for reference in references}
+    reference_versions = {int(reference["id"]): int(reference["version"]) for reference in references}
+    reference_ids = set(reference_versions)
     criterion_by_key = {criterion.criterion_key: criterion for criterion in criteria}
     candidates: list[dict[str, Any]] = []
+    blocked = blocked_criteria(evidence_need_coverage or []) | locally_assessed_criteria(evidence_need_coverage or [])
 
     for finding in draft.criteria:
+        if finding.criterion_key in blocked:
+            continue
         criterion = criterion_by_key.get(finding.criterion_key)
         descriptor = " ".join(
             value for value in (
@@ -1201,21 +1338,30 @@ def _semantic_verification_candidates(
                 finding.feedback,
             ) if value
         )
-        if not is_support_sensitive(descriptor):
+        if not is_support_sensitive(descriptor) and not (
+            separate_text_requirements and text_grounding.employee_citation_demand(finding.feedback)
+        ):
             continue
         related_coverage = [
             item for item in (evidence_need_coverage or [])
             if isinstance(item, dict)
             and finding.criterion_key in item.get("rubric_criterion_ids", [])
         ]
+        allowed_chunks: dict[int, set[int]] = {}
+        for item in related_coverage:
+            for component in item.get("knowledge_components", []):
+                for locator in component.get("evidence", []):
+                    reference_id = locator["reference_id"]
+                    if locator["version"] == reference_versions.get(reference_id):
+                        allowed_chunks.setdefault(reference_id, set()).add(locator["chunk_id"])
+            for reference in item.get("retrieved_references", []):
+                if not isinstance(reference, dict):
+                    continue
+                reference_id = reference.get("reference_id")
+                if reference_id in reference_versions and reference.get("version") == reference_versions[reference_id]:
+                    allowed_chunks.setdefault(reference_id, set()).update(reference.get("chunk_ids", []))
         allowed_reference_ids = (
-            {
-                int(reference["reference_id"])
-                for item in related_coverage
-                for reference in item.get("retrieved_references", [])
-                if isinstance(reference, dict) and reference.get("reference_id") is not None
-            }
-            | (task_reference_ids or set())
+            set(allowed_chunks) | (task_reference_ids or set())
             if related_coverage else reference_ids
         )
         evidence_valid = bool(finding.evidence) and all(
@@ -1231,11 +1377,21 @@ def _semantic_verification_candidates(
         )
         candidates.append({
             "finding_id": f"criterion:{finding.criterion_key}",
-            "finding": descriptor[:500],
-            "submission_evidence": [quote[:300] for quote in finding.evidence[:2]],
-            "reference_ids": sorted(allowed_reference_ids)[:5],
+            "finding": descriptor,
+            "submission_evidence": list(dict.fromkeys(finding.evidence)),
+            "reference_ids": sorted(allowed_reference_ids),
             "source_evidence_valid": evidence_valid,
         })
+        if separate_text_requirements:
+            candidates[-1].update(
+                finding=finding.feedback,
+                requirement=criterion.guidance if criterion else "",
+                assessment=finding.assessment,
+            )
+        if related_coverage:
+            chunk_map = {key: sorted(ids) for key, ids in allowed_chunks.items() if key not in (task_reference_ids or ())}
+            if chunk_map:
+                candidates[-1]["allowed_chunks"] = chunk_map
 
     responsibility_by_id = {
         str(item.get("responsibility_id")): item
@@ -1279,8 +1435,9 @@ def _semantic_verification_candidates(
                 for reference in references
             )
         )
+        visual_details = {detail["id"]: detail["detail"] for detail in (visible_evidence or [])}
         evidence_quotes = [
-            item.quote for item in assessment.evidence if item.quote
+            item.quote or visual_details.get(item.visual_detail_id) for item in assessment.evidence
         ]
         evidence_valid = bool(assessment.evidence) and all(
             (item.quote in source_text if item.quote and source_text else False)
@@ -1295,12 +1452,14 @@ def _semantic_verification_candidates(
         )
         candidates.append({
             "finding_id": f"responsibility:{responsibility_id}",
-            "finding": descriptor[:500],
-            "submission_evidence": [quote[:300] for quote in evidence_quotes[:2]],
-            "reference_ids": eligible_reference_ids[:5],
+            "finding": descriptor,
+            "submission_evidence": list(dict.fromkeys(quote for quote in evidence_quotes if quote)),
+            "reference_ids": eligible_reference_ids,
             "source_evidence_valid": evidence_valid,
         })
 
+    if omitted_findings is not None:
+        omitted_findings.extend(candidate["finding_id"] for candidate in candidates[10:])
     candidates = candidates[:10]
     relevant_ids: list[int] = []
     for candidate in candidates:
@@ -1313,19 +1472,19 @@ def _semantic_verification_candidates(
         reference_id = int(reference["id"])
         if reference_id not in selected_ids:
             continue
+        scopes = [candidate.get("allowed_chunks", {}).get(reference_id) for candidate in candidates
+                  if reference_id in candidate["reference_ids"]]
+        scoped_chunks = set().union(*scopes) if all(scope is not None for scope in scopes) else None
         chunks = [
             {
                 "chunk_id": int(chunk["chunk_id"]),
-                "text": str(chunk["text"])[:1000],
+                "text": chunk["text"],
             }
-            for chunk in reference.get("chunks", [])[:2]
+            for chunk in reference.get("chunks", [])
             if isinstance(chunk, dict)
             and chunk.get("chunk_id") is not None
             and isinstance(chunk.get("text"), str)
-        ]
-        chunks = [
-            {"chunk_id": chunk["chunk_id"], "text": chunk["text"][:700]}
-            for chunk in chunks
+            and (scoped_chunks is None or chunk["chunk_id"] in scoped_chunks)
         ]
         verification_references.append({
             "id": reference_id,
@@ -1334,10 +1493,16 @@ def _semantic_verification_candidates(
             "chunks": chunks,
         })
     for candidate in candidates:
+        if set(candidate["reference_ids"]) - selected_ids:
+            candidate["reference_scope_limited"] = True
         candidate["reference_ids"] = [
             reference_id for reference_id in candidate["reference_ids"]
             if reference_id in selected_ids
         ]
+        if "allowed_chunks" in candidate:
+            candidate["allowed_chunks"] = {
+                key: ids for key, ids in candidate["allowed_chunks"].items() if key in selected_ids
+            }
     return candidates, verification_references
 
 
@@ -1353,6 +1518,8 @@ def _apply_semantic_verification(
     revision_id: int | None,
     content_sha256: str,
     verification_snapshot: dict[str, Any] | None = None,
+    omitted_findings: list[str] | None = None,
+    text_context: dict[str, Any] | None = None,
 ) -> tuple[EvaluationDraft, dict[str, dict[str, Any]], int]:
     if not candidates:
         if verification_snapshot is not None:
@@ -1375,10 +1542,19 @@ def _apply_semantic_verification(
         revision_id=revision_id,
         content_sha256=content_sha256,
     )
-    result_by_id: dict[str, dict[str, Any]] = {}
+    limit_result = {
+        "semantic_support_state": "not_verified",
+        "locator_validation_state": "not_provided",
+        "reason": "semantic_verification_scope_limit",
+        "explanation": "The bounded verification request could not include all applicable evidence.",
+        "supporting_reference_evidence": [],
+    }
+    result_by_id: dict[str, dict[str, Any]] = dict.fromkeys(omitted_findings or [], limit_result)
     candidates_to_verify = []
     for candidate in candidates:
-        if not candidate["source_evidence_valid"]:
+        if candidate.get("reference_scope_limited"):
+            result_by_id[candidate["finding_id"]] = limit_result
+        elif not candidate["source_evidence_valid"]:
             result_by_id[candidate["finding_id"]] = {
                 "semantic_support_state": "not_verified",
                 "locator_validation_state": "quote_not_contained",
@@ -1395,7 +1571,7 @@ def _apply_semantic_verification(
         elif not candidate["reference_ids"]:
             result_by_id[candidate["finding_id"]] = {
                 "semantic_support_state": "not_verified",
-                "locator_validation_state": "valid",
+                "locator_validation_state": "not_provided",
                 "explanation": "No authorized, retrieved reference was available to verify this finding.",
                 "supporting_reference_evidence": [],
             }
@@ -1404,7 +1580,7 @@ def _apply_semantic_verification(
 
     call_count = 0
     response_by_id: dict[str, Any] = {}
-    verification_failed = False
+    verification_failure = None
     verifier = getattr(provider, "verify_evidence_batch", None)
     if verification_snapshot is not None:
         verification_snapshot.update({
@@ -1421,28 +1597,34 @@ def _apply_semantic_verification(
                 "input": {
                     "findings": candidates_to_verify[:10],
                     "references": references[:5],
+                    **({"text_context": text_context} if text_context is not None else {}),
                 },
             })
         provider_call_started = time.perf_counter()
         try:
-            response = verifier(candidates_to_verify, references)
+            kwargs = {"text_context": text_context} if text_context is not None else {}
+            response = verifier(candidates_to_verify, references, **kwargs)
             batch = SemanticVerificationBatch.model_validate(response)
             result_ids = [item.finding_id for item in batch.results]
-            if len(result_ids) == len(set(result_ids)):
-                response_by_id = {item.finding_id: item for item in batch.results}
-        except (ProviderError, TypeError, ValueError, TimeoutError):
-            verification_failed = True
-            if verification_snapshot is not None:
-                verification_snapshot.update({
-                    "status": "failed",
-                    "reason": "provider_failure_or_invalid_response",
-                })
+            expected_ids = {item["finding_id"] for item in candidates_to_verify[:10]}
+            if len(result_ids) != len(expected_ids) or set(result_ids) != expected_ids:
+                raise ProviderOutputError("Semantic response must cover each requested finding once")
+            response_by_id = {item.finding_id: item for item in batch.results}
+        except SemanticContextLimit:
+            call_count = 0
+            verification_failure = "semantic_verification_context_limit"
+        except (ProviderOutputError, TypeError, ValueError):
+            verification_failure = "semantic_verification_contract_error"
+        except (ProviderError, TimeoutError):
+            verification_failure = "semantic_verification_provider_unavailable"
         finally:
             if verification_snapshot is not None:
                 verification_snapshot["provider_elapsed_ms"] = round(
                     (time.perf_counter() - provider_call_started) * 1000.0,
                     3,
                 )
+                if verification_failure:
+                    verification_snapshot.update(status="failed", reason=verification_failure)
     elif not verification_enabled:
         if verification_snapshot is not None:
             verification_snapshot["reason"] = "semantic_verification_disabled"
@@ -1455,11 +1637,18 @@ def _apply_semantic_verification(
 
     for candidate in candidates_to_verify:
         finding_id = candidate["finding_id"]
-        if verification_failed:
+        if verification_failure:
             result_by_id[finding_id] = {
                 "semantic_support_state": "not_verified",
-                "locator_validation_state": "valid",
-                "explanation": "Semantic verification was unavailable or failed.",
+                "locator_validation_state": "not_provided",
+                "reason": verification_failure,
+                "explanation": (
+                    "Semantic verification returned an invalid response."
+                    if verification_failure == "semantic_verification_contract_error"
+                    else "The complete verification context exceeded the request limit."
+                    if verification_failure == "semantic_verification_context_limit"
+                    else "The semantic verifier request failed."
+                ),
                 "supporting_reference_evidence": [],
             }
             continue
@@ -1481,10 +1670,17 @@ def _apply_semantic_verification(
             }
             continue
         allowed_reference_ids = set(candidate["reference_ids"])
+        allowed_chunks = candidate.get("allowed_chunks", {})
+        candidate_references = [
+            {**reference, "chunks": [chunk for chunk in reference["chunks"]
+                                      if chunk["chunk_id"] in allowed_chunks[reference["id"]]]}
+            if reference["id"] in allowed_chunks else reference
+            for reference in references if reference["id"] in allowed_reference_ids
+        ]
         locator_states = [
             validate_semantic_citation(
                 citation,
-                references=references,
+                references=candidate_references,
                 authorized_reference_ids=allowed_reference_ids,
             )
             for citation in response.citations
@@ -1498,19 +1694,17 @@ def _apply_semantic_verification(
             else "not_verified"
         )
         valid_citations = [
-            citation for citation in response.citations
-            if validate_semantic_citation(
-                citation,
-                references=references,
-                authorized_reference_ids=allowed_reference_ids,
-            ) == "valid"
+            citation for citation, state in zip(response.citations, locator_states) if state == "valid"
         ]
+        inapplicable = text_context is not None and not text_context["employee_citation_requirement"] and (
+            text_grounding.employee_citation_demand(candidate["finding"])
+            or text_grounding.employee_citation_demand(response.explanation)
+        )
         result_by_id[finding_id] = {
-            "semantic_support_state": semantic_state,
+            "semantic_support_state": "unsupported" if inapplicable else semantic_state,
             "locator_validation_state": (
-                "valid" if locators_valid else (
-                    locator_states[0] if locator_states else "not_provided"
-                )
+                next((state for state in locator_states if state != "valid"), "valid")
+                if locator_states else "not_provided"
             ),
             "explanation": response.explanation or (
                 "The evidence is insufficient to establish this finding."
@@ -1521,6 +1715,7 @@ def _apply_semantic_verification(
             "supporting_reference_locators": [
                 citation.model_dump() for citation in valid_citations
             ],
+            **({"reason": text_grounding.INAPPLICABLE_CITATIONS} if inapplicable else {}),
         }
 
     updated_criteria = []
@@ -1717,6 +1912,7 @@ def evaluate_text(
         tenant_id=tenant_id,
         submission_text=inference_text,
         primary_submission_text=source_text,
+        criteria=criteria,
         subrole=subrole,
         brand=brand,
         task_type=task_type,
@@ -1775,14 +1971,7 @@ def evaluate_text(
                     {"key": item.criterion_key, "name": item.name, "guidance": item.guidance}
                     for item in criteria
                 ],
-                [
-                    {
-                        "id": reference["id"],
-                        "title": reference["title"],
-                        "markdown_excerpt": reference["markdown_excerpt"],
-                    }
-                    for reference in references
-                ],
+                _primary_provider_references(references, formal=provider_evaluation_context is not None),
                 _provider_context(
                     memory,
                     role_name=role_name,
@@ -1790,6 +1979,7 @@ def evaluate_text(
                     structured_responsibilities=provider_responsibilities,
                     task_context=effective_retrieval_context,
                     evaluation_context=provider_evaluation_context,
+                    coverage_rows=retrieval_diagnostics.get("evidence_need_coverage", []),
                 ),
             )
             if release_read_context:
@@ -1798,11 +1988,13 @@ def evaluate_text(
             draft = provider.review(*provider_args)
         draft = EvaluationDraft.model_validate(draft)
     except ProviderError as exc:
+        output_error = isinstance(exc, ProviderOutputError)
+        reason = "primary_response_schema_rejected" if output_error else "provider_failure"
         mark_stage(
             metrics,
             "primary_provider_evaluation",
             "failed",
-            reason="provider_failure_or_timeout",
+            reason=reason,
         )
         for stage in (
             "deterministic_evidence_validation",
@@ -1810,13 +2002,13 @@ def evaluate_text(
             "final_guidance_assembly",
         ):
             mark_stage(metrics, stage, "skipped", reason="primary_provider_failure")
-        metrics["termination"] = "provider_failure"
+        metrics["termination"] = reason
         mark_stage(
             metrics,
             "end_to_end",
             "failed",
             elapsed_ms=(time.perf_counter() - end_to_end_started) * 1000.0,
-            reason="provider_failure_or_timeout",
+            reason=reason,
         )
         provider_call_counts = getattr(locals().get("provider"), "call_counts", None)
         if isinstance(provider_call_counts, dict):
@@ -1830,21 +2022,43 @@ def evaluate_text(
             expected_calls=int(metrics["inference_call_count"]),
         )
         raise EvaluationFailure(
-            "provider_failure",
-            provider_failure=True,
+            reason,
+            provider_failure=not output_error,
             instrumentation=metrics,
         ) from exc
     except (TypeError, ValueError) as exc:
         raise EvaluationFailure("invalid_provider_output") from exc
 
     with timed_phase(metrics, "deterministic_evidence_validation"):
-        _validate_draft(
+        original_draft = draft
+        draft, evidence_normalizations = _validate_draft(
             draft,
             source_text=source_text,
             criteria=criteria,
             reference_ids={document["id"] for document in references},
             responsibilities=provider_responsibilities,
+            normalize_wrapped_evidence=(
+                provider_evaluation_context is not None
+                and isinstance(provider, GroqProvider)
+                and provider.model == _FORMAL_TEXT_MODEL
+            ),
         )
+        primary_draft = draft.model_dump()
+        text_verification_context = None
+        if provider_evaluation_context is not None and provider_evaluation_context.task_definition_id is not None:
+            task = provider_evaluation_context
+            citation_requirement = text_grounding.employee_citation_requirement([
+                *task.expected_deliverables, *task.completion_expectations, task.task_description,
+            ])
+            text_verification_context = {
+                "task": task.task_name,
+                "description": task.task_description,
+                "deliverables": task.expected_deliverables,
+                "completion_expectations": task.completion_expectations,
+                "employee_citation_requirement": citation_requirement,
+                "submission_text": source_text if len(source_text) <= 5000 else None,
+            }
+        omitted_findings: list[str] = []
         semantic_candidates, semantic_references = _semantic_verification_candidates(
             draft,
             criteria=criteria,
@@ -1852,6 +2066,8 @@ def evaluate_text(
             references=references,
             source_text=source_text,
             evidence_need_coverage=retrieval_diagnostics.get("evidence_need_coverage", []),
+            omitted_findings=omitted_findings,
+            separate_text_requirements=text_verification_context is not None,
             task_reference_ids={
                 int(item["reference_id"])
                 for item in retrieval_diagnostics.get("task_references", [])
@@ -1875,6 +2091,8 @@ def evaluate_text(
         revision_id=revision_id,
         content_sha256=hashlib.sha256(source_text.encode("utf-8")).hexdigest(),
         verification_snapshot=semantic_snapshot,
+        omitted_findings=omitted_findings,
+        text_context=text_verification_context,
     )
     semantic_elapsed = (time.perf_counter() - semantic_started) * 1000.0
     if semantic_snapshot.get("status") in {"executed", "failed"}:
@@ -1916,7 +2134,112 @@ def evaluate_text(
         getattr(provider, "usage_records", None),
         expected_calls=int(metrics["inference_call_count"]),
     )
-    draft = _apply_context_coverage_downgrades(draft, retrieval_diagnostics)
+    semantic_draft = draft
+    draft = _apply_context_coverage_downgrades(semantic_draft, retrieval_diagnostics)
+    raw_verification = verification_results
+    coverage = retrieval_diagnostics["evidence_need_coverage"]
+    local_criteria = locally_assessed_criteria(coverage)
+    matched_criteria = matched_reference_criteria(coverage)
+    originals = {row["criterion_key"]: row for row in primary_draft.get("criteria", [])}
+    scoped_chunks = {
+        item["finding_id"]: [
+            {"reference_id": reference["id"], "version": reference["version"], **chunk}
+            for reference in semantic_references if reference["id"] in item["reference_ids"]
+            for chunk in reference["chunks"]
+            if reference["id"] not in item.get("allowed_chunks", {})
+            or chunk["chunk_id"] in item["allowed_chunks"][reference["id"]]
+        ]
+        for item in semantic_candidates
+    }
+    specification_scope = {
+        identifier: [chunk["text"] for chunk in chunks] for identifier, chunks in scoped_chunks.items()
+        if raw_verification.get(identifier, {}).get("semantic_support_state") == "unsupported"
+    }
+    product_ids = {(ref["id"], ref["version"]) for ref in references if ref.get("category") == "product_truth"}
+    comparison_facts = {}
+    cited_field_conflicts = {}
+    for key, original in originals.items():
+        identifier = f"criterion:{key}"
+        field_result = raw_verification.get(identifier, {})
+        product_locators = [item for item in field_result.get("supporting_reference_locators", [])
+                            if (item["reference_id"], item["version"]) in product_ids]
+        if not product_locators:
+            continue
+        covered = {" ".join(str(label).split()).casefold()
+                   for item in matched_criteria.get(key, {}).get("knowledge_components", [])
+                   for label in (item.get("label"), item.get("submission_label")) if label}
+        facts, conflicts = verified_model_facts(
+            original["evidence"], {**field_result, "supporting_reference_locators": product_locators},
+            covered_labels=covered,
+        )
+        comparison_facts[key] = facts
+        if conflicts:
+            cited_field_conflicts[key] = conflicts
+    matched_criteria = {key: row for key, row in matched_criteria.items() if key not in cited_field_conflicts}
+    delivered, verification_results, delivery_decisions = text_grounding.ground_text_review(
+        primary_draft, draft.model_dump(), raw_verification, source=source_text,
+        criterion_descriptors={item.criterion_key: f"{item.name} {item.guidance}" for item in criteria},
+        blocked_criteria=set(blocked_criteria(retrieval_diagnostics["evidence_need_coverage"])) | set(local_criteria) | {
+            after.criterion_key for before, after in zip(semantic_draft.criteria, draft.criteria, strict=True)
+            if before != after
+        },
+        product_name=str((effective_retrieval_context or {}).get("product_name") or ""),
+        specification_scope=specification_scope,
+        citation_requirement=(text_verification_context or {}).get("employee_citation_requirement"),
+        product_issues=product_field_issues(coverage),
+        cited_field_conflicts=cited_field_conflicts,
+        approved_claim_scope=scoped_chunks.get("criterion:approved_claims", []),
+    )
+    verified_facts: dict[str, list[dict[str, Any]]] = {}
+    for key, conflicts in cited_field_conflicts.items():
+        delivery_decisions[f"criterion:{key}"]["verified_fact_conflicts"] = conflicts
+    for key, row in matched_criteria.items():
+        identifier = f"criterion:{key}"
+        components = row.get("knowledge_components", [])
+        delivery_decisions[identifier].update(
+            delivered_support="supported", delivery_basis="configured_reference_field_comparison",
+            deterministic_fields=[{
+                "label": item["label"], "value": item["evidence"][0]["value"],
+                "submission_spans": item.get("submission_excerpts", []),
+                "locators": [{name: locator[name] for name in ("reference_id", "version", "chunk_id")}
+                             for locator in item["evidence"]],
+                "provenance": "configured_reference_field_comparison",
+            } for item in components if item.get("submission_comparison") == "match"],
+        )
+        if delivery_decisions[identifier].get("support") != "supported" or key not in originals:
+            continue
+        facts = comparison_facts.get(key, [])
+        verified_facts[key] = facts
+        delivery_decisions[identifier].update(verified_model_facts=facts, verified_fact_conflicts=[])
+    covered_delivery = deliver_criterion_coverage(delivered, coverage, verified_matches=matched_criteria,
+                                                  verified_facts=verified_facts)
+    criterion_names = {item.criterion_key: item.name for item in criteria}
+    supported_criteria = {}
+    for row in covered_delivery.get("criteria", []):
+        key, identifier = row["criterion_key"], f"criterion:{row['criterion_key']}"
+        if row["assessment"] != "met":
+            continue
+        if key in matched_criteria:
+            basis = "configured_reference_field_comparison"
+        elif key in local_criteria:
+            basis = "local_artifact_check"
+        elif (delivery_decisions.get(identifier, {}).get("support") == "supported"
+              and reference_support(raw_verification.get(identifier, {})) == "supported"):
+            basis = "semantic_verification"
+        else:
+            continue
+        supported_criteria[key] = {"feedback": row["feedback"], "basis": basis, "name": criterion_names.get(key, "")}
+    covered_delivery["strengths"] = text_grounding.preserve_verified_strengths(
+        primary_draft, covered_delivery.get("strengths", []), delivery_decisions,
+        supported_criteria=supported_criteria, coverage_rows=coverage,
+    )
+    draft = DeliveredEvaluationDraft.model_validate({**covered_delivery, "text_grounding_containment": True})
+    for key in local_criteria.keys() | blocked_criteria(coverage).keys() | matched_criteria.keys():
+        verification_results.pop(f"criterion:{key}", None)
+    public_semantic_snapshot = {
+        **semantic_snapshot, "results": verification_results,
+        "input": text_grounding.public_verification_input(semantic_snapshot.get("input")),
+    }
     draft = _attach_retrieval_metadata(draft, retrieval_diagnostics)
     with timed_phase(metrics, "final_guidance_assembly"):
         context_snapshot, sufficiency, instrumented = _phase4_outputs(
@@ -1936,7 +2259,7 @@ def evaluate_text(
             inference_call_count=int(metrics["inference_call_count"]),
             provider_ms=float(metrics["provider_ms"] or 0.0),
             metrics=metrics,
-            semantic_verification_snapshot=semantic_snapshot,
+            semantic_verification_snapshot=public_semantic_snapshot,
         )
     end_to_end_ms = (time.perf_counter() - end_to_end_started) * 1000.0
     mark_stage(metrics, "end_to_end", "executed", elapsed_ms=end_to_end_ms)
@@ -1964,7 +2287,17 @@ def evaluate_text(
         content_sha256=hashlib.sha256(source_text.encode("utf-8")).hexdigest(),
         provider=provider.name,
         model=provider.model,
-        result_json=draft.model_dump(),
+        result_json={
+            **draft.model_dump(),
+            text_grounding.AUDIT_KEY: {
+                "method_version": text_grounding.METHOD_VERSION,
+                "raw_provider_response": getattr(provider, "last_review_content", None) or original_draft.model_dump(),
+                "raw_semantic_response": getattr(provider, "last_semantic_content", None),
+                "semantic_verification": semantic_snapshot,
+                "finding_decisions": delivery_decisions,
+                **({"evidence_normalizations": evidence_normalizations} if evidence_normalizations else {}),
+            },
+        },
     )
     patterns = (
         _update_behavioral_memory(
@@ -2048,6 +2381,7 @@ def evaluate_image(
         db,
         tenant_id=tenant_id,
         submission_text="\n".join(f"{criterion.name}\n{criterion.guidance}" for criterion in criteria),
+        criteria=criteria,
         subrole=subrole,
         brand=brand,
         task_type=task_type,
@@ -2107,14 +2441,7 @@ def evaluate_image(
                     {"key": item.criterion_key, "name": item.name, "guidance": item.guidance}
                     for item in criteria
                 ],
-                [
-                    {
-                        "id": reference["id"],
-                        "title": reference["title"],
-                        "markdown_excerpt": reference["markdown_excerpt"],
-                    }
-                    for reference in references
-                ],
+                _primary_provider_references(references, formal=provider_evaluation_context is not None),
                 _provider_context(
                     memory,
                     role_name=role_name,
@@ -2122,6 +2449,7 @@ def evaluate_image(
                     structured_responsibilities=provider_responsibilities,
                     task_context=effective_retrieval_context,
                     evaluation_context=provider_evaluation_context,
+                    coverage_rows=retrieval_diagnostics.get("evidence_need_coverage", []),
                 ),
             )
             if release_read_context:
@@ -2129,11 +2457,13 @@ def evaluate_image(
             provider_draft = provider.review_image(*provider_args)
         provider_draft = ImageEvaluationDraft.model_validate(provider_draft)
     except ProviderError as exc:
+        output_error = isinstance(exc, ProviderOutputError)
+        reason = "primary_response_schema_rejected" if output_error else "provider_failure"
         mark_stage(
             metrics,
             "primary_provider_evaluation",
             "failed",
-            reason="provider_failure_or_timeout",
+            reason=reason,
         )
         for stage in (
             "deterministic_evidence_validation",
@@ -2141,13 +2471,13 @@ def evaluate_image(
             "final_guidance_assembly",
         ):
             mark_stage(metrics, stage, "skipped", reason="primary_provider_failure")
-        metrics["termination"] = "provider_failure"
+        metrics["termination"] = reason
         mark_stage(
             metrics,
             "end_to_end",
             "failed",
             elapsed_ms=(time.perf_counter() - end_to_end_started) * 1000.0,
-            reason="provider_failure_or_timeout",
+            reason=reason,
         )
         provider_call_counts = getattr(locals().get("provider"), "call_counts", None)
         if isinstance(provider_call_counts, dict):
@@ -2160,20 +2490,44 @@ def evaluate_image(
             expected_calls=int(metrics["inference_call_count"]),
         )
         raise EvaluationFailure(
-            "provider_failure",
-            provider_failure=True,
+            reason,
+            provider_failure=not output_error,
             instrumentation=metrics,
         ) from exc
     except (TypeError, ValueError) as exc:
-        raise EvaluationFailure("invalid_provider_output", provider_failure=True) from exc
+        raise EvaluationFailure("invalid_provider_output") from exc
 
     with timed_phase(metrics, "deterministic_evidence_validation"):
-        draft, visual_evidence = _validate_image_draft(
+        draft, _ = _validate_image_draft(
             provider_draft,
             criteria,
             {document["id"] for document in references},
             provider_responsibilities,
         )
+        artifact = evaluation_context.primary_artifact if evaluation_context else None
+        with RasterGrounding(
+            image_bytes, artifact.sha256 if artifact else hashlib.sha256(image_bytes).hexdigest(),
+            artifact.artifact_id if artifact else None,
+        ) as raster:
+            draft, visual_evidence, visual_audit = ground_review(
+                provider_draft, draft, raster,
+                criteria={item.criterion_key: item.guidance for item in criteria},
+                responsibilities={
+                    str(item["responsibility_id"]): str(item.get("description") or "")
+                    for item in provider_responsibilities
+                },
+            )
+        visual_summary = {
+            "method_version": visual_audit["method_version"],
+            "image_sha256": visual_audit["image_sha256"],
+            "observations": visual_audit["observations"],
+            "withheld_finding_count": len(visual_audit["withheld_findings"]),
+            "finding_contradiction": any(item["contradiction_in_finding"] for item in visual_audit["withheld_findings"]),
+            "notice": WITHHELD_NOTICE if (
+                visual_audit.get("withheld_observations") or visual_audit["withheld_findings"]
+            ) else None,
+        }
+        omitted_findings: list[str] = []
         semantic_candidates, semantic_references = _semantic_verification_candidates(
             draft,
             criteria=criteria,
@@ -2182,6 +2536,7 @@ def evaluate_image(
             source_text="",
             visible_evidence=visual_evidence,
             evidence_need_coverage=retrieval_diagnostics.get("evidence_need_coverage", []),
+            omitted_findings=omitted_findings,
             task_reference_ids={
                 int(item["reference_id"])
                 for item in retrieval_diagnostics.get("task_references", [])
@@ -2203,9 +2558,23 @@ def evaluate_image(
         evaluation_context=provider_evaluation_context,
         submission_id=submission_id,
         revision_id=revision_id,
-        content_sha256=hashlib.sha256(image_bytes).hexdigest(),
+        content_sha256=visual_audit["image_sha256"],
         verification_snapshot=semantic_snapshot,
+        omitted_findings=omitted_findings,
     )
+    if verification_results:
+        visual_audit["reference_verification_results"] = verification_results
+        # The verifier can check reference support. Its prose has no authority
+        # to add a new observation about the submitted image.
+        verification_results = {
+            key: {**result, "explanation": (
+                "The cited reference supports this finding."
+                if result["semantic_support_state"] == "supported"
+                else "This finding remains unresolved against the supplied references."
+            )}
+            for key, result in verification_results.items()
+        }
+        semantic_snapshot["results"] = verification_results
     semantic_elapsed = (time.perf_counter() - semantic_started) * 1000.0
     if semantic_snapshot.get("status") in {"executed", "failed"}:
         mark_stage(
@@ -2247,6 +2616,10 @@ def evaluate_image(
         expected_calls=int(metrics["inference_call_count"]),
     )
     draft = _apply_context_coverage_downgrades(draft, retrieval_diagnostics)
+    delivery = deliver_criterion_coverage(draft.model_dump(), retrieval_diagnostics["evidence_need_coverage"])
+    draft = draft.model_copy(update={
+        "criteria": [EvaluationCriterionFeedback.model_validate(finding) for finding in delivery["criteria"]],
+    })
     draft = _attach_retrieval_metadata(draft, retrieval_diagnostics)
     with timed_phase(metrics, "final_guidance_assembly"):
         context_snapshot, sufficiency, instrumented = _phase4_outputs(
@@ -2267,9 +2640,11 @@ def evaluate_image(
             provider_ms=float(metrics["provider_ms"] or 0.0),
             metrics=metrics,
             semantic_verification_snapshot=semantic_snapshot,
+            visual_adjudication=set(visual_audit.get("adjudication_required", ())),
         )
     end_to_end_ms = (time.perf_counter() - end_to_end_started) * 1000.0
     mark_stage(metrics, "end_to_end", "executed", elapsed_ms=end_to_end_ms)
+    context_snapshot["evidence_validation_results"]["visual_grounding"] = visual_summary
     guidance = instrumented.pop("guidance")
     instrumented.update(metrics)
     draft = draft.model_copy(update={
@@ -2291,10 +2666,17 @@ def evaluate_image(
         evaluation_context_snapshot=context_snapshot,
         sufficiency_snapshot=sufficiency,
         instrumentation_snapshot=instrumented,
-        content_sha256=hashlib.sha256(image_bytes).hexdigest(),
+        content_sha256=visual_audit["image_sha256"],
         provider=provider.name,
         model=provider.model,
-        result_json={**draft.model_dump(), "visual_evidence": visual_evidence},
+        result_json={
+            **draft.model_dump(), "visual_evidence": visual_evidence,
+            AUDIT_KEY: {
+                **visual_audit,
+                "raw_provider_response": getattr(provider, "last_review_content", None)
+                or provider_draft.model_dump_json(),
+            },
+        },
     )
     patterns = (
         _update_behavioral_memory(

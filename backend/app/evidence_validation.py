@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 LocatorValidationState = Literal[
@@ -32,23 +32,37 @@ EvidenceValidationState = Literal[
     "semantic_support_unverified",
 ]
 ProviderSemanticState = Literal["supported", "unsupported", "inconclusive"]
+ClaimSupport = Literal["supported", "contradicted", "indeterminate", "verification_unavailable"]
 
 
-class SemanticCitation(BaseModel):
+def reference_support(result: dict[str, Any]) -> ClaimSupport:
+    """An exact locator is necessary for semantic support, but cannot establish it."""
+    if result.get("semantic_support_state") == "supported" and result.get("locator_validation_state") == "valid":
+        return "supported"
+    if result.get("semantic_support_state") in {"unsupported", "inconclusive"}:
+        return "indeterminate"
+    return "verification_unavailable"
+
+
+class SemanticContractModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, json_schema_serialization_defaults_required=True)
+
+
+class SemanticCitation(SemanticContractModel):
     reference_id: int = Field(gt=0)
     version: int = Field(ge=1)
     chunk_id: int = Field(gt=0)
     quote: str = Field(min_length=1, max_length=1200)
 
 
-class SemanticVerificationResult(BaseModel):
+class SemanticVerificationResult(SemanticContractModel):
     finding_id: str = Field(min_length=1, max_length=120)
     status: ProviderSemanticState
     explanation: str = Field(default="", max_length=500)
     citations: list[SemanticCitation] = Field(default_factory=list, max_length=5)
 
 
-class SemanticVerificationBatch(BaseModel):
+class SemanticVerificationBatch(SemanticContractModel):
     results: list[SemanticVerificationResult] = Field(max_length=10)
 
 
@@ -62,6 +76,7 @@ class GuidanceItem(BaseModel):
     evidence_validation_state: EvidenceValidationState = "semantic_support_unverified"
     locator_validation_state: LocatorValidationState = "not_provided"
     semantic_support_state: SemanticSupportState = "not_applicable"
+    claim_support: ClaimSupport | None = None
     explanation: str = ""
     recommended_corrective_action: str = ""
     missing_information: list[str] = Field(default_factory=list)
@@ -215,7 +230,8 @@ def build_guidance_items(
         }
         semantic_state = result["semantic_support_state"]
         locator_state = result["locator_validation_state"]
-        if semantic_state == "supported" and locator_state == "valid":
+        claim_support = result.get("claim_support")
+        if (claim_support == "supported" or semantic_state == "supported") and locator_state == "valid":
             finding_type = "evidence_supported"
         elif semantic_state == "not_applicable":
             finding_type = "suggestion"
@@ -235,10 +251,11 @@ def build_guidance_items(
             ),
             locator_validation_state=locator_state,
             semantic_support_state=semantic_state,
+            claim_support=claim_support,
             explanation=str(result.get("explanation") or finding.get("feedback") or ""),
             recommended_corrective_action=(
                 str(finding.get("feedback") or "")
-                if semantic_state in {"unsupported", "not_verified", "inconclusive"}
+                if claim_support == "supported" or semantic_state in {"unsupported", "not_verified", "inconclusive"}
                 else "Retain the supported claim and cite the current source." if assessment == "met" else ""
             ),
             uncertainty=(
@@ -289,6 +306,7 @@ def build_guidance_items(
                 ),
                 locator_validation_state=locator_state,
                 semantic_support_state=semantic_state,
+                claim_support=result.get("claim_support"),
                 explanation=str(result.get("explanation") or ""),
                 missing_information=[
                     str(value) for value in responsibility.get("missing_information", [])
@@ -301,10 +319,52 @@ def build_guidance_items(
                 ),
                 responsibility_ids=[responsibility_id] if responsibility_id else [],
             ).model_dump())
+    for coverage in evidence_need_coverage or []:
+        if coverage.get("coverage_status") in {
+            "conflicting_requirements", "stale_reference", "unavailable_reference",
+        }:
+            continue
+        gap = coverage.get("knowledge_gap")
+        verified = [
+            component for component in coverage.get("knowledge_components", [])
+            if component.get("submission_comparison") in {"match", "incorrect"}
+        ]
+        if not gap and not any(item["submission_comparison"] == "incorrect" for item in verified):
+            continue
+        for item in items:
+            if set(item["rubric_criterion_ids"]) & set(coverage.get("rubric_criterion_ids", [])):
+                if gap:
+                    item.update(
+                        finding_type="unresolved", explanation=gap, uncertainty=gap,
+                        missing_information=[gap], recommended_corrective_action=gap,
+                    )
+                if item["submission_evidence"] and verified:
+                    locators = [
+                        evidence
+                        for component in verified
+                        for evidence in component.get("evidence", [])
+                    ]
+                    item["supporting_reference_evidence"] = list(dict.fromkeys(
+                        evidence["excerpt"] for evidence in locators
+                    ))
+                    item["supporting_reference_locators"] = [
+                        {**{key: evidence[key] for key in ("reference_id", "version", "chunk_id")},
+                         "quote": evidence["excerpt"]} for evidence in locators
+                    ]
+                    item["locator_validation_state"] = "valid"
+                    item["evidence_validation_state"] = "valid"
+                    if not gap:
+                        item.update(
+                            finding_type="evidence_supported", claim_support="supported",
+                            semantic_support_state="not_applicable",
+                            explanation=item["finding"], recommended_corrective_action=item["finding"],
+                        )
+
     covered_messages = {
-        str(item.get("missing_evidence"))
+        message
         for item in evidence_need_coverage or []
-        if isinstance(item, dict) and item.get("missing_evidence")
+        for message in (item.get("missing_evidence"), item.get("knowledge_gap"))
+        if message
     }
     for message in missing_evidence:
         if message in covered_messages:
@@ -322,6 +382,10 @@ def build_guidance_items(
 
     for coverage in evidence_need_coverage or []:
         if not isinstance(coverage, dict) or not coverage.get("missing_evidence"):
+            continue
+        if coverage.get("knowledge_components") and coverage.get("coverage_status") not in {
+            "conflicting_requirements", "stale_reference", "unavailable_reference",
+        }:
             continue
         state = coverage.get("coverage_status")
         if state not in {

@@ -16,7 +16,10 @@ from app.models import (
     ClarificationRequirement,
     ExpansionSession,
     OnboardingClaim,
+    OnboardingExtractedClaim,
     OnboardingSession,
+    OrganizationalInference,
+    OrganizationalRelationship,
     ProfessionalRole,
     ProfessionalResponsibility,
     ProfessionalResponsibilityVersion,
@@ -108,6 +111,28 @@ def build_proposal_context(db: Session, session: OnboardingSession) -> dict[str,
         RubricVersion.tenant_id == session.tenant_id,
         RubricVersion.is_active.is_(True),
     ).all()
+    organizational_inferences = db.query(OrganizationalInference).filter(
+        OrganizationalInference.tenant_id == session.tenant_id,
+        OrganizationalInference.currentness == "current",
+        OrganizationalInference.verification_state.in_(["supported", "confirmed"]),
+        OrganizationalInference.operational_authority == "contextual_understanding_only",
+        (OrganizationalInference.session_id.is_(None))
+        | (OrganizationalInference.session_id == session.id),
+    ).order_by(OrganizationalInference.id.asc()).all()
+    organizational_relationships = db.query(OrganizationalRelationship).filter(
+        OrganizationalRelationship.tenant_id == session.tenant_id,
+        OrganizationalRelationship.currentness == "current",
+        OrganizationalRelationship.activation_state == "candidate",
+        OrganizationalRelationship.verification_state == "supported",
+        OrganizationalRelationship.operational_authority == "contextual_understanding_only",
+        (OrganizationalRelationship.session_id.is_(None))
+        | (OrganizationalRelationship.session_id == session.id),
+    ).order_by(OrganizationalRelationship.id.asc()).all()
+    extracted_document_claims = db.query(OnboardingExtractedClaim).filter(
+        OnboardingExtractedClaim.tenant_id == session.tenant_id,
+        OnboardingExtractedClaim.session_id == session.id,
+        OnboardingExtractedClaim.verification_state != "rejected",
+    ).order_by(OnboardingExtractedClaim.id.asc()).all()
 
     relevance_text = ""
     if expansion_request is not None:
@@ -227,6 +252,41 @@ def build_proposal_context(db: Session, session: OnboardingSession) -> dict[str,
         "existing_rubrics": [
             {"rubric_id": item.id, "version": item.version, "work_type": item.work_type, "subrole": item.subrole}
             for item in tenant_rubrics
+        ],
+        "organizational_inferences": [
+            {
+                "inference_id": item.id,
+                "entity_type": item.entity_type,
+                "canonical_entity_key": item.canonical_entity_key,
+                "display_name": item.display_name,
+                "interpretation": item.interpretation_json,
+                "verification_state": item.verification_state,
+                "operational_authority": item.operational_authority,
+            }
+            for item in organizational_inferences[:50]
+        ],
+        "organizational_relationships": [
+            {
+                "relationship_id": item.id,
+                "relationship_type": item.relationship_type,
+                "subject_type": item.subject_type,
+                "subject_name": item.subject_name,
+                "target_type": item.target_type,
+                "target_name": item.target_name,
+                "verification_state": item.verification_state,
+                "operational_authority": item.operational_authority,
+            }
+            for item in organizational_relationships[:50]
+        ],
+        "extracted_document_claims": [
+            {
+                "claim_id": item.id,
+                "document_id": item.document_id,
+                "claim_content": item.claim_content,
+                "verification_state": item.verification_state,
+                "authority_state": item.authority_state,
+            }
+            for item in extracted_document_claims[:50]
         ],
     }
 

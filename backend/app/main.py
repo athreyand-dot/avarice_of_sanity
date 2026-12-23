@@ -38,7 +38,7 @@ from app.intelligence import (
 from app.intelligence_contracts import FormalPersistenceContext, IntelligenceError
 from app.config import settings
 from app.database import SessionLocal, get_db
-from app.deps import db_role_names, get_accessible_tenant_id, get_current_user, require_admin, require_mekanic, require_tenant_admin
+from app.deps import db_role_names, get_accessible_tenant_id, get_current_user, require_mekanic, require_tenant_admin
 from app.copywriting import (
     COPYWRITING_GATES,
     CopywritingEvaluationFailure,
@@ -48,10 +48,12 @@ from app.copywriting import (
     validate_copywriting_rubric,
 )
 from app.evaluations import EvaluationFailure, ensure_starter_rubric
+from app.criterion_coverage import rubric_criterion_snapshot
+from app.schemas import criterion_evidence_anchors
 from app.models import AuditLog, AuthSession, BehavioralMemory, ClarificationAnswerRevision, ClarificationQuestion, ClarificationRequirement, ClarificationRound, ClarificationSufficiency, ConfigurationProposal, CopywritingPilotConfig, Department, DepartmentHandoff, DepartmentMembership, DepartmentResourceGrant, EvaluationEvent, EvaluationManagerReview, ExpansionSession, HandoffNotification, Membership, OnboardingClaim, OnboardingContextVersion, OnboardingDocument, OnboardingExtractedClaim, OnboardingSession, OrganizationalGroundingOperation, OrganizationalConflict, OrganizationalInference, OrganizationalInferenceSource, OrganizationalObservation, OrganizationalRelationship, Product, ProfessionalResponsibility, ProfessionalResponsibilityReference, ProfessionalResponsibilityVersion, ProfessionalRole, ProfessionalRoleMigrationIssue, ProposalReviewDecision, ProposalRevision, PublicationOperation, PublicationEntityMapping, ReferenceProduct, ReferenceDocument, RoleName, RubricCriterion, RubricVersion, Submission, SubmissionRevision, TaskDefinition, TaskDefinitionVersion, TenantInvitation, TaskVersionReference, TaskVersionResponsibility, TaskVersionRole, TaskVersionRubric, Tenant, TenantProfessionalRoleConfig, UploadedFile, User
 from app.reference_embeddings import index_reference_document
 from app.reports import build_daily_report, build_monthly_report
-from app.schemas import AuditLogResponse, AuthToken, ClarificationAnswer, ClarificationConflictResolution, ClarificationDefer, ClarificationGenerateRequest, ClarificationNotApplicable, CompanyProvisionRequest, ConfigurationProposalGenerate, CopywritingEvaluationResponse, CopywritingManagerReviewCreate, CopywritingPilotConfigResponse, CopywritingPilotConfigUpdate, CopywritingRubricCreate, CopywritingRubricCriterionResponse, CopywritingRubricVersionResponse, CopywritingSubmissionCreate, CopywritingWorkflowResponse, DailyReportResponse, DepartmentCreate, DepartmentHandoffGenerate, DepartmentHandoffResponse, DepartmentMembershipCreate, DepartmentMembershipResponse, DepartmentResourceGrantCreate, DepartmentResourceGrantResponse, DepartmentResponse, EvaluationDraft, EvaluationEventResponse, ExpansionSessionCreate, FinalizeRequest, HandoffNotificationResponse, InvitationCreate, InvitationResponse, KnowledgeGroundRequest, LoginRequest, MekanicReviewRequest, MonthlyReportResponse, OnboardingClaimCreate, OnboardingContextUpdate, OnboardingDocumentAssociation, OnboardingSessionCreate, ProductCreate, ProductResponse, ProfessionalResponsibilityInput, ProfessionalResponsibilityResponse, ProfessionalResponsibilityVersionResponse, ProfessionalRoleCreate, ProfessionalRoleResponse, ProfessionalRoleUpdate, ProposalEntityEditRequest, ProposalEntityReviewRequest, PublicationPreviewRequest, PublicationRequest, ReferenceDocumentCreate, ReferenceDocumentResponse, ReferenceDocumentUpdate, ReferenceUploadMetadata, ResponsibilityReferenceInput, RevisionCreate, RevisionResponse, RubricCriterionResponse, RubricVersionCreate, RubricVersionResponse, SubmissionCreate, SubmissionResponse, TaskDraftResponse, TaskDraftUpdate, TenantCreate, TenantResponse, UploadedFileResponse, UserCreate, UserResponse, UserRoleUpdate, UserSubroleResponse, UserSubrolesUpdate, VisualEvidence, WorkflowResponse
+from app.schemas import AuditLogResponse, AuthToken, ClarificationAnswer, ClarificationConflictResolution, ClarificationDefer, ClarificationGenerateRequest, ClarificationNotApplicable, CompanyProvisionRequest, ConfigurationProposalGenerate, CopywritingEvaluationResponse, CopywritingManagerReviewCreate, CopywritingPilotConfigResponse, CopywritingPilotConfigUpdate, CopywritingRubricCreate, CopywritingRubricCriterionResponse, CopywritingRubricVersionResponse, CopywritingSubmissionCreate, CopywritingWorkflowResponse, DailyReportResponse, DepartmentCreate, DepartmentHandoffGenerate, DepartmentHandoffResponse, DepartmentMembershipCreate, DepartmentMembershipResponse, DepartmentResourceGrantCreate, DepartmentResourceGrantResponse, DepartmentResponse, EvaluationDraft, EvaluationEventResponse, ExpansionSessionCreate, FinalizeRequest, HandoffNotificationResponse, InvitationCreate, InvitationResponse, KnowledgeGroundRequest, LoginRequest, MekanicReviewRequest, MonthlyReportResponse, OnboardingAiCostPreviewRequest, OnboardingClaimCreate, OnboardingContextUpdate, OnboardingDocumentAssociation, OnboardingSessionCreate, ProductCreate, ProductResponse, ProfessionalResponsibilityInput, ProfessionalResponsibilityResponse, ProfessionalResponsibilityVersionResponse, ProfessionalRoleCreate, ProfessionalRoleResponse, ProfessionalRoleUpdate, ProposalEntityEditRequest, ProposalEntityReviewRequest, PublicationPreviewRequest, PublicationRequest, ReferenceDocumentCreate, ReferenceDocumentResponse, ReferenceDocumentUpdate, ReferenceUploadMetadata, ResponsibilityReferenceInput, RevisionCreate, RevisionResponse, RubricCriterionResponse, RubricVersionCreate, RubricVersionResponse, SubmissionCreate, SubmissionResponse, TaskDraftResponse, TaskDraftUpdate, TenantCreate, TenantResponse, UploadedFileResponse, UserCreate, UserResponse, UserRoleUpdate, UserSubroleResponse, UserSubrolesUpdate, VisualEvidence, WorkflowResponse
 from app.security import create_access_token, create_token_jti, hash_password, verify_password
 from app.storage import StorageError, storage_service
 from app.subroles import SHARED_SUBROLE, SUBROLE_EVALUATION_CONFIG, UNASSIGNED_SUBROLE, subrole_label
@@ -2435,6 +2437,7 @@ def get_organizational_evidence_inventory(
 @app.post("/api/organizational/inferences/analyze")
 def analyze_organizational_inferences(
     session_id: str | None = Query(default=None),
+    context_version: int | None = Query(default=None, ge=1),
     limit: int = Query(default=200, ge=1, le=1000),
     objective: str = Query(default="Infer organizational entities from authorized evidence"),
     actor: User = Depends(require_tenant_admin),
@@ -2442,7 +2445,9 @@ def analyze_organizational_inferences(
     db: Session = Depends(get_db),
 ):
     if session_id is not None:
-        _onboarding_session_for_tenant(db, tenant_id, session_id)
+        session = _onboarding_session_for_tenant(db, tenant_id, session_id)
+        if context_version is not None and session.context_version != context_version:
+            raise HTTPException(status_code=409, detail="Stale context version")
     result = infer_organizational_entities(
         db,
         tenant_id=tenant_id,
@@ -2520,6 +2525,7 @@ def list_organizational_inferences(
 @app.post("/api/organizational/relationships/analyze")
 def analyze_organizational_relationships(
     session_id: str | None = Query(default=None),
+    context_version: int | None = Query(default=None, ge=1),
     limit: int = Query(default=200, ge=1, le=1000),
     objective: str = Query(default="Infer organizational relationships from authorized evidence"),
     actor: User = Depends(require_tenant_admin),
@@ -2527,7 +2533,9 @@ def analyze_organizational_relationships(
     db: Session = Depends(get_db),
 ):
     if session_id is not None:
-        _onboarding_session_for_tenant(db, tenant_id, session_id)
+        session = _onboarding_session_for_tenant(db, tenant_id, session_id)
+        if context_version is not None and session.context_version != context_version:
+            raise HTTPException(status_code=409, detail="Stale context version")
     result = infer_organizational_relationships(
         db,
         tenant_id=tenant_id,
@@ -2826,6 +2834,111 @@ def update_onboarding_context(
         "context_version": session.context_version,
         "context": session.context_json,
         "updated_at": session.updated_at,
+    }
+
+
+@app.post("/api/onboarding/sessions/{session_id}/ai-cost-preview")
+def preview_onboarding_ai_cost(
+    session_id: str,
+    payload: OnboardingAiCostPreviewRequest,
+    actor: User = Depends(require_tenant_admin),
+    tenant_id: int = Depends(get_accessible_tenant_id),
+    db: Session = Depends(get_db),
+):
+    session = _onboarding_session_for_tenant(db, tenant_id, session_id)
+    if payload.context_version is not None and payload.context_version != session.context_version:
+        raise HTTPException(status_code=409, detail="Stale context version")
+
+    provider_available = bool(settings.GROQ_API_KEY)
+    operation = payload.operation
+    estimated_input_tokens = 0
+    output_range = [0, 0]
+    execution_mode = "deterministic_with_ai_fallback"
+    note = ""
+
+    if operation in {"org_inferences", "org_relationships"}:
+        inventory = build_evidence_inventory(db, tenant_id=tenant_id, session_id=session_id, limit=200)
+        payload_chars = len(json.dumps(inventory.get("observations", [])[:200], ensure_ascii=True, default=str)) + len(
+            json.dumps(inventory.get("sources", [])[:200], ensure_ascii=True, default=str)
+        )
+        estimated_input_tokens = max(250, min(6000, payload_chars // 4)) if provider_available else 0
+        output_range = [200, 1200] if provider_available else [0, 0]
+        note = (
+            "Runs deterministic evidence extraction first; invokes Groq only if deterministic coverage is incomplete."
+            if provider_available
+            else "GROQ_API_KEY is not configured; runs deterministic extraction only (0 provider calls)."
+        )
+    elif operation == "clarification_analyze":
+        claims = db.query(OnboardingClaim).filter(
+            OnboardingClaim.tenant_id == tenant_id,
+            OnboardingClaim.session_id == session_id,
+        ).count()
+        ctx_chars = len(json.dumps(session.context_json or {}, ensure_ascii=True))
+        estimated_input_tokens = max(200, (ctx_chars // 4) + claims * 40) if (provider_available and settings.SEMANTIC_EVIDENCE_VERIFICATION_ENABLED) else 0
+        output_range = [100, 600] if estimated_input_tokens > 0 else [0, 0]
+        note = (
+            "Evaluates deterministic sufficiency rules first; invokes Groq semantic verification only if unresolved evidence requires it."
+            if provider_available
+            else "GROQ_API_KEY is not configured; runs deterministic clarification analysis only."
+        )
+    elif operation == "clarification_generate":
+        execution_mode = "ai_primary"
+        open_reqs = db.query(ClarificationRequirement).filter(
+            ClarificationRequirement.tenant_id == tenant_id,
+            ClarificationRequirement.session_id == session_id,
+            ClarificationRequirement.resolution_state.in_(["open", "disputed"]),
+        ).all()
+        if not open_reqs:
+            estimated_input_tokens = 0
+            output_range = [0, 0]
+            note = "No open or disputed requirements found; Groq will not be called."
+        elif provider_available:
+            req_chars = len(json.dumps([r.description for r in open_reqs], ensure_ascii=True)) + len(
+                json.dumps(session.context_json or {}, ensure_ascii=True)
+            )
+            estimated_input_tokens = max(300, req_chars // 4)
+            output_range = [250, 1500]
+            note = "Invokes Groq to generate structured clarification questions for open requirements."
+        else:
+            note = "GROQ_API_KEY is not configured; deterministic fallback questions will be used."
+    elif operation == "proposal_generate":
+        execution_mode = "ai_primary"
+        proposal_ctx = build_proposal_context(db, session)
+        ctx_chars = len(json.dumps(proposal_ctx, ensure_ascii=True, default=str))
+        estimated_input_tokens = max(600, min(14000, ctx_chars // 4)) if provider_available else 0
+        output_range = [600, 3500] if provider_available else [0, 0]
+        note = (
+            "Invokes Groq using onboarding context, claims, clarification answers, and current organizational inferences."
+            if provider_available
+            else "GROQ_API_KEY is not configured; proposal generation requires an active provider."
+        )
+    elif operation == "proposal_ground":
+        if not payload.proposal_id:
+            raise HTTPException(status_code=422, detail="proposal_id is required for proposal_ground preview")
+        proposal = _proposal_for_tenant(db, tenant_id=tenant_id, session_id=session_id, proposal_id=payload.proposal_id)
+        req_count = len((proposal.entities_json or {}).get("knowledge_requirements", []) or [])
+        estimated_input_tokens = (req_count * 350) if (provider_available and settings.SEMANTIC_EVIDENCE_VERIFICATION_ENABLED and req_count > 0) else 0
+        output_range = [req_count * 80, req_count * 250] if estimated_input_tokens > 0 else [0, 0]
+        note = (
+            f"Retrieves approved reference chunks locally first, then invokes Groq semantic verification for up to {req_count} knowledge requirement(s)."
+            if provider_available
+            else "GROQ_API_KEY is not configured; runs local retrieval only."
+        )
+
+    return {
+        "session_id": session_id,
+        "context_version": session.context_version,
+        "operation": operation,
+        "execution_mode": execution_mode,
+        "provider_available": provider_available,
+        "provider_name": "groq",
+        "model_name": settings.GROQ_MODEL,
+        "estimated_input_tokens": estimated_input_tokens,
+        "estimated_output_tokens_range": output_range,
+        "estimated_cost": None,
+        "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
+        "requires_confirmation": provider_available and (estimated_input_tokens > 0 or execution_mode == "ai_primary"),
+        "note": note,
     }
 
 
@@ -6463,6 +6576,26 @@ def list_tenants(user: User = Depends(get_current_user), db: Session = Depends(g
     ]
 
 
+def _submission_title_product(db: Session, tenant_id: int, title: str) -> Product | None:
+    normalized_title = title.strip().lower()
+    if not normalized_title:
+        return None
+    catalog = db.query(Product.id, Product.name).filter(Product.tenant_id == tenant_id)
+    matching_id = None
+    for product_id, name in catalog.yield_per(200):
+        if name.strip().lower() != normalized_title:
+            continue
+        if matching_id is not None:
+            raise HTTPException(
+                status_code=422,
+                detail="More than one product matches the submission title. Select the intended product.",
+            )
+        matching_id = product_id
+    if matching_id is None:
+        return None
+    return db.query(Product).filter(Product.id == matching_id, Product.tenant_id == tenant_id).first()
+
+
 @app.post("/api/submissions", response_model=SubmissionResponse)
 def create_submission(
     payload: SubmissionCreate,
@@ -6530,7 +6663,20 @@ def create_submission(
         ).first()
         if selected_product is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
-        if payload.role_context and payload.role_context.get("brand", "").casefold() not in {
+    elif task_version is None:
+        selected_product = _submission_title_product(db, tenant_id, payload.title)
+    else:
+        input_fields = task_version.input_schema_json or []
+        product_fields = [field["key"] for field in input_fields if field.get("type") == "product"]
+        if len(product_fields) == 1 and task_inputs.get(product_fields[0]) in (None, ""):
+            title_product = _submission_title_product(db, tenant_id, payload.title)
+            if title_product is not None:
+                task_inputs[product_fields[0]] = title_product.id
+                brand_fields = [field["key"] for field in input_fields if field.get("type") == "brand"]
+                if len(brand_fields) == 1 and task_inputs.get(brand_fields[0]) in (None, ""):
+                    task_inputs[brand_fields[0]] = title_product.brand
+    if selected_product is not None and payload.role_context:
+        if payload.role_context.get("brand", "").casefold() not in {
             "",
             selected_product.brand.casefold(),
         }:
@@ -7013,6 +7159,9 @@ def _evaluation_response(
     db: Session,
     authorization_operation: str = "read",
 ) -> EvaluationEventResponse:
+    from app.schemas import DeliveredEvaluationDraft, DeliveredVisualEvidence
+    from app.review_delivery import public_review, public_sufficiency
+
     _require_current_evaluation_reference_access(
         event,
         user=user,
@@ -7020,13 +7169,7 @@ def _evaluation_response(
         db=db,
         operation=authorization_operation,
     )
-    result_data = dict(event.result_json)
-    visual_evidence = result_data.pop("visual_evidence", [])
-    context_snapshot = (
-        event.evaluation_context_snapshot
-        if isinstance(event.evaluation_context_snapshot, dict)
-        else {}
-    )
+    result_data, visual_evidence, context_snapshot = public_review(event.result_json, event.evaluation_context_snapshot)
     rubric_snapshot = context_snapshot.get("rubric")
     historical_rubric_version = (
         rubric_snapshot.get("version")
@@ -7045,14 +7188,14 @@ def _evaluation_response(
         task_snapshot=event.task_snapshot,
         task_input_snapshot=event.task_input_snapshot,
         reference_snapshot=event.reference_snapshot,
-        evaluation_context_snapshot=event.evaluation_context_snapshot,
-        sufficiency_snapshot=event.sufficiency_snapshot,
+        evaluation_context_snapshot=context_snapshot or event.evaluation_context_snapshot,
+        sufficiency_snapshot=public_sufficiency(event.result_json, event.sufficiency_snapshot),
         instrumentation_snapshot=event.instrumentation_snapshot,
         rubric_version=historical_rubric_version,
         provider=event.provider,
         model=event.model,
-        result=EvaluationDraft.model_validate(result_data),
-        visual_evidence=[VisualEvidence.model_validate(item) for item in visual_evidence],
+        result=DeliveredEvaluationDraft.model_validate(result_data),
+        visual_evidence=[DeliveredVisualEvidence.model_validate(item) for item in visual_evidence],
         patterns=patterns,
         created_at=event.created_at,
     )
@@ -7096,6 +7239,8 @@ def _run_review(
             raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Uploaded image storage is temporarily unavailable") from exc
         if exc.reason == "invalid_provider_evidence":
             raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="AI review failed evidence validation") from exc
+        if exc.reason == "primary_response_schema_rejected":
+            raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="AI review response failed schema validation") from exc
         if exc.reason == "responsibility_context_too_large":
             raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="Professional responsibility context exceeds the review limit") from exc
         if exc.provider_failure:
@@ -7415,7 +7560,7 @@ def get_rubric(
         subrole=rubric.subrole,
         is_active=rubric.is_active,
         criteria=[
-            RubricCriterionResponse(key=item.criterion_key, name=item.name, guidance=item.guidance)
+            RubricCriterionResponse(**rubric_criterion_snapshot(item))
             for item in sorted(rubric.criteria, key=lambda criterion: criterion.criterion_key)
         ],
         created_at=rubric.created_at,
@@ -7466,6 +7611,7 @@ def create_rubric_version(
                 criterion_key=item.key,
                 name=item.name,
                 guidance=item.guidance,
+                scoring_anchors=criterion_evidence_anchors(item.evidence_requirements),
             )
             for item in payload.criteria
         ],
@@ -7615,7 +7761,7 @@ def get_copywriting_pilot_config(
 @app.put("/api/copywriting/pilot-config", response_model=CopywritingPilotConfigResponse)
 def update_copywriting_pilot_config(
     payload: CopywritingPilotConfigUpdate,
-    user: User = Depends(require_admin),
+    user: User = Depends(require_tenant_admin),
     tenant_id: int = Depends(get_accessible_tenant_id),
     db: Session = Depends(get_db),
 ):
@@ -7916,7 +8062,7 @@ def get_copywriting_workflow(
 def create_copywriting_manager_review(
     evaluation_id: int,
     payload: CopywritingManagerReviewCreate,
-    user: User = Depends(require_admin),
+    user: User = Depends(require_tenant_admin),
     tenant_id: int = Depends(get_accessible_tenant_id),
     db: Session = Depends(get_db),
 ):
@@ -8766,7 +8912,7 @@ def get_file(
 
 @app.get("/api/audit-logs", response_model=list[AuditLogResponse])
 def audit_logs(
-    user: User = Depends(require_admin),
+    user: User = Depends(require_tenant_admin),
     tenant_id: int = Depends(get_accessible_tenant_id),
     db: Session = Depends(get_db),
 ):

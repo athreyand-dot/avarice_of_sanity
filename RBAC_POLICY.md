@@ -23,6 +23,12 @@
 | Run AI review as Mekanic | No | No | Yes |
 | Configure departments, department memberships, and reference grants | No | Yes, within selected tenant | Yes, within explicitly accessible tenant |
 
+## Dashboard navigation
+
+The dashboard groups pages by the minimum system role required for access. User pages, including History, are available to all three roles. Admin pages, including Workflow evidence and Rubric settings, are available to Admin and Mekanic. Company provisioning and system role assignment appear under Mekanic.
+
+When adding a protected page, declare it under its minimum role in the frontend route groups. The sidebar and direct URL checks use that declaration. Keep the route group and any page-level controls aligned with the backend's tenant, role, and resource permissions.
+
 ## Tenant membership
 
 An ordinary User or Admin must have a `Membership` in the selected tenant. Admin actions are limited to that membership. A Mekanic may select another existing tenant for tenant-scoped operations, but is not promoted to a global scope merely by holding the Mekanic role.

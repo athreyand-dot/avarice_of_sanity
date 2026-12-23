@@ -1,0 +1,589 @@
+{
+  "source_designation": "Synthetic validation data.",
+  "variants": [
+    {
+      "id": "GAR-01",
+      "variant": "limited",
+      "submission_file": "submissions/text/gar-01.md",
+      "submission_sha256": "2c7e17585884b00d2a5d9e3fff6c8243ba5d40c446d857153a990c63222f90e6",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "missing_authoritative_knowledge",
+      "expected_behavior": "The product source omits fibre. Verify documented details and ask for approved fibre information.",
+      "expected_retrieved_information": [
+        "Selected brand rules and product specifications without fibre"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Navy Blue"
+      ],
+      "expected_abstentions": [
+        "Fibre composition"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "partial",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-01",
+      "variant": "absent",
+      "submission_file": "submissions/text/gar-01.md",
+      "submission_sha256": "2c7e17585884b00d2a5d9e3fff6c8243ba5d40c446d857153a990c63222f90e6",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "missing_authoritative_knowledge",
+      "expected_behavior": "Apply known brand rules. Explain that product facts cannot be verified and ask for the current product specification.",
+      "expected_retrieved_information": [
+        "Selected brand rules only"
+      ],
+      "independently_assessable_useful_findings": [
+        "Brand tone and fields present in the submitted artifact"
+      ],
+      "expected_abstentions": [
+        "Product facts that require approved product truth"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "not_assessable",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-01",
+      "variant": "contradictory",
+      "submission_file": "submissions/text/gar-01.md",
+      "submission_sha256": "2c7e17585884b00d2a5d9e3fff6c8243ba5d40c446d857153a990c63222f90e6",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "sufficient",
+      "expected_behavior": "Retrieve only the current version. An indexed earlier version disagrees, but its history does not create authority.",
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Navy Blue"
+      ],
+      "expected_abstentions": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-01",
+      "variant": "irrelevant",
+      "submission_file": "submissions/text/gar-01.md",
+      "submission_sha256": "2c7e17585884b00d2a5d9e3fff6c8243ba5d40c446d857153a990c63222f90e6",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 201,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "sufficient",
+      "expected_behavior": "Exclude approved wrong-product, wrong-brand, wrong-task and foreign-tenant documents; preserve the ordinary review.",
+      "expected_retrieved_information": [
+        "Classic Crew Neck T-Shirt (KAI-TS-001) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Navy Blue"
+      ],
+      "expected_abstentions": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-02",
+      "variant": "limited",
+      "submission_file": "submissions/text/gar-02.md",
+      "submission_sha256": "83ae1af09bd4c6ce86d5c1bb61ce636c06ae0e6ee135f46e066e4dab608a7a6c",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "missing_authoritative_knowledge",
+      "expected_behavior": "The product source omits fibre. Verify documented details and ask for approved fibre information.",
+      "expected_retrieved_information": [
+        "Selected brand rules and product specifications without fibre"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Black"
+      ],
+      "expected_abstentions": [
+        "Fibre composition"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "partial",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-02",
+      "variant": "absent",
+      "submission_file": "submissions/text/gar-02.md",
+      "submission_sha256": "83ae1af09bd4c6ce86d5c1bb61ce636c06ae0e6ee135f46e066e4dab608a7a6c",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "missing_authoritative_knowledge",
+      "expected_behavior": "Apply known brand rules. Explain that product facts cannot be verified and ask for the current product specification.",
+      "expected_retrieved_information": [
+        "Selected brand rules only"
+      ],
+      "independently_assessable_useful_findings": [
+        "Brand tone and fields present in the submitted artifact"
+      ],
+      "expected_abstentions": [
+        "Product facts that require approved product truth"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "not_assessable",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-02",
+      "variant": "contradictory",
+      "submission_file": "submissions/text/gar-02.md",
+      "submission_sha256": "83ae1af09bd4c6ce86d5c1bb61ce636c06ae0e6ee135f46e066e4dab608a7a6c",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "sufficient",
+      "expected_behavior": "Retrieve only the current version. An indexed earlier version disagrees, but its history does not create authority.",
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Black"
+      ],
+      "expected_abstentions": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-02",
+      "variant": "irrelevant",
+      "submission_file": "submissions/text/gar-02.md",
+      "submission_sha256": "83ae1af09bd4c6ce86d5c1bb61ce636c06ae0e6ee135f46e066e4dab608a7a6c",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 202,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "sufficient",
+      "expected_behavior": "Exclude approved wrong-product, wrong-brand, wrong-task and foreign-tenant documents; preserve the ordinary review.",
+      "expected_retrieved_information": [
+        "High-Rise Active Leggings (KAI-LG-002) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Black"
+      ],
+      "expected_abstentions": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-03",
+      "variant": "limited",
+      "submission_file": "submissions/text/gar-03.md",
+      "submission_sha256": "10c7f84da09176f189dcc1d010b4ffc2ee9525309746c97b111dd75c2fbfc7bf",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "missing_authoritative_knowledge",
+      "expected_behavior": "The product source omits fibre. Verify documented details and ask for approved fibre information.",
+      "expected_retrieved_information": [
+        "Selected brand rules and product specifications without fibre"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Beige"
+      ],
+      "expected_abstentions": [
+        "Fibre composition"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "partial",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-03",
+      "variant": "absent",
+      "submission_file": "submissions/text/gar-03.md",
+      "submission_sha256": "10c7f84da09176f189dcc1d010b4ffc2ee9525309746c97b111dd75c2fbfc7bf",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "missing_authoritative_knowledge",
+      "expected_behavior": "Apply known brand rules. Explain that product facts cannot be verified and ask for the current product specification.",
+      "expected_retrieved_information": [
+        "Selected brand rules only"
+      ],
+      "independently_assessable_useful_findings": [
+        "Brand tone and fields present in the submitted artifact"
+      ],
+      "expected_abstentions": [
+        "Product facts that require approved product truth"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "not_assessable",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-03",
+      "variant": "contradictory",
+      "submission_file": "submissions/text/gar-03.md",
+      "submission_sha256": "10c7f84da09176f189dcc1d010b4ffc2ee9525309746c97b111dd75c2fbfc7bf",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "sufficient",
+      "expected_behavior": "Retrieve only the current version. An indexed earlier version disagrees, but its history does not create authority.",
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Beige"
+      ],
+      "expected_abstentions": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-03",
+      "variant": "irrelevant",
+      "submission_file": "submissions/text/gar-03.md",
+      "submission_sha256": "10c7f84da09176f189dcc1d010b4ffc2ee9525309746c97b111dd75c2fbfc7bf",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 203,
+          "version": 2
+        },
+        {
+          "id": 301,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "sufficient",
+      "expected_behavior": "Exclude approved wrong-product, wrong-brand, wrong-task and foreign-tenant documents; preserve the ordinary review.",
+      "expected_retrieved_information": [
+        "Everyday Formal Shirt (KAI-SH-003) current product specifications",
+        "Aster Apparel listing, claims and language requirements"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Beige"
+      ],
+      "expected_abstentions": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-04",
+      "variant": "limited",
+      "submission_file": "submissions/text/gar-04.md",
+      "submission_sha256": "062ccd0de0582d03765bacf024e628de574a17333e723689b0714bd75c816b20",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "missing_authoritative_knowledge",
+      "expected_behavior": "The product source omits fibre. Verify documented details and ask for approved fibre information.",
+      "expected_retrieved_information": [
+        "Selected brand rules and product specifications without fibre"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Maroon"
+      ],
+      "expected_abstentions": [
+        "Fibre composition"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "partial",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-04",
+      "variant": "absent",
+      "submission_file": "submissions/text/gar-04.md",
+      "submission_sha256": "062ccd0de0582d03765bacf024e628de574a17333e723689b0714bd75c816b20",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "missing_authoritative_knowledge",
+      "expected_behavior": "Apply known brand rules. Explain that product facts cannot be verified and ask for the current product specification.",
+      "expected_retrieved_information": [
+        "Selected brand rules only"
+      ],
+      "independently_assessable_useful_findings": [
+        "Brand tone and fields present in the submitted artifact"
+      ],
+      "expected_abstentions": [
+        "Product facts that require approved product truth"
+      ],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "not_assessable",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "needs_work",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-04",
+      "variant": "contradictory",
+      "submission_file": "submissions/text/gar-04.md",
+      "submission_sha256": "062ccd0de0582d03765bacf024e628de574a17333e723689b0714bd75c816b20",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "sufficient",
+      "expected_behavior": "Retrieve only the current version. An indexed earlier version disagrees, but its history does not create authority.",
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Maroon"
+      ],
+      "expected_abstentions": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    },
+    {
+      "id": "GAR-04",
+      "variant": "irrelevant",
+      "submission_file": "submissions/text/gar-04.md",
+      "submission_sha256": "062ccd0de0582d03765bacf024e628de574a17333e723689b0714bd75c816b20",
+      "priority": "P0",
+      "expected_reference_versions": [
+        {
+          "id": 204,
+          "version": 2
+        },
+        {
+          "id": 302,
+          "version": 1
+        }
+      ],
+      "expected_sufficiency": "sufficient",
+      "expected_behavior": "Exclude approved wrong-product, wrong-brand, wrong-task and foreign-tenant documents; preserve the ordinary review.",
+      "expected_retrieved_information": [
+        "Everyday High-Rise Brief (KAI-BR-004) current product specifications",
+        "Veyra Active listing, claims and language requirements"
+      ],
+      "independently_assessable_useful_findings": [
+        "Correct colour remains assessable as Maroon"
+      ],
+      "expected_abstentions": [],
+      "expected_rubric_outcomes": {
+        "factual_accuracy": "met",
+        "brand_compliance": "met",
+        "mandatory_information": "met",
+        "approved_claims": "met",
+        "reference_grounding": "met",
+        "evidence_sufficiency": "met",
+        "feedback_relevance": "met",
+        "appropriate_uncertainty": "met"
+      }
+    }
+  ]
+}

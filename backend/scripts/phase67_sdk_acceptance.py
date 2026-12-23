@@ -36,9 +36,9 @@ class IntegratedProvider(EvidenceProvider):
         self.supported = "requires 125" not in text
         return super().review(text, criteria, references, context)
 
-    def verify_evidence_batch(self, findings, references):
+    def verify_evidence_batch(self, findings, references, *, text_context=None):
         self.verifications += 1
-        return super().verify_evidence_batch(findings, references)
+        return super().verify_evidence_batch(findings, references, text_context=text_context)
 
 
 def provision(client, name, admin, employee, user_id, task, scopes=PASSIVE):

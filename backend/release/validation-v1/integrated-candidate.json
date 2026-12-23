@@ -1,0 +1,654 @@
+{
+  "version": "gar-integrated-executable-v1",
+  "candidate_source_sha256": "dc9d7f68ce11957e7b6b39aca931c7c47b828887c3f1ebb0c21cc2353063d7f5",
+  "candidate_protected_sha256": "6c7bfd174d76b4bfee233fc4f5bd6d388721241cc47647bc28eb3493b5d09c6d",
+  "evaluator_v7_sha256": "f94097b91207fb03e5a8ef03dee9ee6e362007bc45b92a81025bbccf6c749972",
+  "dataset_sha256": "1f26545cdda933f3629f179eb5aab167cb3be89ea7c22a099f779ff422dd9762",
+  "config_sha256": "81ac8fcf211850c1f94c6f6637bf69c473857a390fa2e064068e0e6f215db53b",
+  "model": "openai/gpt-oss-120b",
+  "scope": "GAR-01 through GAR-05 original text trial 1",
+  "primary_caps": {
+    "GAR-01": 2800,
+    "GAR-02": 1600,
+    "GAR-03": 1600,
+    "GAR-04": 1600,
+    "GAR-05": 1600
+  },
+  "verifier_cap": 1800,
+  "dispatch_policy": "release-one-attempt-v1",
+  "max_requests": 10,
+  "max_retries": 0,
+  "max_fallbacks": 0,
+  "actual_inference_requests": 0,
+  "qualifying_live_rows": 0,
+  "arm_plans": {
+    "A": {
+      "slots": [
+        {
+          "case": "GAR-01",
+          "stage": "primary",
+          "body_sha256": "cba30a23dc97e995cd9d5cff43960f8119540104a51633193fbe53d778966b26",
+          "mock_reservation": {
+            "input": 4174,
+            "completion": 2800,
+            "total": 6974
+          },
+          "reservation": {
+            "input": 4174,
+            "completion": 2800,
+            "total": 6974
+          }
+        },
+        {
+          "case": "GAR-01",
+          "stage": "semantic",
+          "body_sha256": "1921573837555a9c906e36cc19757e71053c294d72ecb8da951bfbe919c35f1b",
+          "mock_reservation": {
+            "input": 2386,
+            "completion": 1800,
+            "total": 4186
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-02",
+          "stage": "primary",
+          "body_sha256": "b9b6012508bbfa8e61a21b1a6bdcb7146e999863852eda5e233bfbc06c2d5549",
+          "mock_reservation": {
+            "input": 4138,
+            "completion": 1600,
+            "total": 5738
+          },
+          "reservation": {
+            "input": 4138,
+            "completion": 1600,
+            "total": 5738
+          }
+        },
+        {
+          "case": "GAR-02",
+          "stage": "semantic",
+          "body_sha256": "2c5aaf223d5249ba3ee94bdc6c45236b51bceab249a8bbcda58e59726ab6cafb",
+          "mock_reservation": {
+            "input": 2517,
+            "completion": 1800,
+            "total": 4317
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-03",
+          "stage": "primary",
+          "body_sha256": "e0d42cfd39927c4cc679cc0010dfe1c69b69ea1149f2883802ee8bbcadc05c13",
+          "mock_reservation": {
+            "input": 4116,
+            "completion": 1600,
+            "total": 5716
+          },
+          "reservation": {
+            "input": 4116,
+            "completion": 1600,
+            "total": 5716
+          }
+        },
+        {
+          "case": "GAR-03",
+          "stage": "semantic",
+          "body_sha256": "02e50c1c6172bc633300eb082509db243902611e92fe3fef7eb92fc4f64bb164",
+          "mock_reservation": {
+            "input": 2438,
+            "completion": 1800,
+            "total": 4238
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-04",
+          "stage": "primary",
+          "body_sha256": "a26ad38f37d1731dd727b8a10a2f19c85b2c97032aca7c73a88b359037997dd0",
+          "mock_reservation": {
+            "input": 4058,
+            "completion": 1600,
+            "total": 5658
+          },
+          "reservation": {
+            "input": 4058,
+            "completion": 1600,
+            "total": 5658
+          }
+        },
+        {
+          "case": "GAR-04",
+          "stage": "semantic",
+          "body_sha256": "3384eed8aa5e9a662bc471ef144e6c3d9907f72a9178aa824fcdebe8acc2cc56",
+          "mock_reservation": {
+            "input": 2463,
+            "completion": 1800,
+            "total": 4263
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-05",
+          "stage": "primary",
+          "body_sha256": "2757a0754d9ea06d7e9d19125c8dcf258ee02741951b5b2f8fd164fb79ec6ea3",
+          "mock_reservation": {
+            "input": 4164,
+            "completion": 1600,
+            "total": 5764
+          },
+          "reservation": {
+            "input": 4164,
+            "completion": 1600,
+            "total": 5764
+          }
+        },
+        {
+          "case": "GAR-05",
+          "stage": "semantic",
+          "body_sha256": "8494a5246ff714ea079a9f596a2f4c6529a6e882fd4c226de4bf1d4ebf030cff",
+          "mock_reservation": {
+            "input": 2386,
+            "completion": 1800,
+            "total": 4186
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        }
+      ],
+      "history_matches": 5,
+      "mock_reserved_tokens": 51040,
+      "admission_ceiling_tokens": 58850
+    },
+    "B": {
+      "slots": [
+        {
+          "case": "GAR-01",
+          "stage": "primary",
+          "body_sha256": "cba30a23dc97e995cd9d5cff43960f8119540104a51633193fbe53d778966b26",
+          "mock_reservation": {
+            "input": 4174,
+            "completion": 2800,
+            "total": 6974
+          },
+          "reservation": {
+            "input": 4174,
+            "completion": 2800,
+            "total": 6974
+          }
+        },
+        {
+          "case": "GAR-01",
+          "stage": "semantic",
+          "body_sha256": "463d295bf8c728f006c186a7c203c129bec416abdb95c62af31b1bdb0b039cf4",
+          "mock_reservation": {
+            "input": 2386,
+            "completion": 1800,
+            "total": 4186
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-02",
+          "stage": "primary",
+          "body_sha256": "b9b6012508bbfa8e61a21b1a6bdcb7146e999863852eda5e233bfbc06c2d5549",
+          "mock_reservation": {
+            "input": 4138,
+            "completion": 1600,
+            "total": 5738
+          },
+          "reservation": {
+            "input": 4138,
+            "completion": 1600,
+            "total": 5738
+          }
+        },
+        {
+          "case": "GAR-02",
+          "stage": "semantic",
+          "body_sha256": "ff3421e2a59e0ce19fc6af475be464ed4ceb396b1c613d498b2507e0a17100fe",
+          "mock_reservation": {
+            "input": 2517,
+            "completion": 1800,
+            "total": 4317
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-03",
+          "stage": "primary",
+          "body_sha256": "e0d42cfd39927c4cc679cc0010dfe1c69b69ea1149f2883802ee8bbcadc05c13",
+          "mock_reservation": {
+            "input": 4116,
+            "completion": 1600,
+            "total": 5716
+          },
+          "reservation": {
+            "input": 4116,
+            "completion": 1600,
+            "total": 5716
+          }
+        },
+        {
+          "case": "GAR-03",
+          "stage": "semantic",
+          "body_sha256": "5d5deb1ef9a6ef9e92062fa1de3269ee3f0af52402392c8d6378e6b8b87af3a1",
+          "mock_reservation": {
+            "input": 2438,
+            "completion": 1800,
+            "total": 4238
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-04",
+          "stage": "primary",
+          "body_sha256": "a26ad38f37d1731dd727b8a10a2f19c85b2c97032aca7c73a88b359037997dd0",
+          "mock_reservation": {
+            "input": 4058,
+            "completion": 1600,
+            "total": 5658
+          },
+          "reservation": {
+            "input": 4058,
+            "completion": 1600,
+            "total": 5658
+          }
+        },
+        {
+          "case": "GAR-04",
+          "stage": "semantic",
+          "body_sha256": "3802e062363d8535c319755d90e4c67f1c7cc0da70f4412f3cc9d97e4a67562c",
+          "mock_reservation": {
+            "input": 2463,
+            "completion": 1800,
+            "total": 4263
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-05",
+          "stage": "primary",
+          "body_sha256": "2757a0754d9ea06d7e9d19125c8dcf258ee02741951b5b2f8fd164fb79ec6ea3",
+          "mock_reservation": {
+            "input": 4164,
+            "completion": 1600,
+            "total": 5764
+          },
+          "reservation": {
+            "input": 4164,
+            "completion": 1600,
+            "total": 5764
+          }
+        },
+        {
+          "case": "GAR-05",
+          "stage": "semantic",
+          "body_sha256": "ac8530fe111e20a454175384a7ecd92ccdcda2889ab4012a8460bf93b4c4576a",
+          "mock_reservation": {
+            "input": 2386,
+            "completion": 1800,
+            "total": 4186
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        }
+      ],
+      "history_matches": 5,
+      "mock_reserved_tokens": 51040,
+      "admission_ceiling_tokens": 58850
+    },
+    "C": {
+      "slots": [
+        {
+          "case": "GAR-01",
+          "stage": "primary",
+          "body_sha256": "cba30a23dc97e995cd9d5cff43960f8119540104a51633193fbe53d778966b26",
+          "mock_reservation": {
+            "input": 4174,
+            "completion": 2800,
+            "total": 6974
+          },
+          "reservation": {
+            "input": 4174,
+            "completion": 2800,
+            "total": 6974
+          }
+        },
+        {
+          "case": "GAR-01",
+          "stage": "semantic",
+          "body_sha256": "14c05c8ff2c8454d45e7ae9079dfb13723fe6b8fd01f20156c36e11da1400bdf",
+          "mock_reservation": {
+            "input": 2522,
+            "completion": 1800,
+            "total": 4322
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-02",
+          "stage": "primary",
+          "body_sha256": "b9b6012508bbfa8e61a21b1a6bdcb7146e999863852eda5e233bfbc06c2d5549",
+          "mock_reservation": {
+            "input": 4138,
+            "completion": 1600,
+            "total": 5738
+          },
+          "reservation": {
+            "input": 4138,
+            "completion": 1600,
+            "total": 5738
+          }
+        },
+        {
+          "case": "GAR-02",
+          "stage": "semantic",
+          "body_sha256": "8f50b8373c61472840df5f6d48482871f27d4142fd82e862539c969d4491bb2e",
+          "mock_reservation": {
+            "input": 2665,
+            "completion": 1800,
+            "total": 4465
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-03",
+          "stage": "primary",
+          "body_sha256": "e0d42cfd39927c4cc679cc0010dfe1c69b69ea1149f2883802ee8bbcadc05c13",
+          "mock_reservation": {
+            "input": 4116,
+            "completion": 1600,
+            "total": 5716
+          },
+          "reservation": {
+            "input": 4116,
+            "completion": 1600,
+            "total": 5716
+          }
+        },
+        {
+          "case": "GAR-03",
+          "stage": "semantic",
+          "body_sha256": "c80dd658fc12a145a8ef1916b7096cf02854f46920de49d3db179f3c8c652a1c",
+          "mock_reservation": {
+            "input": 2594,
+            "completion": 1800,
+            "total": 4394
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-04",
+          "stage": "primary",
+          "body_sha256": "a26ad38f37d1731dd727b8a10a2f19c85b2c97032aca7c73a88b359037997dd0",
+          "mock_reservation": {
+            "input": 4058,
+            "completion": 1600,
+            "total": 5658
+          },
+          "reservation": {
+            "input": 4058,
+            "completion": 1600,
+            "total": 5658
+          }
+        },
+        {
+          "case": "GAR-04",
+          "stage": "semantic",
+          "body_sha256": "32a054d8cf74314e891d4ef34d9f5f821a0c2b73fe4db16cd17125d2a63a7c60",
+          "mock_reservation": {
+            "input": 2611,
+            "completion": 1800,
+            "total": 4411
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-05",
+          "stage": "primary",
+          "body_sha256": "2757a0754d9ea06d7e9d19125c8dcf258ee02741951b5b2f8fd164fb79ec6ea3",
+          "mock_reservation": {
+            "input": 4164,
+            "completion": 1600,
+            "total": 5764
+          },
+          "reservation": {
+            "input": 4164,
+            "completion": 1600,
+            "total": 5764
+          }
+        },
+        {
+          "case": "GAR-05",
+          "stage": "semantic",
+          "body_sha256": "1e9c49d532d19842748a738ed783012567e24f7e1cfc903dc77e442c88cf215e",
+          "mock_reservation": {
+            "input": 2522,
+            "completion": 1800,
+            "total": 4322
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        }
+      ],
+      "history_matches": 5,
+      "mock_reserved_tokens": 51764,
+      "admission_ceiling_tokens": 58850
+    },
+    "D": {
+      "slots": [
+        {
+          "case": "GAR-01",
+          "stage": "primary",
+          "body_sha256": "cba30a23dc97e995cd9d5cff43960f8119540104a51633193fbe53d778966b26",
+          "mock_reservation": {
+            "input": 4174,
+            "completion": 2800,
+            "total": 6974
+          },
+          "reservation": {
+            "input": 4174,
+            "completion": 2800,
+            "total": 6974
+          }
+        },
+        {
+          "case": "GAR-01",
+          "stage": "semantic",
+          "body_sha256": "3df629f81e54fe0d3f2084906a29b36d2055f489e515cbae6f86284115a1ae96",
+          "mock_reservation": {
+            "input": 2522,
+            "completion": 1800,
+            "total": 4322
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-02",
+          "stage": "primary",
+          "body_sha256": "b9b6012508bbfa8e61a21b1a6bdcb7146e999863852eda5e233bfbc06c2d5549",
+          "mock_reservation": {
+            "input": 4138,
+            "completion": 1600,
+            "total": 5738
+          },
+          "reservation": {
+            "input": 4138,
+            "completion": 1600,
+            "total": 5738
+          }
+        },
+        {
+          "case": "GAR-02",
+          "stage": "semantic",
+          "body_sha256": "e506eeaf5632764a1a2bc810cb4f5222ef2639a5896e09ee51cd3513f061ee9d",
+          "mock_reservation": {
+            "input": 2665,
+            "completion": 1800,
+            "total": 4465
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-03",
+          "stage": "primary",
+          "body_sha256": "e0d42cfd39927c4cc679cc0010dfe1c69b69ea1149f2883802ee8bbcadc05c13",
+          "mock_reservation": {
+            "input": 4116,
+            "completion": 1600,
+            "total": 5716
+          },
+          "reservation": {
+            "input": 4116,
+            "completion": 1600,
+            "total": 5716
+          }
+        },
+        {
+          "case": "GAR-03",
+          "stage": "semantic",
+          "body_sha256": "dafd596011eca79b1fcc26f9b037f816089fe989500bb01007d6fe1c74accc61",
+          "mock_reservation": {
+            "input": 2594,
+            "completion": 1800,
+            "total": 4394
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-04",
+          "stage": "primary",
+          "body_sha256": "a26ad38f37d1731dd727b8a10a2f19c85b2c97032aca7c73a88b359037997dd0",
+          "mock_reservation": {
+            "input": 4058,
+            "completion": 1600,
+            "total": 5658
+          },
+          "reservation": {
+            "input": 4058,
+            "completion": 1600,
+            "total": 5658
+          }
+        },
+        {
+          "case": "GAR-04",
+          "stage": "semantic",
+          "body_sha256": "bb92607883bdcb05fefe9d5c8a626ac0248951a28719aaccd6d033c5e0b2b9a5",
+          "mock_reservation": {
+            "input": 2611,
+            "completion": 1800,
+            "total": 4411
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        },
+        {
+          "case": "GAR-05",
+          "stage": "primary",
+          "body_sha256": "2757a0754d9ea06d7e9d19125c8dcf258ee02741951b5b2f8fd164fb79ec6ea3",
+          "mock_reservation": {
+            "input": 4164,
+            "completion": 1600,
+            "total": 5764
+          },
+          "reservation": {
+            "input": 4164,
+            "completion": 1600,
+            "total": 5764
+          }
+        },
+        {
+          "case": "GAR-05",
+          "stage": "semantic",
+          "body_sha256": "92af5c150c825fedb955e1c9dc0451408b0aabbc193e13104b2cd1bc6c47147e",
+          "mock_reservation": {
+            "input": 2522,
+            "completion": 1800,
+            "total": 4322
+          },
+          "reservation": {
+            "input": 4000,
+            "completion": 1800,
+            "total": 5800
+          }
+        }
+      ],
+      "history_matches": 5,
+      "mock_reserved_tokens": 51764,
+      "admission_ceiling_tokens": 58850
+    }
+  }
+}

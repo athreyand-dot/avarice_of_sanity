@@ -1,3 +1,4 @@
+import json
 import os
 import tempfile
 import uuid
@@ -217,6 +218,29 @@ def review_entity(client, headers, session_id, proposal, entity_type, entity_id,
     )
     assert response.status_code == 200
     return response.json()
+
+
+@pytest.mark.parametrize(('provider_enabled', 'verification_enabled'), [(True, True), (True, False), (False, True)])
+def test_grounding_cost_preview_uses_persisted_proposal_requirements(client, monkeypatch, provider_enabled, verification_enabled):
+    headers, _ = provision_admin(client, 'grounding-preview')
+    session_id, proposal = create_session_and_proposal(client, headers, monkeypatch)
+    requirements = len(proposal['entities']['knowledge_requirements'])
+    assert requirements > 0
+    monkeypatch.setattr(main_module.settings, 'GROQ_API_KEY', 'offline-preview-fixture' if provider_enabled else '')
+    monkeypatch.setattr(main_module.settings, 'SEMANTIC_EVIDENCE_VERIFICATION_ENABLED', verification_enabled)
+
+    response = client.post(f'/api/onboarding/sessions/{session_id}/ai-cost-preview', headers=headers, json={
+        'operation': 'proposal_ground', 'proposal_id': proposal['id'],
+    })
+
+    assert response.status_code == 200, response.text
+    preview = response.json()
+    invokes_provider = provider_enabled and verification_enabled
+    assert preview['requires_confirmation'] is invokes_provider
+    assert preview['estimated_input_tokens'] == (requirements * 350 if invokes_provider else 0)
+    assert preview['estimated_output_tokens_range'] == ([requirements * 80, requirements * 250] if invokes_provider else [0, 0])
+    with SessionLocal() as db:
+        assert db.query(OrganizationalGroundingOperation).filter_by(proposal_id=proposal['id']).count() == 0
 
 
 def test_pending_and_rejected_entities_cannot_publish(client, monkeypatch):
@@ -728,6 +752,9 @@ def test_successful_publication_creates_active_records_and_employee_task_submiss
         "identifier. Do not mark an unverified record as compliant. Escalate unresolved "
         "discrepancies to the operations manager."
     )
+    contract_path = Path(__file__).resolve().parents[1] / "evaluation/phase55-operations-acceptance-v2.json"
+    contract = json.loads(contract_path.read_text(encoding="utf-8"))
+    assert contract["approved_excerpt"] in approved_reference_text
 
     with SessionLocal() as db:
         from app.models import ReferenceDocument
@@ -868,7 +895,9 @@ def test_successful_publication_creates_active_records_and_employee_task_submiss
             TaskDefinitionVersion.is_published.is_(True),
         ).first()
         assert task_version is not None
-        assert task_version.input_schema_json
+        assert [field["key"] for field in task_version.input_schema_json if field["required"]] == (
+            contract["required_input_keys"]
+        )
 
     employee_login_email = f"phase55-employee-{uuid.uuid4().hex[:6]}@example.com"
     employee_username = f"employee-{uuid.uuid4().hex[:6]}"
@@ -1011,15 +1040,16 @@ def test_successful_publication_creates_active_records_and_employee_task_submiss
         item["coverage_status"] != "missing_submission_information"
         for item in deliverable_coverage
     )
-    assert evaluation_response["sufficiency_snapshot"]["state"] == (
-        "missing_submission_information"
-    )
-    assert evaluation_response["result"]["sufficiency"]["state"] == (
-        "missing_submission_information"
-    )
+    expected_state = contract["unverified_owner_claim_state"]
+    assert evaluation_response["sufficiency_snapshot"]["state"] == expected_state
+    assert evaluation_response["result"]["sufficiency"]["state"] == expected_state
+    assert any(issue["state"] == expected_state and issue["responsibility_ids"]
+               for issue in evaluation_response["sufficiency_snapshot"]["issues"])
     assert any(
-        "Escalation owner" in issue["reason"]
-        for issue in evaluation_response["sufficiency_snapshot"]["issues"]
+        item["finding_type"] == contract["unverified_owner_claim_finding_type"]
+        and item["semantic_support_state"] in {"not_verified", "inconclusive"}
+        and item["responsibility_ids"]
+        for item in evaluation_response["result"]["guidance"]
     )
     assert evaluation_response["task_input_snapshot"] == {
         "operations_review_report": operations_report,
@@ -1036,9 +1066,7 @@ def test_successful_publication_creates_active_records_and_employee_task_submiss
         persisted_event = db.query(EvaluationEvent).filter(
             EvaluationEvent.submission_id == submission_id,
         ).one()
-        assert persisted_event.sufficiency_snapshot["state"] == (
-            "missing_submission_information"
-        )
+        assert persisted_event.sufficiency_snapshot["state"] == expected_state
         assert persisted_event.task_snapshot["expected_deliverables"] == [
             "Operations review report",
         ]

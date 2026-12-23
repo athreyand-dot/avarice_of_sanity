@@ -117,9 +117,7 @@ export function LearningPage({ request, administrator }: { request: RequestApi; 
     })
   }
 
-  return <section className="card">
-    <h1>Feedback and learning</h1>
-    <p>Kalai stores feedback with its exact work version and supporting records. Independent review is required before feedback can change guidance.</p>
+  return <main className="content-panel">
     {notice?.enrolled && <p>Feedback is available for your enrolled work. The current retention period is {notice.retention_days} days.</p>}
     {notice && !notice.enrolled && !administrator && <p>Feedback collection is unavailable for your account.</p>}
     {error && <p role="alert">{error}</p>}
@@ -307,5 +305,5 @@ export function LearningPage({ request, administrator }: { request: RequestApi; 
       </details>)}
       {versions.next && <Button disabled={busy} onClick={() => void readQueue('versions', setVersions, versions.next || undefined)}>Next versions</Button>}
     </>}
-  </section>
+  </main>
 }

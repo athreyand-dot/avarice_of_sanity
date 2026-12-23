@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Badge } from './components/ui/badge'
 import { Button } from './components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card'
@@ -97,6 +97,7 @@ type VisualEvidence = {
   id: string
   region: string
   detail: string
+  validation_status?: 'supported' | 'indeterminate' | 'qualitative' | null
 }
 
 type Phase4GuidanceItem = {
@@ -135,6 +136,7 @@ type Phase4Sufficiency = {
 }
 
 type HistoricalEvaluationContext = {
+  evidence_validation_results?: { visual_grounding?: { notice?: string | null } }
   tenant_id?: number
   performing_role_id?: string | null
   performing_role_name?: string | null
@@ -228,7 +230,7 @@ function EvaluationDiagnostics({ evaluation }: { evaluation: Evaluation }) {
               {context.task_version === undefined ? '' : ` · task v${context.task_version}`}
               {context.performing_role_name ? ` · ${context.performing_role_name}` : ''}
               {context.performing_role_id ? ` (${context.performing_role_id})` : ''}
-              {context.rubric?.version ? ` · rubric ${context.rubric.version}` : ''}
+              {context.rubric?.version ? ` · rubric ${rubricVersionLabel(context.rubric.version)}` : ''}
             </p>
             {(context.retrieved_evidence || []).length > 0 ? (
               <ul>
@@ -630,6 +632,10 @@ const ACCOUNT_ROLE_OPTIONS: { key: AccountRole; label: string }[] = [
   { key: 'mekanic', label: 'Mekanic' },
 ]
 
+function rubricVersionLabel(version: string) {
+  return version.replace(/^phase55-(?=\d+-[a-f0-9]{12}-)/, 'onboarding-')
+}
+
 function subroleLabel(key: string, roles: WorkSubrole[]) {
   return roles.find((role) => role.key === key)?.label || key
 }
@@ -901,29 +907,23 @@ function DashboardSidebar({
       className="sidebar"
       style={{ '--sidebar-width': `${sidebarWidth}px` } as React.CSSProperties}
     >
-      <div>
-        <h2>Kalai</h2>
-        <Badge>{user.username}</Badge>
+      <div className="sidebar-content">
+        <div>
+          <h2 className="brand-name">Kalai</h2>
+          <Badge>{user.username}</Badge>
+        </div>
+        <nav className="nav-stack" aria-label="Main navigation">
+          {APP_ROUTE_GROUPS.filter(({ role }) => canAccess(user.role, role)).map(({ role, routes }) => (
+            <section className="nav-group" key={role} aria-labelledby={`navigation-${role}`}>
+              <h3 id={`navigation-${role}`}>{roleLabel(role)}</h3>
+              {routes.map(({ path, label }) => label && (
+                <NavLink end key={path} to={path}>{label}</NavLink>
+              ))}
+            </section>
+          ))}
+        </nav>
+        <Button variant="outline" onClick={onLogout}>Log out</Button>
       </div>
-      <nav className="nav-stack">
-        <Link to="/dashboard">Dashboard</Link>
-        <Link to="/submit">Submit work</Link>
-        <Link to="/history">History</Link>
-        <Link to="/reports">Daily reports</Link>
-        <Link to="/monthly-reports">Monthly reports</Link>
-        {(user.role === 'mekanic' || user.role === 'admin') && <Link to="/onboarding">Company onboarding</Link>}
-        {(user.role === 'mekanic' || user.role === 'admin') && <Link to="/task-definitions">Task definitions</Link>}
-        {(user.role === 'mekanic' || user.role === 'admin') && <Link to="/users">User subroles</Link>}
-        {(user.role === 'mekanic' || user.role === 'admin') && <Link to="/external-applications">External applications</Link>}
-        {(user.role === 'mekanic' || user.role === 'admin') && <Link to="/workflow-discovery">Workflow evidence</Link>}
-        <Link to="/workflow-discovery-notice">Discovery notice</Link>
-        <Link to="/learning">Feedback and learning</Link>
-        {(user.role === 'mekanic' || user.role === 'admin') && (
-          <Link to="/rubric">Rubric settings</Link>
-        )}
-        {(user.role === 'mekanic' || user.role === 'admin') && <Link to="/references">Reference library</Link>}
-      </nav>
-      <Button variant="outline" onClick={onLogout}>Log out</Button>
       <div
         className="sidebar-resizer"
         role="separator"
@@ -951,22 +951,25 @@ function DashboardAppShell({
   isAuthenticated,
   user,
   onLogout,
-  theme,
-  onThemeToggle,
   children,
 }: {
   isAuthenticated: boolean
   user: User | null
   onLogout: () => void
-  theme: 'light' | 'dark'
-  onThemeToggle: () => void
   children: React.ReactNode
 }) {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
   const [isExpanded, setIsExpanded] = useState(true)
   const [sidebarWidth, setSidebarWidth] = useState(250)
   const maximumWidth = Math.max(180, Math.min(480, window.innerWidth - 320))
   const resizeSidebar = (width: number) => {
     setSidebarWidth(Math.min(maximumWidth, Math.max(180, Math.round(width))))
+  }
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = nextTheme
+    setTheme(nextTheme)
+    localStorage.setItem('kalai_color_scheme', nextTheme)
   }
 
   return (
@@ -992,7 +995,7 @@ function DashboardAppShell({
       <button
         type="button"
         className="theme-toggle"
-        onClick={onThemeToggle}
+        onClick={toggleTheme}
         aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
         title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
       >
@@ -1049,7 +1052,7 @@ function TenantSwitcher({
     return () => {
       active = false
     }
-  }, [token, user.id])
+  }, [token, user.id, user.role])
 
   useEffect(() => {
     if (tenants.length === 0) return
@@ -1220,8 +1223,7 @@ function AuthPage({ onLogin }: { onLogin: (token: string, user: User) => void })
     <div className="auth-shell">
       <Card className="auth-card">
         <CardHeader>
-          <Badge className="badge-status">Kalai Phase 1</Badge>
-          <CardTitle>{isRegister ? 'Create account' : 'Welcome back'}</CardTitle>
+          <h1 className="brand-name">Kalai</h1>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="form-stack">
@@ -1366,14 +1368,76 @@ type GroundingResult = {
   created_at: string
 }
 
+function CompanyProvisioningPage({ token }: { token: string }) {
+  const [companyName, setCompanyName] = useState('')
+  const [companySlug, setCompanySlug] = useState('')
+  const [founderUsername, setFounderUsername] = useState('')
+  const [founderEmail, setFounderEmail] = useState('')
+  const [founderPassword, setFounderPassword] = useState('')
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  const provisionCompany = async (event: React.FormEvent) => {
+    event.preventDefault()
+    setError('')
+    setMessage('')
+    setSaving(true)
+    try {
+      await apiFetch(
+        '/api/companies/provision',
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            tenant_name: companyName,
+            tenant_slug: companySlug,
+            founder_username: founderUsername,
+            founder_email: founderEmail,
+            founder_password: founderPassword,
+          }),
+        },
+        token,
+      )
+      setCompanyName('')
+      setCompanySlug('')
+      setFounderUsername('')
+      setFounderEmail('')
+      setFounderPassword('')
+      setMessage('Company and first Admin provisioned.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Unable to provision company')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <main className="content-panel full-width">
+      {error && <div className="error-box" role="alert">{error}</div>}
+      {message && <div className="success-box" role="status">{message}</div>}
+      <Card>
+        <CardHeader><CardTitle>Create a company with an approved founder</CardTitle></CardHeader>
+        <CardContent>
+          <form className="form-stack" onSubmit={provisionCompany}>
+            <label><span>Company name</span><Input value={companyName} onChange={(event) => setCompanyName(event.target.value)} required /></label>
+            <label><span>Tenant slug</span><Input value={companySlug} onChange={(event) => setCompanySlug(event.target.value.toLowerCase())} required /></label>
+            <label><span>Founder username</span><Input value={founderUsername} onChange={(event) => setFounderUsername(event.target.value)} required /></label>
+            <label><span>Founder email</span><Input type="email" value={founderEmail} onChange={(event) => setFounderEmail(event.target.value)} required /></label>
+            <label><span>Founder password</span><Input type="password" value={founderPassword} onChange={(event) => setFounderPassword(event.target.value)} minLength={16} required /></label>
+            <Button type="submit" disabled={saving}>Provision tenant and first Admin</Button>
+          </form>
+        </CardContent>
+      </Card>
+    </main>
+  )
+}
+
 function OnboardingPage({
   token,
   selectedTenantId,
-  user,
 }: {
   token: string
   selectedTenantId: string
-  user: User
 }) {
   const [sessions, setSessions] = useState<OnboardingSessionItem[]>([])
   const [selectedSessionId, setSelectedSessionId] = useState('')
@@ -1381,11 +1445,6 @@ function OnboardingPage({
   const [changeSummary, setChangeSummary] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
-  const [companyName, setCompanyName] = useState('')
-  const [companySlug, setCompanySlug] = useState('')
-  const [founderUsername, setFounderUsername] = useState('')
-  const [founderEmail, setFounderEmail] = useState('')
-  const [founderPassword, setFounderPassword] = useState('')
   const [inviteEmail, setInviteEmail] = useState('')
   const [inviteRole, setInviteRole] = useState<'user' | 'admin'>('user')
   const [issuedToken, setIssuedToken] = useState('')
@@ -1406,6 +1465,34 @@ function OnboardingPage({
   const [expansionId, setExpansionId] = useState('')
   const [expansionImpact, setExpansionImpact] = useState<Array<Record<string, unknown>>>([])
   const [expansionHistory, setExpansionHistory] = useState<Array<Record<string, unknown>>>([])
+  const [orgInferences, setOrgInferences] = useState<Array<Record<string, unknown>>>([])
+  const [orgRelationships, setOrgRelationships] = useState<Array<Record<string, unknown>>>([])
+  const [pendingAiConfirm, setPendingAiConfirm] = useState<{
+    operation: string
+    label: string
+    preview: {
+      execution_mode: string
+      provider_available: boolean
+      provider_name: string
+      model_name: string
+      estimated_input_tokens: number
+      estimated_output_tokens_range: [number, number]
+      estimated_cost: number | null
+      estimated_cost_unavailable_reason?: string
+      requires_confirmation: boolean
+      note: string
+    }
+    run: () => Promise<void>
+  } | null>(null)
+  const [aiUsageLog, setAiUsageLog] = useState<Array<{
+    operation: string
+    label: string
+    executionMode: string
+    providerCalls: number
+    inputTokens: number | null
+    outputTokens: number | null
+    modelName: string
+  }>>([])
 
   const loadSessions = async () => {
     setError('')
@@ -1470,6 +1557,20 @@ function OnboardingPage({
     )
       .then(setDocuments)
       .catch((cause) => setError(cause instanceof Error ? cause.message : 'Unable to load onboarding documents'))
+    apiFetch<Array<Record<string, unknown>>>(
+      `/api/organizational/inferences?session_id=${encodeURIComponent(selectedSessionId)}`,
+      {},
+      token,
+    )
+      .then(setOrgInferences)
+      .catch(() => setOrgInferences([]))
+    apiFetch<Array<Record<string, unknown>>>(
+      `/api/organizational/relationships?session_id=${encodeURIComponent(selectedSessionId)}`,
+      {},
+      token,
+    )
+      .then(setOrgRelationships)
+      .catch(() => setOrgRelationships([]))
   }, [selectedSessionId, token])
 
   useEffect(() => {
@@ -1638,55 +1739,242 @@ function OnboardingPage({
     setSufficiency(data.sufficiency)
   }
 
-  const analyzeClarifications = async () => {
+  const activeSession = sessions.find((item) => item.id === selectedSessionId)
+
+  const recordAiUsage = (entry: {
+    operation: string
+    label: string
+    executionMode: string
+    providerCalls: number
+    inputTokens: number | null
+    outputTokens: number | null
+    modelName?: string
+  }) => {
+    setAiUsageLog((current) => [
+      ...current,
+      {
+        ...entry,
+        modelName: entry.modelName || 'groq',
+      },
+    ])
+  }
+
+  const requestAiConfirmation = async (
+    operation:
+      | 'clarification_analyze'
+      | 'clarification_generate'
+      | 'org_inferences'
+      | 'org_relationships'
+      | 'proposal_generate'
+      | 'proposal_ground',
+    label: string,
+    run: () => Promise<void>,
+    proposalIdOverride?: string,
+  ) => {
     if (!selectedSessionId) return
     setError('')
     setMessage('')
     try {
-      const data = await apiFetch<{ requirements: ClarificationRequirement[]; sufficiency: Record<string, unknown> }>(
-        `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/clarification/analyze`,
+      const preview = await apiFetch<{
+        execution_mode: string
+        provider_available: boolean
+        provider_name: string
+        model_name: string
+        estimated_input_tokens: number
+        estimated_output_tokens_range: [number, number]
+        estimated_cost: number | null
+        estimated_cost_unavailable_reason?: string
+        requires_confirmation: boolean
+        note: string
+      }>(
+        `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/ai-cost-preview`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            operation,
+            context_version: activeSession?.context_version,
+            ...(proposalIdOverride ? { proposal_id: proposalIdOverride } : {}),
+          }),
+        },
+        token,
+      )
+      if (!preview.requires_confirmation) {
+        await run()
+        return
+      }
+      setPendingAiConfirm({ operation, label, preview, run })
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Unable to preview AI execution cost')
+    }
+  }
+
+  const refreshOrganizationalIntelligence = async () => {
+    if (!selectedSessionId) return
+    const [infs, rels] = await Promise.all([
+      apiFetch<Array<Record<string, unknown>>>(
+        `/api/organizational/inferences?session_id=${encodeURIComponent(selectedSessionId)}`,
+        {},
+        token,
+      ),
+      apiFetch<Array<Record<string, unknown>>>(
+        `/api/organizational/relationships?session_id=${encodeURIComponent(selectedSessionId)}`,
+        {},
+        token,
+      ),
+    ])
+    setOrgInferences(infs)
+    setOrgRelationships(rels)
+  }
+
+  const runAnalyzeOrgInferences = async () => {
+    if (!selectedSessionId) return
+    setError('')
+    setMessage('')
+    try {
+      const params = new URLSearchParams({ session_id: selectedSessionId })
+      if (activeSession?.context_version) params.set('context_version', String(activeSession.context_version))
+      const data = await apiFetch<{
+        inferences: Array<Record<string, unknown>>
+        candidate_count: number
+        provider: { call_count: number; input_tokens?: number | null; output_tokens?: number | null; model_name?: string }
+      }>(
+        `/api/organizational/inferences/analyze?${params.toString()}`,
         { method: 'POST' },
         token,
       )
-      setRequirements(data.requirements)
-      setSufficiency(data.sufficiency)
-      await refreshClarifications()
-      setMessage('Deterministic clarification gaps analyzed.')
+      await refreshOrganizationalIntelligence()
+      recordAiUsage({
+        operation: 'org_inferences',
+        label: 'Organizational entity inference',
+        executionMode: 'deterministic_with_ai_fallback',
+        providerCalls: data.provider?.call_count ?? 0,
+        inputTokens: data.provider?.input_tokens ?? null,
+        outputTokens: data.provider?.output_tokens ?? null,
+        modelName: data.provider?.model_name,
+      })
+      setMessage(`Organizational entity inference completed: ${data.candidate_count} candidate(s), provider calls: ${data.provider?.call_count ?? 0}.`)
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Unable to analyze clarification gaps')
+      setError(cause instanceof Error ? cause.message : 'Unable to analyze organizational entities')
     }
+  }
+
+  const runAnalyzeOrgRelationships = async () => {
+    if (!selectedSessionId) return
+    setError('')
+    setMessage('')
+    try {
+      const params = new URLSearchParams({ session_id: selectedSessionId })
+      if (activeSession?.context_version) params.set('context_version', String(activeSession.context_version))
+      const data = await apiFetch<{
+        relationships: Array<Record<string, unknown>>
+        candidate_count: number
+        provider: { call_count: number; input_tokens?: number | null; output_tokens?: number | null; model_name?: string }
+      }>(
+        `/api/organizational/relationships/analyze?${params.toString()}`,
+        { method: 'POST' },
+        token,
+      )
+      await refreshOrganizationalIntelligence()
+      recordAiUsage({
+        operation: 'org_relationships',
+        label: 'Organizational relationship inference',
+        executionMode: 'deterministic_with_ai_fallback',
+        providerCalls: data.provider?.call_count ?? 0,
+        inputTokens: data.provider?.input_tokens ?? null,
+        outputTokens: data.provider?.output_tokens ?? null,
+        modelName: data.provider?.model_name,
+      })
+      setMessage(`Organizational relationship inference completed: ${data.candidate_count} candidate(s), provider calls: ${data.provider?.call_count ?? 0}.`)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Unable to analyze organizational relationships')
+    }
+  }
+
+  const reviewOrgRelationship = async (relationshipId: string, decision: 'reject' | 'archive') => {
+    setError('')
+    setMessage('')
+    try {
+      await apiFetch(
+        `/api/organizational/relationships/${encodeURIComponent(relationshipId)}/review?decision=${encodeURIComponent(decision)}`,
+        { method: 'POST' },
+        token,
+      )
+      await refreshOrganizationalIntelligence()
+      setMessage(`Candidate relationship marked ${decision === 'reject' ? 'rejected' : 'archived'}.`)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Unable to review organizational relationship')
+    }
+  }
+
+  const analyzeClarifications = async () => {
+    if (!selectedSessionId) return
+    await requestAiConfirmation('clarification_analyze', 'Clarification gap analysis', async () => {
+      setError('')
+      setMessage('')
+      try {
+        const data = await apiFetch<{ requirements: ClarificationRequirement[]; sufficiency: Record<string, unknown> }>(
+          `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/clarification/analyze`,
+          { method: 'POST' },
+          token,
+        )
+        setRequirements(data.requirements)
+        setSufficiency(data.sufficiency)
+        await refreshClarifications()
+        recordAiUsage({
+          operation: 'clarification_analyze',
+          label: 'Clarification gap analysis',
+          executionMode: 'deterministic_with_ai_fallback',
+          providerCalls: 0,
+          inputTokens: null,
+          outputTokens: null,
+        })
+        setMessage('Clarification gaps analyzed.')
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : 'Unable to analyze clarification gaps')
+      }
+    })
   }
 
   const generateClarifications = async () => {
     if (!selectedSessionId) return
-    setError('')
-    setMessage('')
-    try {
-      const data = await apiFetch<{
-        questions: ClarificationQuestion[]
-        sufficiency: Record<string, unknown>
-        termination_reason: string | null
-        provider: { available: boolean; call_count: number }
-      }>(
-        `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/clarification/generate`,
-        { method: 'POST', body: JSON.stringify({}) },
-        token,
-      )
-      setQuestions((current) => {
-        const merged = new Map(current.map((item) => [item.id, item]))
-        data.questions.forEach((item) => merged.set(item.id, item))
-        return Array.from(merged.values())
-      })
-      setSufficiency(data.sufficiency)
-      setMessage(
-        data.termination_reason
-          ? `Clarification generation stopped: ${data.termination_reason}.`
-          : `Clarification round completed; provider calls: ${data.provider?.call_count || 0}.`,
-      )
-      await refreshClarifications()
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Unable to generate clarification questions')
-    }
+    await requestAiConfirmation('clarification_generate', 'Generate clarification round', async () => {
+      setError('')
+      setMessage('')
+      try {
+        const data = await apiFetch<{
+          questions: ClarificationQuestion[]
+          sufficiency: Record<string, unknown>
+          termination_reason: string | null
+          provider: { available: boolean; call_count: number; input_tokens?: number | null; output_tokens?: number | null }
+        }>(
+          `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/clarification/generate`,
+          { method: 'POST', body: JSON.stringify({}) },
+          token,
+        )
+        setQuestions((current) => {
+          const merged = new Map(current.map((item) => [item.id, item]))
+          data.questions.forEach((item) => merged.set(item.id, item))
+          return Array.from(merged.values())
+        })
+        setSufficiency(data.sufficiency)
+        recordAiUsage({
+          operation: 'clarification_generate',
+          label: 'Clarification question generation',
+          executionMode: 'ai_primary',
+          providerCalls: data.provider?.call_count ?? 0,
+          inputTokens: data.provider?.input_tokens ?? null,
+          outputTokens: data.provider?.output_tokens ?? null,
+        })
+        setMessage(
+          data.termination_reason
+            ? `Clarification generation stopped: ${data.termination_reason}.`
+            : `Clarification round completed; provider calls: ${data.provider?.call_count || 0}.`,
+        )
+        await refreshClarifications()
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : 'Unable to generate clarification questions')
+      }
+    })
   }
 
   const answerQuestion = async (question: ClarificationQuestion) => {
@@ -1750,31 +2038,46 @@ function OnboardingPage({
 
   const generateProposal = async () => {
     if (!selectedSessionId) return
-    setError('')
-    setMessage('')
-    try {
-      const result = await apiFetch<ConfigurationProposal | Record<string, unknown>>(
-        `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/proposal/generate`,
-        { method: 'POST', body: JSON.stringify({}) },
-        token,
-      )
-      if ('id' in result) {
-        setProposal(result as ConfigurationProposal)
-        if (expansionId) {
-          await apiFetch(
-            `/api/expansion/sessions/${encodeURIComponent(expansionId)}/proposal/${encodeURIComponent((result as ConfigurationProposal).id)}/bind`,
-            { method: 'POST' },
-            token,
-          )
+    await requestAiConfirmation('proposal_generate', 'Generate DRAFT configuration proposal', async () => {
+      setError('')
+      setMessage('')
+      try {
+        const result = await apiFetch<ConfigurationProposal | Record<string, unknown>>(
+          `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/proposal/generate`,
+          { method: 'POST', body: JSON.stringify({}) },
+          token,
+        )
+        if ('id' in result) {
+          const created = result as ConfigurationProposal
+          setProposal(created)
+          if (expansionId) {
+            await apiFetch(
+              `/api/expansion/sessions/${encodeURIComponent(expansionId)}/proposal/${encodeURIComponent(created.id)}/bind`,
+              { method: 'POST' },
+              token,
+            )
+          }
+          const diag = (created as unknown as { diagnostics?: Record<string, unknown>; model?: string }).diagnostics || {}
+          recordAiUsage({
+            operation: 'proposal_generate',
+            label: 'Configuration proposal generation',
+            executionMode: 'ai_primary',
+            providerCalls: 1,
+            inputTokens: typeof diag.input_tokens === 'number' ? diag.input_tokens : null,
+            outputTokens: typeof diag.output_tokens === 'number' ? diag.output_tokens : null,
+            modelName: typeof (created as unknown as { model?: string }).model === 'string'
+              ? (created as unknown as { model?: string }).model
+              : undefined,
+          })
+          setMessage(`Draft configuration proposal v${created.proposal_version} generated.`)
+        } else {
+          setProposal(null)
+          setMessage(`Proposal generation unavailable: ${String(result.reason || 'provider unavailable')}.`)
         }
-        setMessage(`Draft configuration proposal v${(result as ConfigurationProposal).proposal_version} generated.`)
-      } else {
-        setProposal(null)
-        setMessage(`Proposal generation unavailable: ${String(result.reason || 'provider unavailable')}.`)
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : 'Unable to generate configuration proposal')
       }
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Unable to generate configuration proposal')
-    }
+    })
   }
 
   const archiveProposal = async () => {
@@ -1842,25 +2145,42 @@ function OnboardingPage({
 
   const groundProposal = async () => {
     if (!selectedSessionId || !proposal) return
-    setError('')
-    setMessage('')
-    try {
-      const result = await apiFetch<GroundingResult>(
-        `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/proposal/${encodeURIComponent(proposal.id)}/ground`,
-        { method: 'POST', body: JSON.stringify({}) },
-        token,
-      )
-      setGrounding(result)
-      setMessage(`Knowledge grounding completed; state: ${result.status}.`)
-      const history = await apiFetch<GroundingResult[]>(
-        `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/proposal/${encodeURIComponent(proposal.id)}/grounding/history`,
-        {},
-        token,
-      )
-      setGroundingHistory(history)
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Unable to ground proposal knowledge')
-    }
+    await requestAiConfirmation(
+      'proposal_ground',
+      'Ground proposal knowledge',
+      async () => {
+        setError('')
+        setMessage('')
+        try {
+          const result = await apiFetch<GroundingResult>(
+            `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/proposal/${encodeURIComponent(proposal.id)}/ground`,
+            { method: 'POST', body: JSON.stringify({}) },
+            token,
+          )
+          setGrounding(result)
+          const inst = (result as unknown as { instrumentation?: Record<string, unknown> }).instrumentation || {}
+          recordAiUsage({
+            operation: 'proposal_ground',
+            label: 'Proposal knowledge grounding',
+            executionMode: 'deterministic_with_ai_fallback',
+            providerCalls: typeof inst.provider_call_count === 'number' ? inst.provider_call_count : 0,
+            inputTokens: typeof inst.input_tokens === 'number' ? inst.input_tokens : null,
+            outputTokens: typeof inst.output_tokens === 'number' ? inst.output_tokens : null,
+            modelName: typeof inst.model_name === 'string' ? inst.model_name : undefined,
+          })
+          setMessage(`Knowledge grounding completed; state: ${result.status}.`)
+          const history = await apiFetch<GroundingResult[]>(
+            `/api/onboarding/sessions/${encodeURIComponent(selectedSessionId)}/proposal/${encodeURIComponent(proposal.id)}/grounding/history`,
+            {},
+            token,
+          )
+          setGroundingHistory(history)
+        } catch (cause) {
+          setError(cause instanceof Error ? cause.message : 'Unable to ground proposal knowledge')
+        }
+      },
+      proposal.id,
+    )
   }
 
   const reviewProposalEntity = async (
@@ -1952,31 +2272,6 @@ function OnboardingPage({
     }
   }
 
-  const provisionCompany = async (event: React.FormEvent) => {
-    event.preventDefault()
-    setError('')
-    setMessage('')
-    try {
-      await apiFetch(
-        '/api/companies/provision',
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            tenant_name: companyName,
-            tenant_slug: companySlug,
-            founder_username: founderUsername,
-            founder_email: founderEmail,
-            founder_password: founderPassword,
-          }),
-        },
-        token,
-      )
-      setMessage('Company and first Admin provisioned by approved Mekanic authority.')
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Unable to provision company')
-    }
-  }
-
   const selectedSession = sessions.find((item) => item.id === selectedSessionId) || null
   const computedPublicationClosure = Array.isArray(publicationReadiness?.selected_group)
     ? publicationReadiness.selected_group.map((entityId) => String(entityId))
@@ -1986,31 +2281,9 @@ function OnboardingPage({
   )
 
   return (
-    <div className="page-stack">
-      <section className="page-header">
-        <p className="eyebrow">Phase 5.1</p>
-        <h1>Company onboarding</h1>
-        <p className="muted-copy">Separate company setup from employee work evaluation. Drafts are tenant-Admin-only.</p>
-      </section>
-
+    <main className="content-panel">
       {error && <div className="error-box" role="alert">{error}</div>}
       {message && <div className="success-box" role="status">{message}</div>}
-
-      {user.role === 'mekanic' && (
-        <Card>
-          <CardHeader><CardTitle>Create a company with an approved founder</CardTitle></CardHeader>
-          <CardContent>
-            <form className="form-stack" onSubmit={provisionCompany}>
-              <label><span>Company name</span><Input value={companyName} onChange={(event) => setCompanyName(event.target.value)} required /></label>
-              <label><span>Tenant slug</span><Input value={companySlug} onChange={(event) => setCompanySlug(event.target.value.toLowerCase())} required /></label>
-              <label><span>Founder username</span><Input value={founderUsername} onChange={(event) => setFounderUsername(event.target.value)} required /></label>
-              <label><span>Founder email</span><Input type="email" value={founderEmail} onChange={(event) => setFounderEmail(event.target.value)} required /></label>
-              <label><span>Founder password</span><Input type="password" value={founderPassword} onChange={(event) => setFounderPassword(event.target.value)} minLength={16} required /></label>
-              <Button type="submit">Provision tenant and first Admin</Button>
-            </form>
-          </CardContent>
-        </Card>
-      )}
 
       <Card>
         <CardHeader><CardTitle>Existing-company invitation</CardTitle></CardHeader>
@@ -2132,6 +2405,132 @@ function OnboardingPage({
                 )}
               </div>
             ))}
+          </CardContent>
+        </Card>
+      )}
+
+      {selectedSessionId && pendingAiConfirm && (
+        <Card>
+          <CardHeader><CardTitle>Confirm AI-Powered Onboarding Operation</CardTitle></CardHeader>
+          <CardContent className="form-stack">
+            <p><strong>Operation:</strong> {pendingAiConfirm.label}</p>
+            <p className="field-hint">
+              Mode: <strong>{pendingAiConfirm.preview.execution_mode === 'ai_primary' ? 'AI-powered' : 'Deterministic-first with AI fallback'}</strong>
+              {' · '}Provider: <strong>{pendingAiConfirm.preview.provider_name}</strong>
+              {' · '}Model: <strong>{pendingAiConfirm.preview.model_name}</strong>
+            </p>
+            <p className="field-hint">
+              Estimated input tokens: <strong>~{pendingAiConfirm.preview.estimated_input_tokens}</strong>
+              {' · '}Estimated output range: <strong>{pendingAiConfirm.preview.estimated_output_tokens_range[0]}–{pendingAiConfirm.preview.estimated_output_tokens_range[1]}</strong> tokens
+            </p>
+            <p className="field-hint">
+              Estimated USD cost: <strong>Unavailable</strong> ({pendingAiConfirm.preview.estimated_cost_unavailable_reason || 'reliable_model_pricing_unavailable'})
+            </p>
+            <p className="muted-copy">{pendingAiConfirm.preview.note}</p>
+            <div className="button-row">
+              <Button
+                type="button"
+                onClick={async () => {
+                  const action = pendingAiConfirm.run
+                  setPendingAiConfirm(null)
+                  await action()
+                }}
+              >
+                Confirm & Run
+              </Button>
+              <Button type="button" variant="outline" onClick={() => setPendingAiConfirm(null)}>
+                Cancel
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {selectedSessionId && (
+        <Card>
+          <CardHeader><CardTitle>Onboarding AI Usage & Cost Summary</CardTitle></CardHeader>
+          <CardContent className="form-stack">
+            <p className="field-hint">
+              Deterministic operations (context save, markdown claim extraction, entity review, publication preview/publish) incur <strong>0</strong> AI calls.
+              Cumulative AI calls this session: <strong>{aiUsageLog.reduce((sum, item) => sum + item.providerCalls, 0)}</strong>
+              {' · '}Input tokens: <strong>{aiUsageLog.reduce((sum, item) => sum + (item.inputTokens || 0), 0)}</strong>
+              {' · '}Output tokens: <strong>{aiUsageLog.reduce((sum, item) => sum + (item.outputTokens || 0), 0)}</strong>
+              {' · '}USD cost: <strong>Unavailable (no verified model pricing)</strong>
+            </p>
+            {aiUsageLog.length > 0 && (
+              <div className="form-stack">
+                {aiUsageLog.map((entry, idx) => (
+                  <p className="field-hint" key={`${entry.operation}-${idx}`}>
+                    {entry.label} ({entry.executionMode === 'ai_primary' ? 'AI' : 'Deterministic + AI fallback'}) — calls: {entry.providerCalls}, in: {entry.inputTokens ?? 'n/a'}, out: {entry.outputTokens ?? 'n/a'}
+                  </p>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
+      {selectedSessionId && (
+        <Card>
+          <CardHeader><CardTitle>Organizational Inference & Relationships</CardTitle></CardHeader>
+          <CardContent className="form-stack">
+            <p className="muted-copy">
+              Inferred entities and relationships remain non-authoritative contextual candidates until reviewed and published.
+            </p>
+            <div className="button-row">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => requestAiConfirmation('org_inferences', 'Organizational entity inference', runAnalyzeOrgInferences)}
+              >
+                Analyze org entities
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => requestAiConfirmation('org_relationships', 'Organizational relationship inference', runAnalyzeOrgRelationships)}
+              >
+                Analyze org relationships
+              </Button>
+            </div>
+            {orgInferences.length > 0 && (
+              <section className="form-stack" aria-label="Organizational entity inferences">
+                <h3>Inferred Entities ({orgInferences.length})</h3>
+                {orgInferences.map((item) => (
+                  <div className="content-panel" key={String(item.id)}>
+                    <strong>{String(item.display_name || item.canonical_entity_key)} ({String(item.entity_type)})</strong>
+                    <small className="field-hint">
+                      Origin: {String(item.origin)} · Verification: {String(item.verification_state)} · Authority: {String(item.operational_authority)}
+                    </small>
+                  </div>
+                ))}
+              </section>
+            )}
+            {orgRelationships.length > 0 && (
+              <section className="form-stack" aria-label="Organizational relationship inferences">
+                <h3>Inferred Relationships ({orgRelationships.length})</h3>
+                {orgRelationships.map((item) => (
+                  <div className="content-panel form-stack" key={String(item.id)}>
+                    <strong>
+                      {String(item.subject_name)} → {String(item.relationship_type)} → {String(item.target_name)}
+                    </strong>
+                    <small className="field-hint">
+                      State: {String(item.activation_state)} · Verification: {String(item.verification_state)} · Authority: {String(item.operational_authority)}
+                    </small>
+                    {String(item.activation_state) === 'candidate' && (
+                      <div className="button-row">
+                        <Button type="button" variant="outline" onClick={() => reviewOrgRelationship(String(item.id), 'reject')}>
+                          Reject
+                        </Button>
+                        <Button type="button" variant="outline" onClick={() => reviewOrgRelationship(String(item.id), 'archive')}>
+                          Archive
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </section>
+            )}
           </CardContent>
         </Card>
       )}
@@ -2504,16 +2903,24 @@ function OnboardingPage({
           </CardContent>
         </Card>
       )}
-    </div>
+    </main>
   )
 }
 
-function ProtectedRoute({ token, user, children }: { token: string; user: User | null; children: React.ReactNode }) {
+function ProtectedRoute({ token, user, role, children }: {
+  token: string
+  user: User | null
+  role: AccountRole
+  children: React.ReactNode
+}) {
   if (!token) {
     return <Navigate to="/login" replace />
   }
   if (!user) {
     return <main className="content-panel full-width"><p role="status">Restoring session...</p></main>
+  }
+  if (!canAccess(user.role, role)) {
+    return <Navigate to="/dashboard" replace />
   }
   return <>{children}</>
 }
@@ -2541,14 +2948,6 @@ function DashboardPage({
   return (
     <div className="dashboard-shell">
       <main className="content-panel">
-        <div className="hero-box">
-          <div>
-            <p className="eyebrow">Dashboard</p>
-            <h1>Foundation ready</h1>
-          </div>
-          <Badge>{user.email}</Badge>
-        </div>
-
         <div className="stats-grid">
           <Card>
             <CardHeader><CardTitle>Submissions</CardTitle></CardHeader>
@@ -2556,7 +2955,7 @@ function DashboardPage({
           </Card>
           <Card>
             <CardHeader><CardTitle>Role</CardTitle></CardHeader>
-            <CardContent><div className="metric-value">{user.role === 'mekanic' ? 'Mekanic' : user.role}</div></CardContent>
+            <CardContent><div className="metric-value">{roleLabel(user.role)}</div></CardContent>
           </Card>
           <Card>
             <CardHeader><CardTitle>Status</CardTitle></CardHeader>
@@ -2908,9 +3307,7 @@ function TaskDefinitionsPage({
   return (
     <div className="content-panel full-width">
       <Card>
-        <CardHeader><CardTitle>Dynamic task definitions</CardTitle></CardHeader>
-        <CardContent className="form-stack">
-          <p>Define versioned work inputs and associate existing roles, responsibilities, references, and rubrics.</p>
+        <CardContent className="form-stack pt-6">
           {user.role === 'mekanic' && (
             <label>
               <span>Definition scope</span>
@@ -3105,7 +3502,7 @@ function TaskDefinitionsPage({
                         <select className="select-input" value={rubricSelections[keyValue] || ''} onChange={(event) => setRubricSelections((current) => ({ ...current, [keyValue]: event.target.value }))}>
                           <option value="">Use active rubric selector</option>
                           <option value="active">Pin active selector behavior</option>
-                          {eligibleRubrics.map((rubric) => <option key={rubric.id} value={rubric.id}>Pin {rubric.version}</option>)}
+                          {eligibleRubrics.map((rubric) => <option key={rubric.id} value={rubric.id}>Pin {rubricVersionLabel(rubric.version)}</option>)}
                         </select>
                       </label>
                     )
@@ -3130,6 +3527,7 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
   const navigate = useNavigate()
   const attachmentInputRef = useRef<HTMLInputElement>(null)
   const [title, setTitle] = useState('')
+  const [titleProductId, setTitleProductId] = useState('')
   const [workType, setWorkType] = useState<'text' | 'image'>('text')
   const [workTypes, setWorkTypes] = useState<WorkType[]>(['text'])
   const [contentText, setContentText] = useState('')
@@ -3137,11 +3535,12 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
   const [attachmentFiles, setAttachmentFiles] = useState<File[]>([])
   const [managerRoles, setManagerRoles] = useState<WorkSubrole[]>([])
   const [taskDefinitions, setTaskDefinitions] = useState<TaskDefinition[]>([])
-  const [taskProducts, setTaskProducts] = useState<{ id: number; name: string; brand: string }[]>([])
+  const [catalog, setCatalog] = useState<{ id: number; name: string; brand: string }[] | null>(null)
+  const [catalogError, setCatalogError] = useState('')
   const [taskLoadError, setTaskLoadError] = useState('')
   const [selectedTaskId, setSelectedTaskId] = useState('')
   const [performingRoleId, setPerformingRoleId] = useState('')
-  const [taskInputValues, setTaskInputValues] = useState<Record<string, unknown>>({})
+  const [enteredTaskInputs, setTaskInputValues] = useState<Record<string, unknown>>({})
   const [taskValidation, setTaskValidation] = useState<TaskValidation | null>(null)
   const [loadedTaskOperationContext, setLoadedTaskOperationContext] = useState<TaskOperationContext | null>(null)
   const [taskOperationContextErrorState, setTaskOperationContextErrorState] = useState<{
@@ -3162,25 +3561,49 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
 
   useEffect(() => {
     let active = true
-    void Promise.all([
-      apiFetch<TaskDefinition[]>('/api/task-definitions', {}, token),
-      apiFetch<{ id: number; name: string; brand: string }[]>('/api/products', {}, token),
-    ]).then(([definitions, products]) => {
+    void apiFetch<TaskDefinition[]>('/api/task-definitions', {}, token).then((definitions) => {
       if (!active) return
       setTaskDefinitions(definitions)
-      setTaskProducts(products)
       setTaskLoadError('')
     }).catch((cause: unknown) => {
       if (active) setTaskLoadError(cause instanceof Error ? cause.message : 'Unable to load task definitions')
+    })
+    void apiFetch<{ id: number; name: string; brand: string }[]>('/api/products', {}, token).then((products) => {
+      if (!active) return
+      setCatalog(products)
+      setCatalogError('')
+    }).catch(() => {
+      if (active) setCatalogError('The product catalog could not be loaded. Product matches will be checked when you submit.')
     })
     return () => {
       active = false
     }
   }, [selectedTenantId, token])
 
+  const taskProducts = catalog ?? []
+  const catalogLoading = catalog === null && !catalogError
   const selectedTask = taskDefinitions.find((definition) => definition.id === selectedTaskId) || null
   const selectedTaskVersion = selectedTask?.current_version || null
   const taskFields = selectedTaskVersion?.input_schema || []
+  const taskProductFields = taskFields.filter((field) => field.type === 'product')
+  const taskBrandFields = taskFields.filter((field) => field.type === 'brand')
+  const taskProductField = taskProductFields.length === 1 ? taskProductFields[0] : undefined
+  const taskBrandField = taskBrandFields.length === 1 ? taskBrandFields[0] : undefined
+  const normalizedTitle = title.trim().toLowerCase()
+  const titleProducts = normalizedTitle && (!selectedTaskVersion || taskProductField)
+    ? taskProducts.filter((product) => product.name.trim().toLowerCase() === normalizedTitle)
+    : []
+  const explicitProductId = taskProductField ? enteredTaskInputs[taskProductField.key] : titleProductId
+  const selectedProduct = explicitProductId
+    ? taskProducts.find((product) => String(product.id) === String(explicitProductId))
+    : titleProducts.length === 1 ? titleProducts[0] : undefined
+  const taskInputValues = { ...enteredTaskInputs }
+  if (taskProductField && selectedProduct) {
+    taskInputValues[taskProductField.key] = selectedProduct.id
+    if (taskBrandField && !taskInputValues[taskBrandField.key]) {
+      taskInputValues[taskBrandField.key] = selectedProduct.brand
+    }
+  }
   const taskAssignedRoles = selectedTaskVersion?.professional_role_ids.filter(
     (roleId) => user.subroles.includes(roleId),
   ) || []
@@ -3287,6 +3710,9 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
     .filter((field, index, fields) => fields.findIndex((candidate) => candidate.key === field.key) === index)
   const assignedWorkSubroles = user.subroles.filter((subrole) => subrole !== 'unassigned')
   const requiresCopywritingContext = !selectedTaskVersion && workType === 'text' && copywritingFields.length > 0
+  const copywritingReviewContext = selectedProduct
+    ? { ...copywritingContext, brand: selectedProduct.brand }
+    : copywritingContext
   const assignedResponsibilityKey = `${selectedTenantId}:${assignedWorkSubroles.join(',')}`
   const responsibilityError = responsibilityErrorKey === assignedResponsibilityKey ? responsibilityErrorMessage : ''
   const responsibilityLoading = Boolean(selectedTenantId && assignedWorkSubroles.length > 0
@@ -3366,7 +3792,12 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
+    if (catalogLoading) return
     setError('')
+    if (titleProducts.length > 1 && !selectedProduct) {
+      setError('More than one product matches the submission title. Select the intended product.')
+      return
+    }
     if (!workTypes.some((type) => type === 'text' || type === 'image')) {
       setError('Select Text or Image as the review type. Video is currently available as an additional label only.')
       return
@@ -3389,7 +3820,7 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
     }
     if (requiresCopywritingContext) {
       const missingField = copywritingFields.find(
-        (field) => field.required && !copywritingContext[field.key]?.trim(),
+        (field) => field.required && !copywritingReviewContext[field.key]?.trim(),
       )
       if (missingField) {
         setError(`Provide ${missingField.label.replace(/\s*\(optional\)\s*$/, '')} to review this Copywriting work.`)
@@ -3478,9 +3909,10 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
         file_id: fileId,
         attachment_file_ids: attachmentUploads.map((uploaded) => uploaded.id),
         ...(!selectedTaskVersion ? { manager_role: selectedManagerRole } : {}),
+        ...(!selectedTaskVersion && selectedProduct ? { product_id: selectedProduct.id } : {}),
         ...(requiresCopywritingContext
           ? {
-            role_context: copywritingContext,
+            role_context: copywritingReviewContext,
             reference_versions: {},
           }
           : {}),
@@ -3523,15 +3955,36 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
   return (
     <div className="content-panel full-width">
       <Card>
-        <CardHeader>
-          <CardTitle>Submit Work</CardTitle>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="pt-6">
           <form onSubmit={handleSubmit} className="form-stack">
             <label>
               <span>Submission title</span>
-              <Input value={title} onChange={(e) => setTitle(e.target.value)} required />
+              <Input value={title} onChange={(event) => {
+                setTitle(event.target.value)
+                setTitleProductId('')
+              }} maxLength={200} required />
+              {(!selectedTaskVersion || taskProductField) && (
+                <small className="field-hint">Use the exact catalog name or item code to link a product and its brand.</small>
+              )}
             </label>
+            {catalogError && <p className="field-hint" role="status">{catalogError}</p>}
+            {selectedProduct && (
+              <p className="field-hint" role="status">Product for review: {selectedProduct.name} ({selectedProduct.brand})</p>
+            )}
+            {titleProducts.length > 1 && !selectedTaskVersion && (
+              <label>
+                <span>Matching catalog product</span>
+                <select className="select-input" value={titleProductId} onChange={(event) => setTitleProductId(event.target.value)} required>
+                  <option value="">Choose the intended product</option>
+                  {titleProducts.map((product) => (
+                    <option key={product.id} value={product.id}>{product.name} ({product.brand}, ID {product.id})</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {titleProducts.length > 1 && taskProductField && !selectedProduct && (
+              <p className="field-hint" role="status">Multiple catalog products match this title. Choose the intended product in Task inputs.</p>
+            )}
             <label>
               <span>Task definition (optional)</span>
               <select
@@ -3724,7 +4177,11 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
                           ) : field.type === 'product' ? (
                             <select className="select-input" value={value == null ? '' : String(value)} onChange={(event) => updateValue(event.target.value ? Number(event.target.value) : '')}>
                               <option value="">Select a product</option>
-                              {taskProducts.map((product) => <option key={product.id} value={product.id}>{product.name} ({product.brand})</option>)}
+                              {taskProducts.map((product) => (
+                                <option key={product.id} value={product.id}>
+                                  {product.name} ({product.brand}{titleProducts.length > 1 && titleProducts.includes(product) ? `, ID ${product.id}` : ''})
+                                </option>
+                              ))}
                             </select>
                           ) : field.type === 'file' ? (
                             <Input
@@ -3873,7 +4330,7 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
                     {field.type === 'select' ? (
                       <select
                         className="select-input"
-                        value={copywritingContext[field.key] || ''}
+                        value={copywritingReviewContext[field.key] || ''}
                         onChange={(event) => setCopywritingContext((current) => ({ ...current, [field.key]: event.target.value }))}
                         required={field.required}
                       >
@@ -3886,13 +4343,14 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
                       <textarea
                         className="text-area"
                         rows={4}
-                        value={copywritingContext[field.key] || ''}
+                        value={copywritingReviewContext[field.key] || ''}
                         onChange={(event) => setCopywritingContext((current) => ({ ...current, [field.key]: event.target.value }))}
                         required={field.required}
                       />
                     ) : (
                       <Input
-                        value={copywritingContext[field.key] || ''}
+                        value={copywritingReviewContext[field.key] || ''}
+                        readOnly={field.key === 'brand' && Boolean(selectedProduct)}
                         onChange={(event) => setCopywritingContext((current) => ({ ...current, [field.key]: event.target.value }))}
                         required={field.required}
                       />
@@ -3991,8 +4449,8 @@ function SubmitWorkPage({ token, selectedTenantId, user }: { token: string; sele
               </>
             )}
             {error && <div className="error-box" role="alert">{error}</div>}
-            <Button type="submit" disabled={busy || managerRoles.length === 0 || !user.has_tenant_membership}>
-              {busy ? 'Saving submission...' : saveAsDraft ? 'Save draft' : 'Submit work'}
+            <Button type="submit" disabled={busy || catalogLoading || managerRoles.length === 0 || !user.has_tenant_membership}>
+              {busy ? 'Saving submission...' : catalogLoading ? 'Loading product catalog...' : saveAsDraft ? 'Save draft' : 'Submit work'}
             </Button>
           </form>
         </CardContent>
@@ -4016,10 +4474,7 @@ function HistoryPage({ token, selectedTenantId }: { token: string; selectedTenan
   return (
     <div className="content-panel full-width">
       <Card>
-        <CardHeader>
-          <CardTitle>Submission history</CardTitle>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="pt-6">
           {loadError && <div className="error-box" role="alert">{loadError}</div>}
           {loading ? (
             <p>Loading history...</p>
@@ -4485,14 +4940,11 @@ function ReviewPage({
 
   return (
     <main className="content-panel full-width">
-      <div className="hero-box">
-        <div>
-          <p className="eyebrow">{submission.work_type === 'image' ? 'Image review workflow' : 'Text review workflow'} · {selectedWorkTypeLabels(submission)}</p>
-          <h1>{submission.title}</h1>
-        </div>
+      <Link to="/history">← Back to history</Link>
+      <div className="submission-actions">
+        <strong>{submission.title}</strong>
         <Badge>{submission.status}</Badge>
       </div>
-      <Link to="/history">← Back to history</Link>
       {error && <div className="error-box" role="alert">{error}</div>}
       {roleLoadError && <div className="error-box" role="alert">{roleLoadError}</div>}
       {submission.file_id !== null && submission.file_id !== undefined && (
@@ -4749,9 +5201,12 @@ function ReviewPage({
                 <Card key={evaluation.id}>
                   <CardHeader>
                     <CardTitle>AI review · {evaluation.professional_role_name || subroleLabel(evaluation.subrole, professionalRoles)} · {evaluation.revision_id === null ? 'Original' : `Revision ${workflow.revisions.find((item) => item.id === evaluation.revision_id)?.revision_number || ''}`}</CardTitle>
-                    <p className="muted-copy">Rubric {evaluation.rubric_version} · {evaluation.provider} · {evaluation.model}</p>
+                    <p className="muted-copy">Rubric {rubricVersionLabel(evaluation.rubric_version)} · {evaluation.provider} · {evaluation.model}</p>
                   </CardHeader>
                   <CardContent className="feedback-sections">
+                    {evaluation.evaluation_context_snapshot?.evidence_validation_results?.visual_grounding?.notice && (
+                      <p>{evaluation.evaluation_context_snapshot.evidence_validation_results.visual_grounding.notice}</p>
+                    )}
                     <section><h4>Strengths</h4><ul>{evaluation.result.strengths.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul></section>
                     <section><h4>Mistakes</h4>{evaluation.result.mistakes.length ? <ul>{evaluation.result.mistakes.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul> : <p>No clear mistakes were identified.</p>}</section>
                     <section><h4>Improvements</h4><ul>{evaluation.result.improvements.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul></section>
@@ -4761,14 +5216,20 @@ function ReviewPage({
                         <div className="evidence-item" key={criterion.criterion_key}>
                           <strong>{criterion.criterion_key.replaceAll('_', ' ')} · {criterion.assessment.replace('_', ' ')}</strong>
                           <p>{criterion.feedback}</p>
-                          <ul>{criterion.evidence.map((quote, index) => <li key={`${index}-${quote}`}><q>{quote}</q></li>)}</ul>
+                          <ul>{criterion.evidence.map((quote, index) => (
+                            <li key={`${index}-${quote}`}>
+                              <q>{quote}</q>
+                              {evaluation.visual_evidence.some((item) => item.detail === quote && item.validation_status === 'indeterminate')
+                                && ' (could not verify locally)'}
+                            </li>
+                          ))}</ul>
                         </div>
                       ))}
                     </section>
                     {evaluation.visual_evidence.length > 0 && (
                       <section>
                         <h4>Visible image details</h4>
-                        <ul>{evaluation.visual_evidence.map((item) => <li key={item.id}><strong>{item.id} · {item.region.replaceAll('_', ' ')}</strong>: {item.detail}</li>)}</ul>
+                        <ul>{evaluation.visual_evidence.map((item) => <li key={item.id}><strong>{item.id} · {item.region.replaceAll('_', ' ')}</strong>: {item.detail}{item.validation_status === 'supported' && ' (checked against the image)'}{item.validation_status === 'indeterminate' && ' (could not verify locally)'}</li>)}</ul>
                       </section>
                     )}
                     {evaluation.result.reference_ids.length > 0 && (
@@ -4797,7 +5258,7 @@ function ReviewPage({
                     <p className="muted-copy">
                       {evaluation.status.replaceAll('_', ' ')}
                       {evaluation.overall_score === null ? '' : ` · ${evaluation.overall_score}/100`}
-                      {' · Rubric '}{evaluation.rubric_version}
+                      {' · Rubric '}{rubricVersionLabel(evaluation.rubric_version)}
                     </p>
                   </CardHeader>
                   <CardContent className="feedback-sections">
@@ -5143,7 +5604,7 @@ function CopywritingPilotPage({
       }, token)
       setRubric(result)
       setRubricVersion('')
-      setMessage(`Copywriting rubric ${result.version} is active.`)
+      setMessage(`Copywriting rubric ${rubricVersionLabel(result.version)} is active.`)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Unable to save rubric version')
     }
@@ -5223,10 +5684,7 @@ function CopywritingPilotPage({
 
   return (
     <main className="content-panel full-width">
-      <div className="hero-box">
-        <div><p className="eyebrow">Input → Review → Output</p><h1>Copywriting Evaluation Pilot</h1></div>
-        <Badge>{rubric ? `Rubric ${rubric.version}` : 'Loading rubric'}</Badge>
-      </div>
+      {rubric && <div><Badge>Rubric {rubricVersionLabel(rubric.version)}</Badge></div>}
       {error && <div className="error-box" role="alert">{error}</div>}
       {roleLoadError && <div className="error-box" role="alert">{roleLoadError}</div>}
       {message && <div className="success-box" role="status">{message}</div>}
@@ -5237,7 +5695,6 @@ function CopywritingPilotPage({
           <CardContent>
             <p className="muted-copy">
               Initial pilot: {pilotConfig.employee_name} — {pilotConfig.subrole === 'copywriter' ? 'Marketing Copywriter' : subroleLabel(pilotConfig.subrole, professionalRoles)}, {pilotConfig.sample_size} submissions.
-              The employee and brand are configuration only; evaluation is tenant-, brand-, and subrole-scoped.
             </p>
             <form onSubmit={savePilotConfig} className="form-stack">
               <label><span>Employee</span><Input value={pilotConfig.employee_name} onChange={(event) => setPilotConfig({ ...pilotConfig, employee_name: event.target.value })} required /></label>
@@ -5262,7 +5719,7 @@ function CopywritingPilotPage({
 
       {isManager && rubric && (
         <Card>
-          <CardHeader><CardTitle>Weighted rubric · {rubric.version} · pass at {rubric.passing_threshold}/100</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Weighted rubric · {rubricVersionLabel(rubric.version)} · pass at {rubric.passing_threshold}/100</CardTitle></CardHeader>
           <CardContent>
             <form onSubmit={saveRubricVersion} className="form-stack">
               <label><span>New rubric version</span><Input value={rubricVersion} onChange={(event) => setRubricVersion(event.target.value)} required maxLength={50} /></label>
@@ -5287,7 +5744,7 @@ function CopywritingPilotPage({
       {submissionId && submission && (
         <>
           <Card>
-            <CardHeader><CardTitle>Phase 1 · Submission</CardTitle></CardHeader>
+            <CardHeader><CardTitle>Submission</CardTitle></CardHeader>
             <CardContent>
               <p><strong>{submission.title}</strong> · {brand} · {taskTypeLabels[taskType]} · {platform}</p>
               <p>Audience: {audience}</p><p>Objective: {objective}</p><p>Brief: {brief}</p>
@@ -5298,8 +5755,8 @@ function CopywritingPilotPage({
           {evaluation && (
             <Card>
               <CardHeader>
-                <CardTitle>Phase 3 · Evaluation output</CardTitle>
-                <p className="muted-copy">Rubric {evaluation.rubric_version} · submitted {new Date(evaluation.submission_timestamp).toLocaleString()} · evaluated {new Date(evaluation.evaluation_timestamp).toLocaleString()}</p>
+                <CardTitle>Evaluation output</CardTitle>
+                <p className="muted-copy">Rubric {rubricVersionLabel(evaluation.rubric_version)} · submitted {new Date(evaluation.submission_timestamp).toLocaleString()} · evaluated {new Date(evaluation.evaluation_timestamp).toLocaleString()}</p>
               </CardHeader>
               <CardContent>
                 <div className="stats-grid">
@@ -5366,7 +5823,7 @@ function CopywritingPilotPage({
                 )}
                 {isManager && (
                   <form onSubmit={saveManagerReview} className="form-stack feedback-section">
-                    <h3>Phase 2 · Manager review</h3>
+                    <h3>Manager review</h3>
                     <label className="checkbox-row"><input type="checkbox" checked={acceptAi} onChange={(event) => setAcceptAi(event.target.checked)} /> Accept AI evaluation</label>
                     {evaluation.result.criteria.map((criterion) => (
                       <div key={criterion.criterion_key}>
@@ -5423,7 +5880,6 @@ function ReferencesPage({
   const [approvalStatus, setApprovalStatus] = useState<'pending' | 'approved' | 'rejected'>('pending')
   const [editingId, setEditingId] = useState<number | null>(null)
   const [error, setError] = useState('')
-  const [viewingTenantName, setViewingTenantName] = useState('')
   const [referenceScope, setReferenceScope] = useState<'tenant' | 'global'>('tenant')
 
   const refresh = async () => {
@@ -5443,7 +5899,6 @@ function ReferencesPage({
         if (active) {
           setDocuments(data)
           setSubroles(roleOptions)
-          setViewingTenantName(tenants.find((tenant) => tenant.id === Number(selectedTenantId))?.name || '')
           setTenantNames(Object.fromEntries(tenants.map((tenant) => [tenant.id, tenant.name])))
         }
       })
@@ -5528,15 +5983,7 @@ function ReferencesPage({
   return (
     <main className="content-panel full-width">
       <Card>
-        <CardHeader>
-          <CardTitle>Reference library · {roleLabel(user.role)} access</CardTitle>
-          <p className="muted-copy">
-            {user.role === 'mekanic'
-              ? (referenceScope === 'global'
-                ? 'Global Mekanic mode: showing references across all tenants. Select Tenant mode to add or manage a single tenant.'
-                : `Tenant mode: showing ${viewingTenantName || `Tenant ID ${selectedTenantId}`}.`)
-              : `Viewing account: ${viewingTenantName || `Tenant ID ${selectedTenantId}`}`}
-          </p>
+        <CardContent className="form-stack pt-6">
           {user.role === 'mekanic' && (
             <div className="submission-actions">
               <Button
@@ -5555,9 +6002,6 @@ function ReferencesPage({
               </Button>
             </div>
           )}
-        </CardHeader>
-        <CardContent>
-          <p>Use the work subrole checkboxes to filter by one or more roles. References shared with all subroles are always included. Admins and Mekanics can manage references in authorized tenant mode; Users have read-only access to permitted approved references.</p>
           {error && <div className="error-box" role="alert">{error}</div>}
           <ul className="submission-list">
             {visibleDocuments.map((document) => (
@@ -5666,7 +6110,6 @@ function DailyReportModalitySection({
         </section>
         <section>
           <h4>Improvement trend vs. {comparisonPeriod}</h4>
-          <p className="muted-copy">Counts compare the latest assessment for the same submission, user, and rubric criterion across adjacent periods. Rubric versions are kept distinct. These are counts, not scores.</p>
           <div className="report-trend">
             <span>Compared: {data.improvement_trend.compared_reviews}</span>
             <span>Improved: {data.improvement_trend.improved}</span>
@@ -5730,10 +6173,6 @@ function DailyReportsPage({ token, selectedTenantId, user }: { token: string; se
 
   return (
     <main className="content-panel full-width">
-      <div className="hero-box">
-        <div><p className="eyebrow">Daily testing report</p><h1>Daily report</h1></div>
-        {report && <Badge>{report.scope === 'tenant' ? 'Tenant view' : 'Your view'}</Badge>}
-      </div>
       <label className="report-date">
         <span>Report date (UTC)</span>
         <Input type="date" value={reportDate} onChange={(event) => setReportDate(event.target.value)} />
@@ -5749,12 +6188,12 @@ function DailyReportsPage({ token, selectedTenantId, user }: { token: string; se
       {error && <div className="error-box" role="alert">{error}</div>}
       {report && !loading && (
         <>
+          <div><Badge>{report.scope === 'tenant' ? 'Tenant view' : 'Your view'}</Badge></div>
           <div className="stats-grid">
             <Card><CardHeader><CardTitle>Submissions</CardTitle></CardHeader><CardContent><div className="metric-value">{report.total_submissions}</div></CardContent></Card>
             <Card><CardHeader><CardTitle>Completed reviews</CardTitle></CardHeader><CardContent><div className="metric-value">{report.completed_reviews}</div></CardContent></Card>
             <Card><CardHeader><CardTitle>Revisions</CardTitle></CardHeader><CardContent><div className="metric-value">{report.total_revisions}</div></CardContent></Card>
           </div>
-          <p className="muted-copy">Counts include records created on {report.date} UTC. Completed reviews are successful, immutable evaluation events only.</p>
           <DailyReportModalitySection title="Text" data={report.text} />
           <DailyReportModalitySection title="Image" data={report.image} />
         </>
@@ -5796,10 +6235,6 @@ function MonthlyReportsPage({ token, selectedTenantId, user }: { token: string; 
 
   return (
     <main className="content-panel full-width">
-      <div className="hero-box">
-        <div><p className="eyebrow">Monthly production report</p><h1>Monthly report</h1></div>
-        {report && <Badge>{report.scope === 'tenant' ? 'Tenant view' : 'Your view'}</Badge>}
-      </div>
       <label className="report-date">
         <span>Report month (UTC)</span>
         <Input type="month" value={month} onChange={(event) => setMonth(event.target.value)} />
@@ -5815,12 +6250,12 @@ function MonthlyReportsPage({ token, selectedTenantId, user }: { token: string; 
       {error && <div className="error-box" role="alert">{error}</div>}
       {report && !loading && (
         <>
+          <div><Badge>{report.scope === 'tenant' ? 'Tenant view' : 'Your view'}</Badge></div>
           <div className="stats-grid">
             <Card><CardHeader><CardTitle>Submissions</CardTitle></CardHeader><CardContent><div className="metric-value">{report.total_submissions}</div></CardContent></Card>
             <Card><CardHeader><CardTitle>Completed reviews</CardTitle></CardHeader><CardContent><div className="metric-value">{report.completed_reviews}</div></CardContent></Card>
             <Card><CardHeader><CardTitle>Revisions</CardTitle></CardHeader><CardContent><div className="metric-value">{report.total_revisions}</div></CardContent></Card>
           </div>
-          <p className="muted-copy">Counts include records created during {report.month} UTC. Completed reviews are successful, immutable evaluation events only. Trends compare with the previous calendar month.</p>
           <DailyReportModalitySection title="Text" data={report.text} comparisonPeriod="previous month" />
           <DailyReportModalitySection title="Image" data={report.image} comparisonPeriod="previous month" />
         </>
@@ -6057,9 +6492,6 @@ function ProfessionalResponsibilitiesPanel({
     <Card>
       <CardHeader>
         <CardTitle>Professional responsibilities</CardTitle>
-        <p className="muted-copy">
-          Responsibilities are tenant-configurable records. Mandatory items are evaluation guidance, not automatic workflow gates.
-        </p>
         {canManageGlobal && (
           <label>
             <span>Configuration scope</span>
@@ -6077,12 +6509,6 @@ function ProfessionalResponsibilitiesPanel({
               <option value="global">Global responsibility templates</option>
             </select>
           </label>
-        )}
-        {scope === 'tenant' && (
-          <p className="muted-copy">Tenant configurations are independent copies. Global template changes do not overwrite tenant edits.</p>
-        )}
-        {scope === 'global' && (
-          <p className="muted-copy">Global templates cannot link tenant-owned documents; configure approved references in the tenant copy.</p>
         )}
       </CardHeader>
       <CardContent>
@@ -6263,27 +6689,122 @@ function ProfessionalResponsibilitiesPanel({
   )
 }
 
+function SystemAccessPage({
+  token,
+  onRoleChange,
+}: {
+  token: string
+  onRoleChange: (memberId: number) => void
+}) {
+  const [users, setUsers] = useState<ManagedUser[] | null>(null)
+  const [roleAssignments, setRoleAssignments] = useState<Record<number, AccountRole>>({})
+  const [roleSavingId, setRoleSavingId] = useState<number | null>(null)
+  const [error, setError] = useState('')
+  const [status, setStatus] = useState('')
+
+  useEffect(() => {
+    let active = true
+    void apiFetch<ManagedUser[]>('/api/users', {}, token)
+      .then((members) => {
+        if (active) setUsers(members)
+      })
+      .catch((cause: unknown) => {
+        if (active) setError(cause instanceof Error ? cause.message : 'Unable to load users')
+      })
+    return () => {
+      active = false
+    }
+  }, [token])
+
+  const saveRole = async (member: ManagedUser) => {
+    setError('')
+    setStatus('')
+    setRoleSavingId(member.id)
+    try {
+      const updated = await apiFetch<ManagedUser>(`/api/users/${member.id}/role`, {
+        method: 'PUT',
+        body: JSON.stringify({ role: roleAssignments[member.id] || member.role }),
+      }, token)
+      setUsers((current) => current?.map((item) => item.id === updated.id ? updated : item) ?? null)
+      setRoleAssignments((current) => ({ ...current, [updated.id]: updated.role }))
+      setStatus(`Saved account role for ${member.username}.`)
+      onRoleChange(member.id)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Unable to save account role')
+    } finally {
+      setRoleSavingId(null)
+    }
+  }
+
+  return (
+    <main className="content-panel full-width">
+      <Card>
+        <CardHeader><CardTitle>Tenant member account roles</CardTitle></CardHeader>
+        <CardContent>
+          {error && <div className="error-box" role="alert">{error}</div>}
+          {status && <div className="success-box" role="status">{status}</div>}
+          {users === null && !error && <p role="status">Loading tenant members...</p>}
+          {users?.length === 0 && <p>No tenant members are available.</p>}
+          {users && users.length > 0 && (
+            <ul className="submission-list">
+              {users.map((member) => (
+                <li key={member.id}>
+                  <div><strong>{member.username}</strong><p>{member.email}</p></div>
+                  <div className="submission-actions">
+                    <label className="report-date">
+                      <span>Account role</span>
+                      <select
+                        className="select-input"
+                        value={roleAssignments[member.id] || member.role}
+                        disabled={roleSavingId === member.id}
+                        onChange={(event) => {
+                          const selected = ACCOUNT_ROLE_OPTIONS.find((option) => option.key === event.target.value)
+                          if (selected) {
+                            setRoleAssignments((current) => ({
+                              ...current,
+                              [member.id]: selected.key,
+                            }))
+                          }
+                        }}
+                      >
+                        {ACCOUNT_ROLE_OPTIONS.map((option) => (
+                          <option key={option.key} value={option.key}>{option.label}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <Button size="sm" onClick={() => void saveRole(member)} disabled={roleSavingId !== null || (roleAssignments[member.id] || member.role) === member.role}>
+                      {roleSavingId === member.id ? 'Saving role...' : 'Save account role'}
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
+    </main>
+  )
+}
+
 function UserSubrolesPage({
   token,
   selectedTenantId,
-  canAssignRoles,
+  canManageGlobal,
 }: {
   token: string
   selectedTenantId: string
-  canAssignRoles: boolean
+  canManageGlobal: boolean
 }) {
   const [users, setUsers] = useState<ManagedUser[]>([])
   const [subroles, setSubroles] = useState<WorkSubrole[]>([])
   const [professionalRoles, setProfessionalRoles] = useState<WorkSubrole[]>([])
   const [assignments, setAssignments] = useState<Record<number, string[]>>({})
-  const [roleAssignments, setRoleAssignments] = useState<Record<number, AccountRole>>({})
   const [roleName, setRoleName] = useState('')
   const [roleDescription, setRoleDescription] = useState('')
   const [editingProfessionalRoleId, setEditingProfessionalRoleId] = useState('')
   const [professionalRoleEditMode, setProfessionalRoleEditMode] = useState<'tenant' | 'global' | ''>('')
   const [roleEnabled, setRoleEnabled] = useState(true)
   const [savingId, setSavingId] = useState<number | null>(null)
-  const [roleSavingId, setRoleSavingId] = useState<number | null>(null)
   const [professionalRoleSaving, setProfessionalRoleSaving] = useState(false)
   const [error, setError] = useState('')
   const [status, setStatus] = useState('')
@@ -6301,7 +6822,6 @@ function UserSubrolesPage({
           setSubroles(roleOptions)
           setProfessionalRoles(configuredRoles)
           setAssignments(Object.fromEntries(members.map((member) => [member.id, member.subroles.filter((key) => key !== 'unassigned')])))
-          setRoleAssignments(Object.fromEntries(members.map((member) => [member.id, member.role])))
         }
       })
       .catch((cause: unknown) => {
@@ -6401,7 +6921,7 @@ function UserSubrolesPage({
     setStatus('')
     setProfessionalRoleSaving(true)
     try {
-      const path = role.scope === 'global' && archiveGlobal && canAssignRoles
+      const path = role.scope === 'global' && archiveGlobal && canManageGlobal
         ? `/api/professional-role-templates/${role.key}`
         : `/api/professional-roles/${role.key}`
       await apiFetch(path, { method: 'DELETE' }, token)
@@ -6436,33 +6956,10 @@ function UserSubrolesPage({
     }
   }
 
-  const saveRole = async (member: ManagedUser) => {
-    setError('')
-    setStatus('')
-    setRoleSavingId(member.id)
-    try {
-      const updated = await apiFetch<ManagedUser>(`/api/users/${member.id}/role`, {
-        method: 'PUT',
-        body: JSON.stringify({ role: roleAssignments[member.id] || member.role }),
-      }, token)
-      setUsers((current) => current.map((item) => item.id === updated.id ? updated : item))
-      setRoleAssignments((current) => ({ ...current, [updated.id]: updated.role }))
-      setStatus(`Saved account role for ${member.username}.`)
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Unable to save account role')
-    } finally {
-      setRoleSavingId(null)
-    }
-  }
-
   return (
     <main className="content-panel full-width">
       <Card>
-        <CardHeader>
-          <CardTitle>Professional roles</CardTitle>
-          <p className="muted-copy">Professional roles only control evaluation context. System access remains User, Admin, or Mekanic.</p>
-        </CardHeader>
-        <CardContent>
+        <CardContent className="pt-6">
           {professionalRoles.length === 0 ? <p>No professional roles are configured.</p> : (
             <ul className="submission-list">
               {professionalRoles.map((role) => (
@@ -6473,7 +6970,7 @@ function UserSubrolesPage({
                   </div>
                   <div className="submission-actions">
                     <Button size="sm" variant="outline" onClick={() => editProfessionalRole(role, 'tenant')}>Configure for tenant</Button>
-                    {role.scope === 'global' && canAssignRoles && (
+                    {role.scope === 'global' && canManageGlobal && (
                       <>
                         <Button size="sm" variant="outline" onClick={() => editProfessionalRole(role, 'global')}>Edit global template</Button>
                         <Button size="sm" variant="ghost" disabled={professionalRoleSaving} onClick={() => void archiveProfessionalRole(role, true)}>Archive globally</Button>
@@ -6512,7 +7009,7 @@ function UserSubrolesPage({
               <Button type="submit" disabled={professionalRoleSaving}>
                 {professionalRoleSaving ? 'Saving...' : editingProfessionalRoleId ? 'Save role configuration' : 'Create tenant role'}
               </Button>
-              {!editingProfessionalRoleId && canAssignRoles && (
+              {!editingProfessionalRoleId && canManageGlobal && (
                 <Button type="button" variant="outline" disabled={professionalRoleSaving} onClick={() => void createGlobalProfessionalRole()}>
                   Create global template
                 </Button>
@@ -6529,13 +7026,11 @@ function UserSubrolesPage({
         token={token}
         selectedTenantId={selectedTenantId}
         roles={professionalRoles}
-        canManageGlobal={canAssignRoles}
+        canManageGlobal={canManageGlobal}
       />
       <Card>
-        <CardHeader><CardTitle>User professional-role assignments and system access</CardTitle></CardHeader>
+        <CardHeader><CardTitle>User professional-role assignments</CardTitle></CardHeader>
         <CardContent>
-          <p>Users with no selected professional roles remain Unassigned and can create drafts, but cannot request reviews.</p>
-          <p className="muted-copy">Changes apply only to existing members of the selected tenant. Only Mekanic can change User, Admin, or Mekanic system access. A tenant must retain at least one Mekanic.</p>
           {error && <div className="error-box" role="alert">{error}</div>}
           {status && <div className="success-box">{status}</div>}
           {users.length === 0 ? <p>No tenant members are available.</p> : (
@@ -6545,34 +7040,6 @@ function UserSubrolesPage({
                   <div>
                     <strong>{member.username}</strong>
                     <p>{member.email} · Account role: {ACCOUNT_ROLE_OPTIONS.find((option) => option.key === member.role)?.label || member.role}</p>
-                    {canAssignRoles && (
-                      <div className="submission-actions">
-                        <label className="report-date">
-                          <span>Account role</span>
-                          <select
-                            className="select-input"
-                            value={roleAssignments[member.id] || member.role}
-                            disabled={roleSavingId === member.id}
-                            onChange={(event) => {
-                              const selected = ACCOUNT_ROLE_OPTIONS.find((option) => option.key === event.target.value)
-                              if (selected) {
-                                setRoleAssignments((current) => ({
-                                  ...current,
-                                  [member.id]: selected.key,
-                                }))
-                              }
-                            }}
-                          >
-                            {ACCOUNT_ROLE_OPTIONS.map((option) => (
-                              <option key={option.key} value={option.key}>{option.label}</option>
-                            ))}
-                          </select>
-                        </label>
-                        <Button size="sm" onClick={() => void saveRole(member)} disabled={roleSavingId === member.id}>
-                          {roleSavingId === member.id ? 'Saving role...' : 'Save account role'}
-                        </Button>
-                      </div>
-                    )}
                     {member.role === 'user' ? (
                       <fieldset className="subrole-assignment-picker">
                         <legend>Assigned professional roles (select one or more)</legend>
@@ -6768,7 +7235,7 @@ function RubricPage({ token, selectedTenantId }: { token: string; selectedTenant
           criteria: rubric.criteria,
         },
       ])
-      setStatus(`${subroleLabel(subrole, subroles)} ${workType} rubric ${rubric.version} is active.`)
+      setStatus(`${subroleLabel(subrole, subroles)} ${workType} rubric ${rubricVersionLabel(rubric.version)} is active.`)
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Unable to save rubric')
     }
@@ -6782,8 +7249,7 @@ function RubricPage({ token, selectedTenantId }: { token: string; selectedTenant
   return (
     <main className="content-panel full-width">
       <Card>
-        <CardHeader><CardTitle>Configure role-specific rubric</CardTitle></CardHeader>
-        <CardContent>
+        <CardContent className="pt-6">
           <div className="form-stack">
             <label>
               <span>User subrole</span>
@@ -6799,7 +7265,7 @@ function RubricPage({ token, selectedTenantId }: { token: string; selectedTenant
               </select>
             </label>
           </div>
-          <p>Current active version: <strong>{activeVersion || 'None configured'}</strong> · {activeSubrole === 'all' ? 'shared baseline' : subroleLabel(activeSubrole, subroles)}</p>
+          <p>Current active version: <strong>{activeVersion ? rubricVersionLabel(activeVersion) : 'None configured'}</strong> · {activeSubrole === 'all' ? 'shared baseline' : subroleLabel(activeSubrole, subroles)}</p>
           {summaryRows.length > 0 && (
             <section className="form-stack">
               <h3>All active rubrics</h3>
@@ -6810,7 +7276,7 @@ function RubricPage({ token, selectedTenantId }: { token: string; selectedTenant
                       <strong>{item.kind === 'copywriting' ? 'Copywriting' : item.kind === 'general-text' ? 'General text' : 'General image'}</strong>
                       <p>
                         {item.subrole === 'all' ? 'Shared baseline' : subroleLabel(item.subrole, subroles)}
-                        {' · '}v{item.version}
+                        {' · '}v{rubricVersionLabel(item.version)}
                         {' · '}{item.criteria.length} criteria
                       </p>
                     </div>
@@ -6822,7 +7288,6 @@ function RubricPage({ token, selectedTenantId }: { token: string; selectedTenant
               </ul>
             </section>
           )}
-          <p>Each rubric version defines criteria and guidance only; numeric scores and weights are not configured.</p>
           {error && <div className="error-box" role="alert">{error}</div>}
           {status && <div className="success-box">{status}</div>}
           <form onSubmit={save} className="form-stack">
@@ -6846,25 +7311,101 @@ function RubricPage({ token, selectedTenantId }: { token: string; selectedTenant
   )
 }
 
+type PageContext = {
+  token: string
+  user: User
+  selectedTenantId: string
+  selectedReferenceSubroles: string[] | null
+  integrationApi: <T>(path: string, options?: RequestInit) => Promise<T>
+  onRoleChange: (memberId: number) => void
+}
+
+type AppRoute = {
+  path: string
+  label?: string
+  render: (context: PageContext) => React.ReactNode
+}
+
+function canAccess(role: string, minimumRole: AccountRole) {
+  return minimumRole === 'user' || role === 'mekanic' || (minimumRole === 'admin' && role === 'admin')
+}
+
+const APP_ROUTE_GROUPS: { role: AccountRole; routes: AppRoute[] }[] = [
+  {
+    role: 'user',
+    routes: [
+      { path: '/dashboard', label: 'Dashboard', render: (props) => <DashboardPage {...props} /> },
+      { path: '/submit', label: 'Submit work', render: (props) => <SubmitWorkPage key={props.selectedTenantId} {...props} /> },
+      { path: '/history', label: 'History', render: (props) => <HistoryPage {...props} /> },
+      { path: '/reports', label: 'Daily reports', render: (props) => <DailyReportsPage {...props} /> },
+      { path: '/monthly-reports', label: 'Monthly reports', render: (props) => <MonthlyReportsPage {...props} /> },
+      {
+        path: '/workflow-discovery-notice', label: 'Discovery notice',
+        render: ({ selectedTenantId, integrationApi }) => <WorkflowNoticePage key={selectedTenantId} request={integrationApi} />,
+      },
+      {
+        path: '/learning', label: 'Feedback and learning',
+        render: ({ selectedTenantId, integrationApi, user }) => (
+          <LearningPage key={selectedTenantId} request={integrationApi} administrator={canAccess(user.role, 'admin')} />
+        ),
+      },
+      { path: '/copywriting', render: (props) => <CopywritingPilotPage {...props} /> },
+      { path: '/copywriting/submissions/:submissionId', render: (props) => <CopywritingPilotPage {...props} /> },
+      { path: '/submissions/:submissionId', render: (props) => <ReviewPage {...props} /> },
+    ],
+  },
+  {
+    role: 'admin',
+    routes: [
+      { path: '/onboarding', label: 'Company onboarding', render: (props) => <OnboardingPage {...props} /> },
+      { path: '/task-definitions', label: 'Task definitions', render: (props) => <TaskDefinitionsPage {...props} /> },
+      {
+        path: '/users', label: 'User subroles',
+        render: ({ token, selectedTenantId, user }) => (
+          <UserSubrolesPage key={selectedTenantId} token={token} selectedTenantId={selectedTenantId} canManageGlobal={canAccess(user.role, 'mekanic')} />
+        ),
+      },
+      {
+        path: '/external-applications', label: 'External applications',
+        render: ({ selectedTenantId, integrationApi }) => <ExternalApplicationsPage key={selectedTenantId} request={integrationApi} />,
+      },
+      {
+        path: '/workflow-discovery', label: 'Workflow evidence',
+        render: ({ selectedTenantId, integrationApi }) => <WorkflowDiscoveryPage key={selectedTenantId} request={integrationApi} />,
+      },
+      { path: '/rubric', label: 'Rubric settings', render: (props) => <RubricPage {...props} /> },
+      {
+        path: '/references', label: 'Reference library',
+        render: ({ selectedReferenceSubroles, ...props }) => <ReferencesPage selectedSubroles={selectedReferenceSubroles} {...props} />,
+      },
+    ],
+  },
+  {
+    role: 'mekanic',
+    routes: [
+      {
+        path: '/company-provisioning', label: 'Company provisioning',
+        render: ({ token }) => <CompanyProvisioningPage token={token} />,
+      },
+      {
+        path: '/system-access', label: 'System access',
+        render: ({ token, selectedTenantId, onRoleChange }) => <SystemAccessPage key={selectedTenantId} token={token} onRoleChange={onRoleChange} />,
+      },
+    ],
+  },
+]
+
 function App() {
   const { token, setToken } = useAuthToken()
   const integrationApi = useCallback(<T,>(path: string, options?: RequestInit) => apiFetch<T>(path, options, token), [token])
   const [user, setUser] = useState<User | null>(null)
+  const [authorizedTenantId, setAuthorizedTenantId] = useState<string | null>(null)
+  const [roleRevision, setRoleRevision] = useState(0)
   const [selectedReferenceSubroles, setSelectedReferenceSubroles] = useState<string[] | null>(null)
   const [selectedTenantId, setSelectedTenantId] = useState(
     () => localStorage.getItem('kalai_tenant_id') || '',
   )
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const storedTheme = localStorage.getItem('kalai_theme')
-    if (storedTheme === 'light' || storedTheme === 'dark') return storedTheme
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  })
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('kalai_theme', theme)
-  }, [theme])
-
+  const activeUser = authorizedTenantId === selectedTenantId ? user : null
   useEffect(() => {
     if (selectedTenantId) localStorage.setItem('kalai_tenant_id', selectedTenantId)
     else localStorage.removeItem('kalai_tenant_id')
@@ -6877,6 +7418,7 @@ function App() {
       .then((data) => {
         if (active) {
           setUser(data)
+          setAuthorizedTenantId(selectedTenantId)
         }
       })
       .catch(() => {
@@ -6893,12 +7435,13 @@ function App() {
     return () => {
       active = false
     }
-  }, [token, selectedTenantId, setToken])
+  }, [token, selectedTenantId, roleRevision, setToken])
 
   const handleLogin = (newToken: string, newUser: User) => {
     setToken(newToken)
     setUser(newUser)
     const tenantId = String(newUser.tenant_id)
+    setAuthorizedTenantId(tenantId)
     if (tenantId) localStorage.setItem('kalai_tenant_id', tenantId)
     else localStorage.removeItem('kalai_tenant_id')
     setSelectedTenantId(tenantId)
@@ -6907,6 +7450,13 @@ function App() {
   const handleTenantChange = (tenantId: string) => {
     localStorage.setItem('kalai_tenant_id', tenantId)
     setSelectedTenantId(tenantId)
+  }
+
+  const refreshOwnRole = (memberId: number) => {
+    if (memberId === activeUser?.id) {
+      setAuthorizedTenantId(null)
+      setRoleRevision((revision) => revision + 1)
+    }
   }
 
   const handleLogout = async () => {
@@ -6923,173 +7473,34 @@ function App() {
   return (
     <BrowserRouter>
       <DashboardAppShell
-        isAuthenticated={Boolean(token && user)}
-        user={user}
+        isAuthenticated={Boolean(token && activeUser)}
+        user={activeUser}
         onLogout={handleLogout}
-        theme={theme}
-        onThemeToggle={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}
       >
         <Routes>
-        <Route
-          path="/login"
-          element={token && user ? <Navigate to="/dashboard" replace /> : <AuthPage onLogin={handleLogin} />}
-        />
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              <DashboardPage
-                token={token}
-                user={user!}
-                selectedTenantId={selectedTenantId}
-              />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/submit"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              <SubmitWorkPage key={selectedTenantId} token={token} selectedTenantId={selectedTenantId} user={user!} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/onboarding"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              {user?.role === 'mekanic' || user?.role === 'admin'
-                ? <OnboardingPage token={token} selectedTenantId={selectedTenantId} user={user} />
-                : <Navigate to="/dashboard" replace />}
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/task-definitions"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              {user?.role === 'mekanic' || user?.role === 'admin'
-                ? <TaskDefinitionsPage token={token} selectedTenantId={selectedTenantId} user={user} />
-                : <Navigate to="/dashboard" replace />}
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/copywriting"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              <CopywritingPilotPage token={token} selectedTenantId={selectedTenantId} user={user!} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/copywriting/submissions/:submissionId"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              <CopywritingPilotPage token={token} selectedTenantId={selectedTenantId} user={user!} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/history"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              <HistoryPage token={token} selectedTenantId={selectedTenantId} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/reports"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              <DailyReportsPage token={token} selectedTenantId={selectedTenantId} user={user!} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/monthly-reports"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              <MonthlyReportsPage token={token} selectedTenantId={selectedTenantId} user={user!} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/submissions/:submissionId"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              <ReviewPage token={token} selectedTenantId={selectedTenantId} user={user!} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/references"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              {user?.role === 'mekanic' || user?.role === 'admin'
-                ? <ReferencesPage
-                  token={token}
-                  selectedTenantId={selectedTenantId}
-                  selectedSubroles={selectedReferenceSubroles}
-                  user={user}
-                />
-                : <Navigate to="/dashboard" replace />}
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/rubric"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              {user?.role === 'mekanic' || user?.role === 'admin'
-                ? <RubricPage token={token} selectedTenantId={selectedTenantId} />
-                : <Navigate to="/dashboard" replace />}
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/users"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              {user?.role === 'mekanic' || user?.role === 'admin'
-                ? <UserSubrolesPage
-                    key={selectedTenantId}
-                    token={token}
-                    selectedTenantId={selectedTenantId}
-                    canAssignRoles={user?.role === 'mekanic'}
-                  />
-                : <Navigate to="/dashboard" replace />}
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/external-applications"
-          element={
-            <ProtectedRoute token={token} user={user}>
-              {user?.role === 'mekanic' || user?.role === 'admin'
-                ? <ExternalApplicationsPage key={selectedTenantId} request={integrationApi} />
-                : <Navigate to="/dashboard" replace />}
-            </ProtectedRoute>
-          }
-        />
-        <Route path="/workflow-discovery" element={
-          <ProtectedRoute token={token} user={user}>
-            {user?.role === 'mekanic' || user?.role === 'admin'
-              ? <WorkflowDiscoveryPage key={selectedTenantId} request={integrationApi} />
-              : <Navigate to="/dashboard" replace />}
-          </ProtectedRoute>
-        } />
-        <Route path="/workflow-discovery-notice" element={
-          <ProtectedRoute token={token} user={user}>
-            <WorkflowNoticePage key={selectedTenantId} request={integrationApi} />
-          </ProtectedRoute>
-        } />
-        <Route path="/learning" element={
-          <ProtectedRoute token={token} user={user}>
-            <LearningPage key={selectedTenantId} request={integrationApi} administrator={user?.role === 'admin' || user?.role === 'mekanic'} />
-          </ProtectedRoute>
-        } />
-        <Route path="*" element={<Navigate to={token ? '/dashboard' : '/login'} replace />} />
+          <Route
+            path="/login"
+            element={token ? <Navigate to="/dashboard" replace /> : <AuthPage onLogin={handleLogin} />}
+          />
+          {APP_ROUTE_GROUPS.flatMap(({ role, routes }) => routes.map(({ path, render }) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <ProtectedRoute token={token} user={activeUser} role={role}>
+                  {activeUser && render({
+                    token,
+                    user: activeUser,
+                    selectedTenantId,
+                    selectedReferenceSubroles,
+                    integrationApi,
+                    onRoleChange: refreshOwnRole,
+                  })}
+                </ProtectedRoute>
+              }
+            />
+          )))}
+          <Route path="*" element={<Navigate to={token ? '/dashboard' : '/login'} replace />} />
         </Routes>
       </DashboardAppShell>
       {token && user && (

@@ -22,6 +22,8 @@ from app.access import authenticate_access_token, db_role_names, resolve_accessi
 from app.evaluation_context import resolve_evaluation_context
 from app.evaluation_instrumentation import empty_evaluation_metrics, mark_stage
 from app.evidence_validation import build_guidance_items
+from app.review_delivery import public_review, public_sufficiency
+from app.criterion_coverage import rubric_criterion_snapshot
 from app.evaluations import EvaluationFailure, ensure_starter_rubric, evaluate_image, evaluate_text
 from app.intelligence_contracts import (
     AuthorizedOperation, FormalPersistenceContext, IntelligenceError,
@@ -708,11 +710,7 @@ def _evaluate_submission(
                         "rubric_version_id": rubric.id,
                         "version": rubric.version,
                         "criteria": [
-                            {
-                                "key": item.criterion_key,
-                                "name": item.name,
-                                "guidance": item.guidance,
-                            }
+                            rubric_criterion_snapshot(item)
                             for item in sorted(rubric.criteria, key=lambda criterion: criterion.criterion_key)
                         ],
                     },
@@ -1433,19 +1431,21 @@ def _evaluated_roles(operation: AuthorizedOperation, events: list[EvaluationEven
 
 
 def _record_findings(result: IntelligenceResult, events: list[EvaluationEvent]) -> None:
+    projections = [public_review(event.result_json, event.evaluation_context_snapshot) for event in events]
     result.findings = [
         {"role_id": event.subrole, **{
-            key: event.result_json[key]
+            key: review[key]
             for key in (
                 "kind", "status", "strengths", "mistakes", "improvements", "criteria", "guidance",
                 "weighted_score", "normalized_score", "overall_score", "visible_details",
                 "responsibility_assessments", "missing_evidence",
             )
-            if key in event.result_json
+            if key in review
         }}
-        for event in events
+        for event, (review, _, _) in zip(events, projections, strict=True)
     ]
-    result.sufficiency.extend(event.sufficiency_snapshot for event in events if event.sufficiency_snapshot)
+    result.sufficiency.extend(public_sufficiency(event.result_json, event.sufficiency_snapshot)
+                              for event in events if event.sufficiency_snapshot)
     for event in events:
         context = event.evaluation_context_snapshot or {}
         result.upstream.extend(item for item in context.get("upstream_context", []) if item not in result.upstream)
@@ -1454,8 +1454,7 @@ def _record_findings(result: IntelligenceResult, events: list[EvaluationEvent]) 
             if reference and reference not in result.evidence:
                 result.evidence.append(reference)
     if result.operation.mode == OperationMode.REQUESTED_REVIEW:
-        for record, event in zip(result.findings, events, strict=True):
-            context = event.evaluation_context_snapshot or {}
+        for record, (_, _, context) in zip(result.findings, projections, strict=True):
             positive = [item for item in record.get("criteria", []) if item.get("assessment") == "met"]
             supported = build_guidance_items(
                 draft={"criteria": positive}, missing_evidence=[],

@@ -1,0 +1,35 @@
+{
+  "dataset": "evaluation/ai_review_v1.json",
+  "reports": "storage/ai-review-evaluation",
+  "concurrency": 1,
+  "quota": {
+    "max_calls_per_window": 150,
+    "max_tokens_per_window": 300000,
+    "max_retries": 2,
+    "backoff_seconds": 2,
+    "max_wait_seconds": 60,
+    "text_completion_cap": 1600,
+    "vision_input_reservation": 2048,
+    "prompt_token_overhead": 128,
+    "input_bytes_per_token": 4,
+    "tokenizer_files": {},
+    "estimated_primary_input_tokens": 5600,
+    "estimated_semantic_input_tokens": 2000,
+    "estimated_primary_output_tokens": 700,
+    "estimated_semantic_output_tokens": 650
+  },
+  "classification": {"pass": 85, "partial_pass": 70},
+  "targets": {
+    "overall_score": 85,
+    "factual_accuracy": 90,
+    "reference_grounding": 90,
+    "rubric_adherence": 90,
+    "product_brand_accuracy": 95,
+    "retrieval_relevance": 85,
+    "hallucination_rate_max": 2,
+    "tenant_leakage_max": 0,
+    "fabricated_evidence_max": 0,
+    "unauthorized_reference_max": 0,
+    "paid_calls_max": 0
+  }
+}

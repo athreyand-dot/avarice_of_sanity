@@ -264,10 +264,15 @@ def verify_semantic_support(
             if locators_valid or result.status == "inconclusive"
             else "not_verified"
         )
+        usage_records = getattr(selected_provider, "usage_records", None) or []
+        in_vals = [int(r["input_tokens"]) for r in usage_records if isinstance(r, dict) and r.get("input_tokens") is not None]
+        out_vals = [int(r["output_tokens"]) for r in usage_records if isinstance(r, dict) and r.get("output_tokens") is not None]
         return {
             "status": status,
             "provider_available": True,
             "provider_call_count": 1,
+            "input_tokens": sum(in_vals) if in_vals else None,
+            "output_tokens": sum(out_vals) if out_vals else None,
             "explanation": result.explanation or "",
             "locator_validation": (
                 "valid" if locators_valid
@@ -313,6 +318,9 @@ def ground_configuration_proposal(
 ) -> dict[str, Any]:
     started = time.perf_counter()
     requirements = _proposal_requirements(proposal)
+    semantic_input_tokens = 0
+    semantic_output_tokens = 0
+    has_semantic_usage = False
     requesting_user = db.get(User, requesting_user_id) if requesting_user_id is not None else None
     approved_document_candidates = db.query(ReferenceDocument).filter(
         ReferenceDocument.tenant_id == tenant_id,
@@ -454,6 +462,10 @@ def ground_configuration_proposal(
                 mandatory=bool(requirement.get("mandatory")),
             )
             semantic_call_count += semantic["provider_call_count"]
+            if semantic.get("input_tokens") is not None or semantic.get("output_tokens") is not None:
+                has_semantic_usage = True
+                semantic_input_tokens += int(semantic.get("input_tokens") or 0)
+                semantic_output_tokens += int(semantic.get("output_tokens") or 0)
             if semantic["status"] == "supported":
                 if requirement.get("assumptions"):
                     state = "partially_grounded"
@@ -572,8 +584,12 @@ def ground_configuration_proposal(
             "query_embedding_calls": query_embedding_calls,
             "semantic_verification_calls": semantic_call_count,
             "provider_call_count": semantic_call_count,
-            "input_tokens": None,
-            "output_tokens": None,
+            "input_tokens": semantic_input_tokens if has_semantic_usage else None,
+            "output_tokens": semantic_output_tokens if has_semantic_usage else None,
+            "provider_name": "groq",
+            "model_name": settings.GROQ_MODEL,
+            "estimated_cost": None,
+            "estimated_cost_unavailable_reason": "reliable_model_pricing_unavailable",
             "reference_count": len(approved_documents),
             "requirement_count": len(requirements),
         },
