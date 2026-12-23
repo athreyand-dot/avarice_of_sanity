@@ -1,5 +1,3 @@
-# Kalai AI Guiding System — Phase 6
-
 This repository contains the Kalai AI Guiding System's Phase 1 foundation and text/image-guiding workflows, with Phase 6 database and retrieval optimizations.
 
 ## Target product scope
@@ -31,26 +29,9 @@ Clarification is a targeted fallback for unresolved, ambiguous, conflicting or s
 - Tenant-scoped versioned qualitative rubrics and protected Markdown references. Admin and Mekanic users manage references in tenant mode; Mekanic global reference listing requires explicit `scope=global`.
 - Mekanic users can select any tenant to read, revise, review, and finalize its submissions and uploaded work; creating a submission still requires the submitter to be a member of that tenant. Other users can switch only among tenants where they have memberships.
 - Immutable evaluation events and per-user recurring-pattern memory updated only after successful reviews.
-- Phase 6 optimizations: indexes for tenant-scoped submissions, revisions, files, audit logs, and evaluation events, plus cached recurring issue counts in behavioral memory.
-- Copywriting Evaluation Pilot with a weighted, versioned rubric; approved, brand-scoped references; evidence-validated Groq feedback; and append-only manager reviews.
+
 
 Authoritative permissions and scope rules are documented in [RBAC_POLICY.md](RBAC_POLICY.md).
-
-## Copywriting evaluation pilot
-
-The **Submit work** page supports Text and Image AI reviews. Uploads are restricted to Markdown (`.md`), JPEG (`.jpg`, `.jpeg`), and PNG (`.png`); video and audio uploads are not supported. A submission can be created only when its submitter has a membership in the selected tenant. A separate **Manager Role** field is saved as submission metadata and does not determine review routing; each submission is reviewed for every work subrole assigned to its submitter in that tenant. A Mekanic or Admin can assign subroles to existing tenant users in **User subroles**. Legacy work whose owner has no membership in its recorded tenant is not reassigned automatically; its review details explain the required correction. Subrole choices are served from the backend taxonomy in alphabetical order.
-
-The submission form's **Attach files** plus button adds up to 10 supplemental Markdown, JPEG, or PNG files (50 MiB per file). Attachments are stored with the submission and listed in its review details.
-
-Text submissions from users assigned the Copywriter subrole automatically receive the specialized Copywriting evaluation alongside any other assigned-role reviews. Copywriting context fields are supplied through the subrole configuration; brand and task type are prefilled from tenant pilot settings or approved references when available, while platform, audience, and objective must be provided if unavailable. The creative brief is optional. Missing required context produces an **Insufficient Evidence** evaluation rather than guessed values. Generic and Copywriting results appear together in the standard submission **Input → Review → Output** workflow. Existing `/api/copywriting/*` endpoints remain available for pilot configuration, reference/rubric management, and manager review.
-
-The initial tenant-scoped pilot configuration is Karthika, the `copywriter` subrole, one configurable brand, Meta Ad copy, 10 sample submissions, and an assigned manager when a manager account is available. Managers can set the pilot subrole and assigned manager subrole independently, along with the employee name and brand, in the pilot settings or through `PUT /api/copywriting/pilot-config`.
-
-The default `copywriting-v1` rubric weights Brand Voice Alignment 15%, Brief Adherence 20%, Factual/Product Accuracy 20%, Clarity & Readability 15%, Persuasiveness & CTA 10%, Creativity & Originality 10%, and Platform Suitability 10%. Each criterion has 0–5 anchors. The default passing threshold is 80/100; factual accuracy must be at least 4/5, brief adherence at least 3/5, and a critical unsupported claim blocks an automatic pass. Managers create a new rubric version rather than changing past evaluations.
-
-Managers classify Markdown references as Brand Guidelines, Product Truth, Creative Brief, Approved Copy, Manager Feedback, or Platform Guidelines, and set brand, subrole, task type, version, and approval status in the Reference Library. Approved reference versions are split into overlapping text chunks and embedded locally with `BAAI/bge-small-en-v1.5` (384 dimensions, CPU via FastEmbed). Retrieval applies tenant, approval, current-version, brand, subrole, and task filters before ranking, then applies category-aware top-K and relevance filtering. If the local model is unavailable, retrieval falls back to keyword relevance. Copywriting results include source IDs, versions, and relevance scores; general text/image evaluators use the same scoped retrieval when role context is available and otherwise only retrieve shared references. Superseded and unapproved versions do not influence evaluations. Conflicting product facts are reported rather than silently resolved. The evaluation reports **Insufficient Evidence** when approved brand guidelines are absent or a copy claims facts without approved product truth; it does not invent a score.
-
-Products are optional, tenant-owned records managed through authenticated `GET /api/products` and manager-only `POST /api/products` (`name`, `brand`, and optional string attributes). Submissions may include an optional `product_id` in `POST /api/submissions` or `/api/copywriting/submissions`; the product must belong to the selected tenant, and for copywriting its brand must match the submission. Managers associate references using `product_ids` when creating or updating `/api/references`; associated products must share the reference brand. With a selected product, retrieval filters associated product-specific references before semantic ranking and includes unassociated shared brand/task guidance; product-truth references without a product association are excluded. Without a selected identity, product-specific reference facts are withheld and product-related requests return **Insufficient Evidence** with `context:product_id` when the tenant has a product catalog. Non-product tasks do not require product selection. Existing tenants without product records keep their legacy reference behavior, while existing references are not automatically assigned to products. Updating a reference's product associations increments its version and requires explicit reapproval, just like other reference-content changes.
 
 ### External API integration and retrieval evaluation
 
@@ -179,7 +160,6 @@ The existing `S3CompatibleStorageService` uses boto3's S3 client with path-style
 
 Prices and product terms above are indicative, were checked on 2026-11-03, and can change. They are not an apples-to-apples estimate: provider region, minimum billable duration, request volume, storage class, support, redundancy, taxes, and data transfer affect the total. If minimizing object-storage and Internet-egress spend matters more than a native AWS endpoint, compare R2 and B2 with a realistic access/retention estimate. **Do not switch providers until ownership, data residency, costs, support/SLA, and a restore plan are approved.**
 
-Provider documentation: [AWS S3 pricing](https://aws.amazon.com/s3/pricing/), [AWS IAM workload credential guidance](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html), [S3 versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html), [S3 replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html), [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/), [R2 S3 API compatibility](https://developers.cloudflare.com/r2/api/s3/api/), [Backblaze B2 pricing](https://www.backblaze.com/cloud-storage/pricing), [Backblaze S3-compatible API](https://www.backblaze.com/docs/cloud-storage-call-the-s3-compatible-api), [Wasabi pricing](https://wasabi.com/pricing/), [MinIO AIStor pricing/support](https://min.io/pricing), and [MinIO community maintenance notice](https://github.com/minio/minio).
 
 ##### Configuration and credentials
 
@@ -286,82 +266,3 @@ Users can be assigned one or more work subroles: Copywriter, Influencer Reachout
 The active general rubric is specific to both work type (`text` or `image`) and subrole. A subrole with no configured rubric does not inherit another subrole's rubric; Mekanics must configure its rubric in **Rubric settings** before work assigned to it can be reviewed. The weighted Copywriting rubric is available only for the Copywriter subrole. Submitters do not select a work subrole: each submission is reviewed for every subrole assigned to its submitter. Mekanics can select both rubric values in **Rubric settings** or provide `subrole` and `work_type` to `GET /api/rubric` and `POST /api/rubric/versions`.
 
 Reference entries remain Markdown. New entries default to one subrole in **Reference Library** and can instead be shared with all subroles; the scope can also be changed when editing an entry. Reviews search shared references plus entries for the relevant subrole. Existing references remain shared after migration. Daily and monthly reports can be filtered by subrole using the `subrole` query parameter.
-
-## Phase 1 foundation
-
-Implemented:
-
-- User registration and login
-- Default User role assignment
-- Backend RBAC enforcement for User/Admin/Mekanic
-- Multi-tenant separation
-- Submission and revision foundation
-- Local and S3-compatible file storage with size limits, tenant/owner-bound keys, SHA-256 integrity verification, and tamper detection
-- Audit logging for failed logins, denied authorization, and protected file reads without recording credentials or file contents
-- Authenticated frontend foundation
-- Alembic schema migration baseline
-
-## Phase 2 scope
-
-Implemented:
-
-- Text and image submission review, revision review, and finalization
-- Provider-independent evaluation contract and Groq adapter
-- Versioned, configurable qualitative rubric without scoring weights
-- Tenant-scoped protected Markdown retrieval; Mekanic/Admin-managed changes and pending backend upload requests
-- Immutable completed evaluation events with source-text or visible-image evidence validation
-- Per-user behavioral memory and history-supported recurring patterns
-
-Out of scope:
-
-- OKF governance layer
-
-## Phase 6.1 reusable intelligence engine
-
-Internal callers can use `app.intelligence.run_intelligence` with an existing Kalai access token and a dedicated database session. `WorkRequest` accepts a published task identifier, work modality, and the inputs relevant to the task. Advisory and readiness use deterministic context checks. Requested review uses the configured evaluator without creating evaluation history. Formal evaluation uses `FormalPersistenceContext` to identify an existing submission and optional revision. Direct formal callers can supply a retry key to receive the original evaluation receipt on repetition.
-
-The existing submission, revision, Mekanic, and Copywriting review endpoints use the shared engine. Phase 6.1 requires no additional migration. The architecture and synthetic acceptance record describe the supported boundaries. [Architecture plan](./PHASE_6_ARCHITECTURE_PLAN.md#19-phase-61-internal-intelligence-service) · [Verification](./PHASE_6_VERIFICATION.md)
-
-## Phase 6.2 external applications
-
-Authorized administrators can manage registrations, scopes, credentials, and employee mappings under **External applications**. The server capability check uses the issued application bearer. Employee delegation also requires an active mapping and the employee's existing Kalai session. The secret shown at issuance or rotation must be saved in the external application's server-side credential store.
-
-The feature requires additive Alembic revision `0027_phase62_integrations`. Use the maintained migration guard for disposable verification and the approved deployment workflow for the active database. Phase 6.2 exposes only application capability and delegated identity checks over external HTTP. The readiness bridge is internal. [Architecture](./PHASE_6_ARCHITECTURE_PLAN.md#20-phase-62-external-application-trust-boundary) · [API contracts and verification](./PHASE_6_VERIFICATION.md#phase-62-external-application-registration-and-authentication)
-
-## Phase 6.3 external work ingestion
-
-Applications granted `work:ingest` can send work and contextual attributes to `POST /api/integrations/v1/work` using a current application bearer and employee delegation. Kalai returns deterministic readiness after resolving the employee's current task eligibility and authorized evidence. The receipt records work identity and provenance. Keep the same work revision and optional retry key for equivalent retries, and use a new revision when content changes.
-
-The feature requires additive Alembic revision `0028_phase63_ingestion`. The repeatable isolated browser and API scenario runs with `npm run test:phase63:browser` from `kalai-frontend`. [Contract, examples, and verification](./PHASE_6_VERIFICATION.md#phase-63-external-work-and-context-ingestion)
-
-## Phase 6.4 integration SDK
-
-Use `@kalai/integration-sdk` in a trusted Node service to submit v1 work through a registered application and current employee delegation. The client provides typed work and readiness results, bounded retries, and a generic adapter interface. The repository includes Marketing, Manufacturing, and Accounting host examples. Build and install the package locally with the documented commands. [SDK integration guide](./SDK_INTEGRATION_GUIDE.md)
-
-## Phase 6.5 external contextual guidance
-
-Trusted hosts can explicitly check readiness or request advisory guidance for an ingested work revision through the v1 guidance API or SDK 0.2.0. Kalai checks the employee's current task, reference, and upstream access. Findings carry configured prerequisites, evidence locators, recommendations, and clarification as applicable. AI assistance requires explicitly granted scopes. Guidance creates no evaluation history and uses schema revision `0028_phase63_ingestion`. [SDK methods and host examples](./SDK_INTEGRATION_GUIDE.md#explicit-guidance) · [Verification](./PHASE_6_VERIFICATION.md#phase-65-external-contextual-guidance)
-
-## Phase 6.6 passive guidance
-
-Administrators can enable passive guidance for a registered host through explicit scopes. The host submits selected save and checkpoint events using SDK 0.3.0. Kalai handles deterministic prerequisites, suppresses equivalent work, and can run an authorized and budgeted AI checkpoint. Passive coordination requires migration `0029_phase66_passive`. [Host setup and lifecycle](./SDK_INTEGRATION_GUIDE.md#passive-work-events)
-
-## Phase 6.7 integrated acceptance
-
-The synthetic acceptance harnesses exercise scoped Marketing, Manufacturing, Accounting, and cross-functional work through the same SDK and service. A browser fixture displays, dismisses and resolves inspection guidance through the trusted host process. The closure report records functional results separately from deployment and pilot readiness. [Acceptance and readiness decisions](./PHASE_6_VERIFICATION.md#phase-67-integrated-multi-application-acceptance)
-
-## Phase 7.1 authorized workflow evidence
-
-Phase 7.1 adds the **Workflow evidence** administration page and a bounded, resumable discovery pass over authorized internal configuration. Discovery is disabled until a selected-tenant administrator or authorized Mekanic enables it. Submitted-work metadata requires a separate tenant-admin opt-in, explicit employee roster, delivered notice and configured retention. Employees can check their own enrollment under **Discovery notice**. Phase 7.1 stores versioned source facts in the existing observation table and makes zero provider calls. Migration `0030_phase71_discovery` was prepared for isolated verification. The active development database remains at `0029_phase66_passive` and the real-world pilot remains deferred. [Architecture](./PHASE_7_ARCHITECTURE_PLAN.md) · [Implementation roadmap](./PHASE_7_IMPLEMENTATION_PLAN.md) · [Verification](./PHASE_7_VERIFICATION.md)
-
-## Phase 7.2 recurring work patterns
-
-With submitted-work and task discovery enabled, a tenant administrator can assess recurrence from a current submitted-work observation. Kalai groups distinct submissions by recorded task, professional role and modality and displays current candidates and review configuration discrepancies. Existing inference tables store the versions and evidence links. [Phase 7.2 verification](./PHASE_7_VERIFICATION.md#phase-72-recurring-work-patterns)
-
-## Phase 7.3–7.8 workflow context
-
-**Inspect work context** in **Workflow evidence** shows published task recognition, configured responsibility links, a candidate workflow and any unresolved question. An unbound match stays provisional until a separate administrator reviews an eligible, version-pinned objective or output reference. Advisory checks, publication handoff and internal file-input links are independently disabled by default. File links require an updated notice and check only exact same-owner file identifiers on enrolled work. Authorized publication can pin verified discovery evidence within the existing review and readiness gates. The deterministic paths make zero provider calls and require revision `0031_phase7_clarification`. [Closure verification and restore procedure](./PHASE_7_VERIFICATION.md#phase-7-closure-remediation)
-
-## Phase 8 controlled feedback-driven improvement
-
-**Feedback and learning** supports native work feedback, independent validation, held-out reference comparisons and controlled activation or rollback for an exact tenant scope. The tenant policy is disabled by default and requires delivered notice, a current Phase 7 work roster and configured retention. Verified active policies can prioritize an eligible approved reference. Formal evaluations, rubrics and behavioural memory retain their existing authority. The schema requires `0032_phase8_learning`. [Architecture](./PHASE_8_ARCHITECTURE_PLAN.md) · [Verification and release gates](./PHASE_8_VERIFICATION.md)
